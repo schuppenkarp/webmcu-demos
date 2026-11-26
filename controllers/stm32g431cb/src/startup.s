@@ -138,6 +138,15 @@ g_pfnVectors:
 .type Reset_Handler,%function
 .thumb_func
 Reset_Handler:
+  // webMCU FPU startup: before RAM initialization and C++ constructors.
+.ifndef WEBMCU_NO_FPU
+  ldr r0, =0xe000ed88 // SCB_CPACR
+  ldr r1, [r0]
+  orr r1, r1, #(0xf << 20) // Full access to CP10 and CP11
+  str r1, [r0]
+  dsb
+  isb
+.endif
   ldr r0, =0xe000ed08
   ldr r1, =g_pfnVectors
   str r1, [r0]

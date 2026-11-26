@@ -24,8 +24,8 @@
     },
     {
       "path": "controllers/stm32g431cb/examples/can-library/project/libraries.lock.json",
-      "size": 2650,
-      "sha": "01cedd09e2ee232761230ed98ef318e3be9f1933",
+      "size": 2737,
+      "sha": "bb0a26510ca89c59ce702c914364994ec5cd13b3",
       "type": "blob",
       "mode": "100644"
     },
@@ -52,8 +52,8 @@
     },
     {
       "path": "controllers/stm32g431cb/examples/gpio-library/project/libraries.lock.json",
-      "size": 1791,
-      "sha": "c223110eb66341760773b207eb8e3b8907ed756c",
+      "size": 1849,
+      "sha": "68cc9916a76d97601c5162985895caad65923946",
       "type": "blob",
       "mode": "100644"
     },
@@ -74,7 +74,7 @@
     {
       "path": "controllers/stm32g431cb/examples/minimal-addresses/project/controller-package.lock.json",
       "size": 525,
-      "sha": "d07057ea28d54ffd989f0ed8b9c36451a4fd2c06",
+      "sha": "4e3b9850ebbb62b67cf09e1a5202c41adf71c4e8",
       "type": "blob",
       "mode": "100644"
     },
@@ -95,7 +95,7 @@
     {
       "path": "controllers/stm32g431cb/examples/minimal-registers/project/controller-package.lock.json",
       "size": 2366,
-      "sha": "61179fd569d18742ad32a7d00cc745230cb312e3",
+      "sha": "e42e78e5df8cf50769bbe000379fa43314ca5c10",
       "type": "blob",
       "mode": "100644"
     },
@@ -122,8 +122,8 @@
     },
     {
       "path": "controllers/stm32g431cb/examples/uart-library/project/libraries.lock.json",
-      "size": 2659,
-      "sha": "621fa15c674bb881c8862b2d0570f08a661d1e84",
+      "size": 2746,
+      "sha": "dba4451a2252ab6d47181923b440ca22e9af78be",
       "type": "blob",
       "mode": "100644"
     },
@@ -326,7 +326,7 @@
     {
       "path": "controllers/stm32g431cb/package.json",
       "size": 2358,
-      "sha": "a6548ebd7f395b03a5d40c3da38c6b0b2147a11c",
+      "sha": "ec982cfa39fcc84b7aba10dc816ca61f73dd56a9",
       "type": "blob",
       "mode": "100644"
     },
@@ -339,8 +339,8 @@
     },
     {
       "path": "controllers/stm32g431cb/src/startup.s",
-      "size": 11661,
-      "sha": "8fd35a0ad47e4049a8655eb4fa471806de7bfd67",
+      "size": 11899,
+      "sha": "02d98061df25cc07841a120267957e4fcb5843f2",
       "type": "blob",
       "mode": "100644"
     },
@@ -381,8 +381,8 @@
     },
     {
       "path": "webmcu-collection.json",
-      "size": 26354,
-      "sha": "74f3a9934670fdb32739c6bf6ff4a4d5de518b25",
+      "size": 26500,
+      "sha": "b56c4a90d282f2753f849b9fac6a5762f23bbdc8",
       "type": "blob",
       "mode": "100644"
     },

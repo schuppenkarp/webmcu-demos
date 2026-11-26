@@ -35,3 +35,6 @@ libraries/. Die IDE lädt und prüft sie direkt aus diesem Git und speichert
 sie lokal für Offline-Nutzung. Projektmetadaten und erzeugte Lockdateien
 liegen separat; gemeinsame Header und Libraryadapter werden nicht kopiert.
 Neue Git-Stände aktualisieren den Vorlagenkatalog, niemals bestehende Projekte.
+
+## FPU (Controllerpaket 1.1.0)
+Normale STM32G431CB-Demos nutzen FPv4-SP-D16 mit softfp-ABI. Reset aktiviert CP10/CP11 vor RAM-Initialisierung und C++-Konstruktoren. Die beiden Minimal-Blinker bleiben mit fpu=none ohne FPU und ohne Runtime-Initialisierung. Bestehende Projektdateien werden durch Katalogupdates nicht überschrieben.

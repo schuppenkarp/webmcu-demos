@@ -5,7 +5,7 @@
   "manufacturer": "STMicroelectronics",
   "architecture": "arm-cortex-m",
   "cpu": "cortex-m4",
-  "floatAbi": "soft",
+  "floatAbi": "softfp",
   "header": "include/stm32g431xx.h",
   "memory": [
     {
@@ -34,9 +34,10 @@
     "debug": "pending-hardware"
   },
   "board": null,
-  "packageVersion": "1.0.0",
+  "packageVersion": "1.1.0",
   "includes": "includes",
   "sources": "src",
   "libraries": "libraries",
-  "examples": "examples"
+  "examples": "examples",
+  "fpu": "fpv4-sp-d16"
 }

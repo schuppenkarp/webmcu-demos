@@ -3,6 +3,7 @@
   "config": {
     "controller": "STM32G431CB",
     "cpu": "cortex-m4",
+    "fpu": "fpv4-sp-d16",
     "flashBase": 134217728,
     "flashKiB": 128,
     "ramBase": 536870912,

@@ -6,6 +6,7 @@
       "version": "2.0.0",
       "repository": "schuppenkarp/webmcu-demos",
       "commit": null,
+      "revisionKind": "git",
       "controller": "STM32G431CB",
       "sourceFiles": [
         {
@@ -33,6 +34,7 @@
       "version": "3.0.0",
       "repository": "schuppenkarp/webmcu-demos",
       "commit": null,
+      "revisionKind": "git",
       "controller": "STM32G431CB",
       "sourceFiles": [
         {
@@ -60,6 +62,7 @@
       "version": "3.0.0",
       "repository": "schuppenkarp/webmcu-demos",
       "commit": null,
+      "revisionKind": "git",
       "controller": "STM32G431CB",
       "sourceFiles": [
         {

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "controller": "stm32g431cb",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "repository": "schuppenkarp/webmcu-demos",
   "files": [
     {

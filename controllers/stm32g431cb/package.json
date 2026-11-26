@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "controller": "stm32g431cb",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "repository": "schuppenkarp/webmcu-demos",
   "files": [
     {
@@ -52,7 +52,7 @@
     {
       "source": "controllers/stm32g431cb/src/startup.s",
       "target": "startup.s",
-      "sha256": "7347a6764070e448a48929e24501742d5db64898cfaaab45e6a16653d374ce65"
+      "sha256": "a12d5d4eb4d324d0ac21a6f129776fa9a51407d6e55240978fd833f5b11a6350"
     },
     {
       "source": "controllers/stm32g431cb/linker/stm32g431cb.ld",

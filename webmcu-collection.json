@@ -13,6 +13,7 @@
         "config": {
           "controller": "STM32G431CB",
           "cpu": "cortex-m4",
+          "fpu": "fpv4-sp-d16",
           "flashBase": 134217728,
           "flashKiB": 128,
           "ramBase": 536870912,
@@ -41,7 +42,7 @@
         {
           "target": "controller-package.lock.json",
           "path": "controllers/stm32g431cb/package.json",
-          "sha256": "406485778ae327d97d099f6b2bba863a310a68e39200739db5cac3c79bb90bcd"
+          "sha256": "19981fa63af8c35f6ddd55939d91fd6c3be98033ab48f3fbbf7706ce5a7f339b"
         },
         {
           "target": "headers.lock.json",
@@ -101,7 +102,7 @@
         {
           "target": "startup.s",
           "path": "controllers/stm32g431cb/src/startup.s",
-          "sha256": "7347a6764070e448a48929e24501742d5db64898cfaaab45e6a16653d374ce65"
+          "sha256": "a12d5d4eb4d324d0ac21a6f129776fa9a51407d6e55240978fd833f5b11a6350"
         },
         {
           "target": "stm32g431cb.ld",
@@ -126,7 +127,7 @@
         {
           "target": "libraries.lock.json",
           "path": "controllers/stm32g431cb/examples/gpio-library/project/libraries.lock.json",
-          "sha256": "7fd49dc0ea7e23080cd60d75c1da6aadf93f580ba818121d97eae96950a121fc"
+          "sha256": "36adac91e21fb1fb6a8704b48366ad7a2509a4422625fcffa78dd21c71b679f1"
         },
         {
           "target": "lib/gpio/mcu_gpio.h",
@@ -144,7 +145,7 @@
           "sha256": "f955de8c6496db18da264789924bf3af477619eb9699b809e4b5870e347e1a9e"
         }
       ],
-      "sha256": "15bd85dfdbacadc9b446c2f8923f6c37c572eb052ac42113e50ea863f9ccf675"
+      "sha256": "aa622473a7f69b4558e7b6482283ee3b2bb81c81cc9bc291f70837c916584e65"
     },
     {
       "id": "uart-library",
@@ -157,6 +158,7 @@
         "config": {
           "controller": "STM32G431CB",
           "cpu": "cortex-m4",
+          "fpu": "fpv4-sp-d16",
           "flashBase": 134217728,
           "flashKiB": 128,
           "ramBase": 536870912,
@@ -189,7 +191,7 @@
         {
           "target": "controller-package.lock.json",
           "path": "controllers/stm32g431cb/package.json",
-          "sha256": "406485778ae327d97d099f6b2bba863a310a68e39200739db5cac3c79bb90bcd"
+          "sha256": "19981fa63af8c35f6ddd55939d91fd6c3be98033ab48f3fbbf7706ce5a7f339b"
         },
         {
           "target": "headers.lock.json",
@@ -249,7 +251,7 @@
         {
           "target": "startup.s",
           "path": "controllers/stm32g431cb/src/startup.s",
-          "sha256": "7347a6764070e448a48929e24501742d5db64898cfaaab45e6a16653d374ce65"
+          "sha256": "a12d5d4eb4d324d0ac21a6f129776fa9a51407d6e55240978fd833f5b11a6350"
         },
         {
           "target": "stm32g431cb.ld",
@@ -274,7 +276,7 @@
         {
           "target": "libraries.lock.json",
           "path": "controllers/stm32g431cb/examples/uart-library/project/libraries.lock.json",
-          "sha256": "bf489ad051cf2aba9a4c4ffbb7e387314fb34e6942aef0276a1c52ccac74406b"
+          "sha256": "e5081bb2c057ff0e8cf7266688d4eecf55701e66ea5a9381fd92ba09e69d2aaa"
         },
         {
           "target": "lib/gpio/mcu_gpio.h",
@@ -302,7 +304,7 @@
           "sha256": "70495e00911c1081145c119c5c9f2d677bba09df5d3543455bb56f8b438f7aa1"
         }
       ],
-      "sha256": "d55135494ce01a4fb240907e6cf3a9fca0ec789c800bd4e2c7d124a00f79ae2f"
+      "sha256": "230dd2869cd744747c5da5263a921149f4c3d7d7de4924db1550ca8d7302e53d"
     },
     {
       "id": "can-library",
@@ -315,6 +317,7 @@
         "config": {
           "controller": "STM32G431CB",
           "cpu": "cortex-m4",
+          "fpu": "fpv4-sp-d16",
           "flashBase": 134217728,
           "flashKiB": 128,
           "ramBase": 536870912,
@@ -348,7 +351,7 @@
         {
           "target": "controller-package.lock.json",
           "path": "controllers/stm32g431cb/package.json",
-          "sha256": "406485778ae327d97d099f6b2bba863a310a68e39200739db5cac3c79bb90bcd"
+          "sha256": "19981fa63af8c35f6ddd55939d91fd6c3be98033ab48f3fbbf7706ce5a7f339b"
         },
         {
           "target": "headers.lock.json",
@@ -408,7 +411,7 @@
         {
           "target": "startup.s",
           "path": "controllers/stm32g431cb/src/startup.s",
-          "sha256": "7347a6764070e448a48929e24501742d5db64898cfaaab45e6a16653d374ce65"
+          "sha256": "a12d5d4eb4d324d0ac21a6f129776fa9a51407d6e55240978fd833f5b11a6350"
         },
         {
           "target": "stm32g431cb.ld",
@@ -433,7 +436,7 @@
         {
           "target": "libraries.lock.json",
           "path": "controllers/stm32g431cb/examples/can-library/project/libraries.lock.json",
-          "sha256": "675d9304e19ab2c18938f9e5b307f5a151db92edf259a46a6607fb32d8f0bdda"
+          "sha256": "97e03f2d6815c0052dbbe6d400deafc0540fccc578243cf6fb9ebc3f0afb6230"
         },
         {
           "target": "lib/gpio/mcu_gpio.h",
@@ -461,7 +464,7 @@
           "sha256": "67418455a60409e66517576e8531f3c005aaead42b8d55a5243c29a7cbe4b9dc"
         }
       ],
-      "sha256": "7d394d76ab20bdce497f7bd84e7aa27d190848d44bed8c4864c9336e17889cfc"
+      "sha256": "0603b969d76681173677654cfc9c380680b23bfa05873d39792b7c25b9303354"
     },
     {
       "id": "minimal-addresses",
@@ -474,6 +477,7 @@
         "config": {
           "controller": "STM32G431CB",
           "cpu": "cortex-m4",
+          "fpu": "none",
           "flashBase": 134217728,
           "flashKiB": 128,
           "ramBase": 536870912,
@@ -516,10 +520,10 @@
         {
           "target": "controller-package.lock.json",
           "path": "controllers/stm32g431cb/examples/minimal-addresses/project/controller-package.lock.json",
-          "sha256": "a6593691f7e9f1bab9c6ce24dc195b494c02ed657c11dc7c0da99e46ffafbb6e"
+          "sha256": "66017669b578b699b01756334164afd471a023ca630a6c71af4b3465bd7e0969"
         }
       ],
-      "sha256": "c4fc5ac8b0b807a65ccfe0496082c04496774974801b0cd585b6ecfec90cccb1"
+      "sha256": "c5636fd81099035f0d6996348a6fc7ef52ef668807f0308a31cadc006491d662"
     },
     {
       "id": "minimal-registers",
@@ -532,6 +536,7 @@
         "config": {
           "controller": "STM32G431CB",
           "cpu": "cortex-m4",
+          "fpu": "none",
           "flashBase": 134217728,
           "flashKiB": 128,
           "ramBase": 536870912,
@@ -624,10 +629,10 @@
         {
           "target": "controller-package.lock.json",
           "path": "controllers/stm32g431cb/examples/minimal-registers/project/controller-package.lock.json",
-          "sha256": "bcc3fd9443b777235e1e07c2886b4ba807aadbbf0c1e6441feda2cc8acc85cbb"
+          "sha256": "a63e8566b716ee7df448a5c8d278c7a230cb1a88fa093f9c44544a1d2b3ad857"
         }
       ],
-      "sha256": "cff827b5a96fc19f96ac3f8270b16995592ac2477946374a3e3cf01f5143c9e5"
+      "sha256": "88beb86b6a310aecc68bb6c59eae92baa16ed3a564d6248395807cf10b50f23f"
     }
   ]
 }
