@@ -1,0 +1,148 @@
+{
+  "id": "04_mini_dio_hal",
+  "name": "04_mini_DIO_HAL",
+  "description": "# Minimal DIO HAL example\n\nThis example separates digital input and output into two classes:\n`uC.DI.read(pin)` reads a digital level and `uC.DO.write(pin, value)` drives an\noutput. The main program reads the active-low board button on PC15 and turns\nthe green LED on PB1 off while the button is pressed and on while it is released. The button uses the board's\nexternal pull-up; the HAL does not configure internal pull resistors.\n\nDIO.hpp declares only the four LED outputs PB1, PB2, PC6, and PC14, plus PC15.\n\n## Source structure\n\n| File | Purpose |\n|---|---|\n| main.cpp | Application using the public HAL interface |\n| HAL_Lib/HAL.hpp | Public include entry point |\n| HAL_Lib/STM32G431CBU/STM32G431CBU.hpp | Controller containing DI and DO; declares uC |\n| HAL_Lib/STM32G431CBU/STM32G431CBU.cpp | Defines the global controller instance uC |\n| HAL_Lib/STM32G431CBU/DIO.hpp | Port descriptors, GPIO clock activation, four LED pins, and the button pin |\n| HAL_Lib/STM32G431CBU/DI.hpp | Declares the only input method: read |\n| HAL_Lib/STM32G431CBU/DI.cpp | Enables digital input when needed and reads IDR |\n| HAL_Lib/STM32G431CBU/DO.hpp | Declares the only output method: write |\n| HAL_Lib/STM32G431CBU/DO.cpp | Writes BSRR and selects output mode directly |\n| HAL_Lib/include/ | Required STM32 device and CMSIS headers |\n| HAL_Lib/STM32G431CBU/startup.s | Microcontroller-specific firmware startup |\n| HAL_Lib/STM32G431CBU/stm32g431cb.ld | Microcontroller-specific memory layout |\n\n## Write operation\n\n1. Enable the GPIO port clock and read the clock register back.\n2. Atomically set or reset the output latch through BSRR.\n3. Select output mode in MODER, preserving other pins and OTYPER.\n\nPush-pull/open-drain selection is left unchanged. After reset, the LED outputs\nuse the hardware's default push-pull setting. No Pin class or additional\nperipheral interfaces are included.\n\n## Read operation\n\n1. Enable the GPIO port clock and read the clock register back.\n2. If the pin is in analog mode, select input mode (MODER=00).\n3. Read the pin level from IDR and return it as bool.\n\nExisting digital modes remain unchanged, allowing DI.read to read an output\nwithout reconfiguring it. DI.read returns the electrical level; main.cpp applies\nthe active-low button interpretation.\n\n## Minimal startup\n\nstartup.s is identical to the minimal startup in 03_mini_DIO__ST_Registernames:\nonly the initial stack pointer, reset vector, and branch to main are provided.\nThere is no IRQ table, RAM initialization, C++ constructor initialization, or FPU\nactivation. The project is configured without an FPU. The current DI and DO\nclasses have no runtime state and require no constructor initialization.\nThis keeps startup overhead equal when comparing direct register access with HAL\naccess. Compiler optimization and LTO settings are unchanged.\n",
+  "controller": "STM32G431CB",
+  "format": "files",
+  "project": {
+    "name": "04_mini_DIO_HAL",
+    "active": "main.cpp",
+    "config": {
+      "programmer": "stlink",
+      "controller": "STM32G431CB",
+      "cpu": "cortex-m4",
+      "fpu": "none",
+      "flashBase": 134217728,
+      "flashKiB": 128,
+      "ramBase": 536870912,
+      "ramKiB": 22,
+      "linkerScript": "HAL_Lib/STM32G431CBU/stm32g431cb.ld",
+      "compilerOptions": [],
+      "cOptions": [],
+      "cppOptions": [],
+      "linkerOptions": [],
+      "defines": [],
+      "includePaths": [
+        ".",
+        "HAL_Lib",
+        "HAL_Lib/include",
+        "HAL_Lib/STM32G431CBU"
+      ],
+      "cStandard": "c17",
+      "standard": "c++17",
+      "optimization": "g",
+      "lto": "full",
+      "omitDebugInfo": false,
+      "releaseWithoutDebug": false
+    },
+    "watches": [],
+    "folders": []
+  },
+  "files": [
+    {
+      "target": "HAL_Lib/HAL.hpp",
+      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.0/HAL.hpp",
+      "sha256": "934963fb881591276d8a5871f2b62dfb4071bbcefe88e2a3518737365c9a1203"
+    },
+    {
+      "target": "HAL_Lib/include/cmsis_compiler.h",
+      "path": "controllers/stm32g431cb/includes/cmsis_compiler.h",
+      "sha256": "b51963d271c1571ca3463654c76aa7ea50c4eac5d0a2710df10414ac64d9e0f8"
+    },
+    {
+      "target": "HAL_Lib/include/cmsis_gcc.h",
+      "path": "controllers/stm32g431cb/includes/cmsis_gcc.h",
+      "sha256": "43bfd1fe69fbbc2ca70aaf7d43cc3e20f16e0c7f66e1bdef9b51af6dc14b2617"
+    },
+    {
+      "target": "HAL_Lib/include/cmsis_version.h",
+      "path": "controllers/stm32g431cb/includes/cmsis_version.h",
+      "sha256": "184c19fd3ee73632edf35a0b4d49cd48be75fbf49e6ccb19d9db05fa83bea4b3"
+    },
+    {
+      "target": "HAL_Lib/include/core_cm4.h",
+      "path": "controllers/stm32g431cb/includes/core_cm4.h",
+      "sha256": "f5b63d52dd1557b15ca414cb59c264f595a7b5669db2a5878dffe22f4caedc8c"
+    },
+    {
+      "target": "HAL_Lib/include/mpu_armv7.h",
+      "path": "controllers/stm32g431cb/includes/mpu_armv7.h",
+      "sha256": "29206b52ee02290ed6f5a5415ebd4187de802cf176d9b3cb844390d8e5571372"
+    },
+    {
+      "target": "HAL_Lib/include/stm32g431xx.h",
+      "path": "controllers/stm32g431cb/includes/stm32g431xx.h",
+      "sha256": "24e2bc3be8a04bb5f2f46e43f52ea9ceeeb003cd8d7b7f38c0f62905d43f1411"
+    },
+    {
+      "target": "HAL_Lib/include/system_stm32g4xx.h",
+      "path": "controllers/stm32g431cb/includes/system_stm32g4xx.h",
+      "sha256": "36304c07e9cee84064015ebd7ae517af6f466c466c1bbf5e342c57a296601db2"
+    },
+    {
+      "target": "HAL_Lib/STM32G431CBU/DI.cpp",
+      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.0/DI.cpp",
+      "sha256": "08b5d67eb93105964c5dd96809eee61a86a6ef410b1f3aa96bf73327e49b407d"
+    },
+    {
+      "target": "HAL_Lib/STM32G431CBU/DI.hpp",
+      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.0/DI.hpp",
+      "sha256": "74c083432b43e20ed51329d662cd3281262c40fdb7f1b49a7c2207c91251c9cb"
+    },
+    {
+      "target": "HAL_Lib/STM32G431CBU/DIO.hpp",
+      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.0/DIO.hpp",
+      "sha256": "9072419f0d7e77ffcd71b8f8c01ddb0ff06f19e79a211871ac00dfe67b2ac152"
+    },
+    {
+      "target": "HAL_Lib/STM32G431CBU/DO.cpp",
+      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.0/DO.cpp",
+      "sha256": "e57e87ec68baec9aa6e0973411fe25989b060a90eb4ae7dc2348c96210051946"
+    },
+    {
+      "target": "HAL_Lib/STM32G431CBU/DO.hpp",
+      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.0/DO.hpp",
+      "sha256": "3e30c595d2f281cbd782cbd368d2d3f0991e19f4b9ebbc898c2e6f8134ab52db"
+    },
+    {
+      "target": "HAL_Lib/STM32G431CBU/startup.s",
+      "path": "controllers/stm32g431cb/examples/01_mini_Blink__Direct_Addresses/startup.s",
+      "sha256": "990868fac135f178cba87bb8ae6180ada99b57dafa079d1f4133c612d5ae64de"
+    },
+    {
+      "target": "HAL_Lib/STM32G431CBU/stm32g431cb.ld",
+      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.0/stm32g431cb.ld",
+      "sha256": "ed9cb59ab0a8795af570f8ee2a8b47e700e89fb498c6bcf306a83c167649ac2f"
+    },
+    {
+      "target": "HAL_Lib/STM32G431CBU/STM32G431CBU.cpp",
+      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.0/STM32G431CBU.cpp",
+      "sha256": "336e3e66ab99a3a8b06dfbad1cbd06e59f20a1823a7c236ac8bf5cc1d8ebffb9"
+    },
+    {
+      "target": "HAL_Lib/STM32G431CBU/STM32G431CBU.hpp",
+      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.0/STM32G431CBU.hpp",
+      "sha256": "0ac8dc9ddb604360529063a2fe88f0e73a6238ef1d56c22409ab2564d3b89156"
+    },
+    {
+      "target": "main.cpp",
+      "path": "controllers/stm32g431cb/examples/04_mini_DIO_HAL/main.cpp",
+      "sha256": "2a4a8c863180c1202ed14d12f9fba22e523d91067a3feea3e92dcd41b596058a"
+    },
+    {
+      "target": "README.md",
+      "path": "controllers/stm32g431cb/examples/04_mini_DIO_HAL/README.md",
+      "sha256": "6fd0d6d6ce37fc8d57f87c9f89dfc960a5f2c1bc2689a596a3f812a37850de55"
+    },
+    {
+      "target": "HAL_Lib/include/CMSIS-LICENSE.txt",
+      "path": "controllers/stm32g431cb/includes/CMSIS-LICENSE.txt",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    {
+      "target": "HAL_Lib/include/ST-LICENSE.md",
+      "path": "controllers/stm32g431cb/includes/ST-LICENSE.md",
+      "sha256": "44fd163ed2e04fe99f519f1093c2c39b21d9cc9371071de902ff0c2c8c3c57dc"
+    }
+  ]
+}

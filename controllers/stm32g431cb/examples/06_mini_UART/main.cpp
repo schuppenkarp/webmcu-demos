@@ -1,0 +1,55 @@
+#include "HAL.hpp"
+#include "Units.hpp"
+#include "Ring_Buffer.h"
+#include "StringBuffer.h"
+#include "FloatIntegrator.hpp"
+
+using namespace Units;
+
+RingBuffer<char, 1024> UART_RXdata;
+StringBuffer<256>      UART_TXdata;
+uint32_t               seconds;
+
+void Task1(float dt, bool Reset) 
+{
+  (void)dt; // dt is not used in this task
+
+  // Calculate the seconds count.
+  seconds = seconds + 1;
+
+  // Output image: TX buffer content.
+  if (UART_TXdata.GetFree() >= 14) {
+    UART_TXdata.printU32(seconds, 0, false);
+    UART_TXdata.print(" s\r\n");
+  }
+
+  // Output image: PB1 (green LED toggles on each  UART send event).
+  uC.DO.toggle(PB1);
+
+  // Output image: PB2, controlled by received ASCII commands.
+  char received;
+  if (Reset) UART_RXdata.clear();
+  else if (UART_RXdata.pop(&received)) {
+    if      (received == '0') uC.DO.write(PB2, false);
+    else if (received == '1') uC.DO.write(PB2, true);
+  }
+}
+
+void Task2(float dt, bool Reset) {
+  (void)dt; // Communication needs no application time calculation.
+  (void)Reset;
+
+  // Communication only: move bytes between UART FIFOs and ring buffers.
+  // Each call transfers at most eight bytes per direction.
+  uC.UART.read(USART3, UART_RXdata);
+  uC.UART.write(USART3, UART_TXdata);
+}
+
+extern "C" int main() {
+  uC.Clock.set(ExternalOscillator, 160 * MHz, 8 * MHz, PF1                                  ); // HSE bypass + PLL: CPU/APB/timers at 160 MHz.
+  uC.UART.set (USART3            , 160 * MHz, 1 * MBaud, PB10, PB11                         ); // USART3: 1 Mbit/s, 8N1, FIFO enabled.
+  uC.Task.set (TIM17             , 160 * MHz, 10 * kHz,  1 * Hz , Task1, 2, startImmediate  ); // TIM17: 10 kHz counter, 1 Hz task -> PSC=15999, ARR=9999, dt=1 s.
+  uC.Task.set (TIM6              , 160 * MHz,  1 * MHz, 25 * kHz, Task2, 1, startImmediate  ); // TIM6: 1 MHz counter, 25 kHz task -> PSC=159, ARR=39, dt=40 us.
+
+  while(true) __NOP();
+}

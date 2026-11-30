@@ -2,3 +2,6 @@
 controllers/** -text
 libraries/** -text
 webmcu-libraries.json -text
+
+webmcu-collection.json -text
+webmcu-source.json -text

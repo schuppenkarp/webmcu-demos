@@ -1,0 +1,59 @@
+{
+  "id": "01_mini_blink__direct_addresses",
+  "name": "01_mini_Blink__Direct_Addresses",
+  "description": "# 01 - Mini Blink - Direct Addresses\n\nPB1 -> series resistor -> LED -> GND. STM32G431CB after reset, using HSI16.\n\nThe program controls PB1 directly through memory addresses. No peripheral\nheaders or initialization functions are used. All register accesses are in\nmain.cpp; the busy-wait delay is deliberately approximate.\n\nThe operations are performed in this order:\n\n1. Set bit 1 in RCC_AHB2ENR to enable the GPIOB clock.\n2. Clear bit 3 in GPIOB_MODER to change PB1 from reset analog mode to output mode.\n3. Set bit 1 in GPIOB_ODR to turn the LED on.\n4. Wait for 400000 loop iterations.\n5. Clear bit 1 in GPIOB_ODR to turn the LED off.\n6. Wait for 400000 loop iterations and repeat from step 3.\n\nExample 02_mini_Blink__ST_Registernames uses the same operations and ordering\nwith ST register names instead of numeric addresses.\n\nStartup provides only the stack pointer, reset vector, and a branch to main.\nIt does not initialize an IRQ table, RAM, global/static data, or C++ constructors.\nUse the complete startup from the HAL examples for larger applications.\n",
+  "controller": "STM32G431CB",
+  "format": "files",
+  "project": {
+    "name": "01_mini_Blink__Direct_Addresses",
+    "active": "main.cpp",
+    "config": {
+      "programmer": "stlink",
+      "controller": "STM32G431CB",
+      "cpu": "cortex-m4",
+      "fpu": "none",
+      "flashBase": 134217728,
+      "flashKiB": 128,
+      "ramBase": 536870912,
+      "ramKiB": 22,
+      "linkerScript": "stm32g431cb.ld",
+      "compilerOptions": [],
+      "cOptions": [],
+      "cppOptions": [],
+      "linkerOptions": [],
+      "defines": [],
+      "includePaths": [
+        "."
+      ],
+      "cStandard": "c17",
+      "standard": "c++17",
+      "optimization": "0",
+      "lto": "off",
+      "omitDebugInfo": false
+    },
+    "watches": [],
+    "folders": []
+  },
+  "files": [
+    {
+      "target": "main.cpp",
+      "path": "controllers/stm32g431cb/examples/01_mini_Blink__Direct_Addresses/main.cpp",
+      "sha256": "6f17ce9b16f9211907133142f2b6c9422b0029edcb42eb42ceaa4e23250ebdf8"
+    },
+    {
+      "target": "README.md",
+      "path": "controllers/stm32g431cb/examples/01_mini_Blink__Direct_Addresses/README.md",
+      "sha256": "fbe22176fa7243f321549313252ab0c04a372e49c03744e9431bf0d705565dbf"
+    },
+    {
+      "target": "startup.s",
+      "path": "controllers/stm32g431cb/examples/01_mini_Blink__Direct_Addresses/startup.s",
+      "sha256": "990868fac135f178cba87bb8ae6180ada99b57dafa079d1f4133c612d5ae64de"
+    },
+    {
+      "target": "stm32g431cb.ld",
+      "path": "controllers/stm32g431cb/examples/01_mini_Blink__Direct_Addresses/stm32g431cb.ld",
+      "sha256": "c735e239f3934795ecd9ae4fe98ce9f572b28f11b62008c36fee4c50643aacd3"
+    }
+  ]
+}

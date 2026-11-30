@@ -1,40 +1,17 @@
-# webMCU · Controllerpakete und Beispiele
+# webMCU Controller, Bibliotheken und Mini-Projekte
 
-Referenz: STM32G431CB, ST-Link V3. Keine HAL, kein Arduino.
+Sechs STM32G431CB-Lernprojekte: direkte Registeradressen, ST-Registernamen, DIO per Register, DIO mit eigener HAL_Lib, Task und UART. **05_mini_Task** ist zusätzlich das integrierte Startprojekt von webMCU.
 
-- [Controller, Registerheader und Startup](controllers/stm32g431cb/)
-- [Gemeinsame GPIO-/UART-/CAN-APIs 3.0](libraries/README.md)
-- [STM32G431CB-Adapter](controllers/stm32g431cb/libraries/)
-- [Fünf Beispiele](controllers/stm32g431cb/examples/): GPIO, UART, CAN, zwei minimale PB1-Blinker.
+`controllers/stm32g431cb/examples/<Projekt>/example.json` referenziert die benötigten Dateien. Herstellerheader liegen unter `includes/`, controllerspezifische Bibliotheken unter `libraries/mini-hal/`, gemeinsame HTL-Helfer unter `libraries/mini-htl/`. Gemeinsame Dateien werden nicht in jedem Beispiel erneut gepflegt. Bei Installation entstehen die ursprünglichen Projektpfade HAL_Lib/ und HTL_Lib/.
 
-Gemeinsame Header liegen unter libraries/<id>/<revision>/, hardwareabhängige
-Implementierungen unter controllers/<controller>/libraries/<id>/<revision>/.
-Die IDE installiert den gemeinsamen Header und den passenden Adapter zusammen.
-Alte Revisionen 1.0/2.0 bleiben inhaltlich unverändert beim Controller erhalten.
+`Reset == true` initialisiert den Task; zyklische Timeraufrufe erhalten `Reset == false`. 05/06 verwenden die gelieferten 160-MHz-Einstellungen. Physische Abnahme am Board steht noch aus.
 
-Controllerheader liegen in includes/, Startup in src/, Linkervorlagen in linker/.
-Im erzeugten Projekt heißt der Headerpfad include/stm32g431xx.h. Herstellerdateien
-und Lizenzen sind unverändert; headers.lock.json dokumentiert die Herkunft.
+Der Katalog und der öffentliche Dateihashindex werden im Anwendungsrepository mit `node scripts/prepare-register-libraries.mjs` erzeugt. Nur für eine bewusste Änderung des integrierten Beispiels anschließend `node scripts/sync-builtin-project.mjs` ausführen und die Anwendung neu bauen. Die übrigen Beispiele aktualisieren sich aus Git ohne IDE-Neubuild. Bestehende Projekte werden nie automatisch ersetzt.
 
-Die Beispiele im Quellbaum enthalten main.cpp, README.md und example.json.
-Das Manifest verweist direkt auf diese Quellen und die gemeinsamen Controller-
-und Librarydateien. Im Repository liegen keine Demo-ZIPs oder zusätzlichen
-Kopien der Header und Libraries in den Beispielordnern.
+Hersteller-Lizenzhinweise bleiben bei den Includes erhalten. Bestehende veröffentlichte Bibliotheksrevisionen bleiben aus Kompatibilitätsgründen verfügbar; frühere Beispiele sind nur noch in der Git-Historie.
 
-In der IDE: Bibliotheken → Quellen verwalten. Weitere GitHub-Repositories oder
-lokale Ordner mit webmcu-libraries.json und/oder webmcu-collection.json können
-zusätzlich verbunden werden. Die Manifeste hier sind die Formatvorlage.
+## Controllerprofile
 
-Libraries unter MIT; Herstellerheader unter ihren enthaltenen ST-/CMSIS-Lizenzen.
-Builds und Registersimulationen sind geprüft; physische UART-/CAN-/DFU-Abnahme offen.
+STM32F030C8, STM32F105RC, STM32F303K8, STM32F334K4, STM32G431CB, STM32L431RC, STM32L476RE und STM32H723ZG liegen jeweils unter controllers/<id>/controller.json. ST-Datenblattlinks sind direkt im Profil hinterlegt. Die sieben neuen Profile enthalten CPU/FPU, Flash, getrennte RAM-Bänke und Taktgrenze; sie sind ausdrücklich profile-only, noch keine fertigen Header-/Startup-/Peripheriepakete. Die G431-Beispiele sind nicht automatisch für andere Controller geeignet.
 
-## Demos ohne Archive
-
-webmcu-collection.json verweist auf normale Dateien unter controllers/ und
-libraries/. Die IDE lädt und prüft sie direkt aus diesem Git und speichert
-sie lokal für Offline-Nutzung. Projektmetadaten und erzeugte Lockdateien
-liegen separat; gemeinsame Header und Libraryadapter werden nicht kopiert.
-Neue Git-Stände aktualisieren den Vorlagenkatalog, niemals bestehende Projekte.
-
-## FPU (Controllerpaket 1.1.0)
-Normale STM32G431CB-Demos nutzen FPv4-SP-D16 mit softfp-ABI. Reset aktiviert CP10/CP11 vor RAM-Initialisierung und C++-Konstruktoren. Die beiden Minimal-Blinker bleiben mit fpu=none ohne FPU und ohne Runtime-Initialisierung. Bestehende Projektdateien werden durch Katalogupdates nicht überschrieben.
+Beim H723 ist der 192-KiB-Block zwischen ITCM und AXI umschaltbar und daher als bedingter Speicher angegeben; Backup-RAM benötigt zusätzliche Freigaben. Adressen entsprechen dem [ST-Registerheader](https://github.com/STMicroelectronics/cmsis-device-h7/blob/master/Include/stm32h723xx.h).

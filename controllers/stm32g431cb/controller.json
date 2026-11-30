@@ -39,5 +39,12 @@
   "sources": "src",
   "libraries": "libraries",
   "examples": "examples",
-  "fpu": "fpv4-sp-d16"
+  "fpu": "fpv4-sp-d16",
+  "maxCpuHz": 170000000,
+  "documentation": [
+    {
+      "url": "https://www.st.com/resource/en/datasheet/stm32g431cb.pdf",
+      "checked": "2026-11-30"
+    }
+  ]
 }
