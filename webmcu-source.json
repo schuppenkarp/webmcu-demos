@@ -149,6 +149,27 @@
       "mode": "100644"
     },
     {
+      "path": "controllers/stm32g431cb/examples/07_mini_CAN/HAL_spec.md",
+      "size": 2932,
+      "sha": "c66c84a39d4e09104e25cc12c9d39b3b3c53f281",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/examples/07_mini_CAN/README.md",
+      "size": 6199,
+      "sha": "5b05a4801a11163b98acfc8ace78397659118a80",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/examples/07_mini_CAN/main.cpp",
+      "size": 2778,
+      "sha": "cdb0b86b5dc857f6e960fcbd9dcc427863e1904e",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
       "path": "controllers/stm32g431cb/includes/CMSIS-LICENSE.txt",
       "size": 11357,
       "sha": "8dada3edaf50dbc082c9a125058f25def75e625a",
@@ -471,6 +492,34 @@
       "mode": "100644"
     },
     {
+      "path": "controllers/stm32g431cb/libraries/mini-hal/3.0.0/CAN.cpp",
+      "size": 11788,
+      "sha": "6fcb4867d9d752c3b5d189943314d99752a6ca4e",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/libraries/mini-hal/3.0.0/CAN.hpp",
+      "size": 11663,
+      "sha": "a4ea6fd9e6213612b44bce0deb5789131ead6129",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/libraries/mini-hal/3.0.0/README.md",
+      "size": 129,
+      "sha": "87ffa20eab005b3edee88a6937022e7aca8d2527",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/libraries/mini-hal/3.0.0/STM32G431CBU.hpp",
+      "size": 270,
+      "sha": "fc83a4e2efaa3c1fdb7db3d778983be08b06c852",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
       "path": "controllers/stm32g431cb/libraries/uart/1.0.0/mcu_uart.c",
       "size": 3477,
       "sha": "467f884e435f2692625ff845845c1b32bbead40a",
@@ -604,6 +653,13 @@
       "mode": "100644"
     },
     {
+      "path": "libraries/mini-htl/1.2.0/Ring_Buffer.h",
+      "size": 2271,
+      "sha": "cc1088182ff8eb0b7b35e0c44d9d51728b918a6a",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
       "path": "libraries/uart/3.0.0/mcu_uart.h",
       "size": 2163,
       "sha": "488635144d53565a11bc1f4f82dfba069e21d3ad",
@@ -612,8 +668,8 @@
     },
     {
       "path": "webmcu-collection.json",
-      "size": 51511,
-      "sha": "14e10f1db177345c21730585f77802fa9e1e0f58",
+      "size": 61642,
+      "sha": "daceed60c3e371c7ac6df6394c40f7288700feb3",
       "type": "blob",
       "mode": "100644"
     },

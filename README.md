@@ -1,6 +1,6 @@
 # webMCU Controller, Bibliotheken und Mini-Projekte
 
-Sechs STM32G431CB-Lernprojekte: direkte Registeradressen, ST-Registernamen, DIO per Register, DIO mit eigener HAL_Lib, Task und UART. **05_mini_Task** ist zusätzlich das integrierte Startprojekt von webMCU.
+Sieben STM32G431CB-Lernprojekte: direkte Registeradressen, ST-Registernamen, DIO per Register, DIO mit eigener HAL_Lib, Task, UART und CAN. **05_mini_Task** ist zusätzlich das integrierte Startprojekt von webMCU.
 
 `controllers/stm32g431cb/examples/<Projekt>/example.json` referenziert die benötigten Dateien. Herstellerheader liegen unter `includes/`, controllerspezifische Bibliotheken unter `libraries/mini-hal/`, gemeinsame HTL-Helfer unter `libraries/mini-htl/`. Gemeinsame Dateien werden nicht in jedem Beispiel erneut gepflegt. Bei Installation entstehen die ursprünglichen Projektpfade HAL_Lib/ und HTL_Lib/.
 
@@ -15,3 +15,6 @@ Hersteller-Lizenzhinweise bleiben bei den Includes erhalten. Bestehende veröffe
 STM32F030C8, STM32F105RC, STM32F303K8, STM32F334K4, STM32G431CB, STM32L431RC, STM32L476RE und STM32H723ZG liegen jeweils unter controllers/<id>/controller.json. ST-Datenblattlinks sind direkt im Profil hinterlegt. Die sieben neuen Profile enthalten CPU/FPU, Flash, getrennte RAM-Bänke und Taktgrenze; sie sind ausdrücklich profile-only, noch keine fertigen Header-/Startup-/Peripheriepakete. Die G431-Beispiele sind nicht automatisch für andere Controller geeignet.
 
 Beim H723 ist der 192-KiB-Block zwischen ITCM und AXI umschaltbar und daher als bedingter Speicher angegeben; Backup-RAM benötigt zusätzliche Freigaben. Adressen entsprechen dem [ST-Registerheader](https://github.com/STMicroelectronics/cmsis-device-h7/blob/master/Include/stm32h723xx.h).
+
+## 07_mini_CAN
+CAN-Polling mit UART-Grundgeruest, Tastendruck und LED-Empfang. Neue CAN-/Controllerdateien in mini-hal/3.0.0 und Ringpuffer mit peek in mini-htl/1.2.0; unveraenderte Abhaengigkeiten aus bisherigen Revisionen. Keine Aenderung bestehender Projekte oder des integrierten Beispiels.
