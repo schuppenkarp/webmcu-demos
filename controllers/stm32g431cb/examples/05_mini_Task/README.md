@@ -43,7 +43,7 @@ Do not enable floating-point reassociation such as -ffast-math.
 The debugger watches t.value and t.rest.
 
 HAL_Lib contains Clock, DO, DIO, Task, the controller, STM32/CMSIS headers, and
-microcontroller-specific startup/linker files. HTL_Lib contains Units.hpp and the
+microcontroller-specific startup/linker files. libraries contains Units.hpp and the
 hardware-independent accumulator. Full startup initializes state and supplies
 timer interrupt vectors. There are no busy waits, UART, or communication buffers.
 The physical external oscillator tolerance affects the nominal pulse timing.

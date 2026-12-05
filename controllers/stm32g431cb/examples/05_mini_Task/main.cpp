@@ -1,6 +1,6 @@
-#include "HAL.hpp"
-#include "Units.hpp"
-#include "FloatIntegrator.hpp"
+#include "HAL_Lib/HAL.hpp"
+#include "libraries/units/Units.hpp"
+#include "libraries/math/FloatIntegrator.hpp"
 
 using namespace Units;
 

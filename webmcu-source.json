@@ -38,43 +38,43 @@
     },
     {
       "path": "controllers/stm32g431cb/examples/02_mini_Blink__ST_Registernames/README.md",
-      "size": 1370,
-      "sha": "aa4752bf9c9879859623807e3433720caa28c691",
+      "size": 1357,
+      "sha": "4ccb1fda17db1a5d6552022dbc044fe6096db429",
       "type": "blob",
       "mode": "100644"
     },
     {
       "path": "controllers/stm32g431cb/examples/02_mini_Blink__ST_Registernames/main.cpp",
-      "size": 653,
-      "sha": "e7c354609fdcd6c12320faf0522d4100d17ed1e9",
+      "size": 660,
+      "sha": "6cc16c977357cd10de908151cbc52715c360fc16",
       "type": "blob",
       "mode": "100644"
     },
     {
       "path": "controllers/stm32g431cb/examples/03_mini_DIO__ST_Registernames/README.md",
-      "size": 1548,
-      "sha": "14da4983d590a8f161decc0dbe2af736c452edd6",
+      "size": 1535,
+      "sha": "71cebaca2d6fb25a7d8083889b14fcb67314290a",
       "type": "blob",
       "mode": "100644"
     },
     {
       "path": "controllers/stm32g431cb/examples/03_mini_DIO__ST_Registernames/main.cpp",
-      "size": 1303,
-      "sha": "53c988958b2f282fbe5308bd36a5552738f470c1",
+      "size": 1310,
+      "sha": "8af33323c7ab2a36a1c9144204f82cdbe42ba0a2",
       "type": "blob",
       "mode": "100644"
     },
     {
       "path": "controllers/stm32g431cb/examples/04_mini_DIO_HAL/README.md",
-      "size": 2830,
-      "sha": "47008b76141d177e6472d139e274ba66c99b2db0",
+      "size": 2731,
+      "sha": "40cb19aef1cd17302b8ef7741e5e762d11bf3b65",
       "type": "blob",
       "mode": "100644"
     },
     {
       "path": "controllers/stm32g431cb/examples/04_mini_DIO_HAL/main.cpp",
-      "size": 365,
-      "sha": "fada73c6c81b67912cd1aa3e0b7c6a0b8410b06b",
+      "size": 373,
+      "sha": "d65447497547ba29ff1b18a537cfd172b03a293d",
       "type": "blob",
       "mode": "100644"
     },
@@ -87,36 +87,36 @@
     },
     {
       "path": "controllers/stm32g431cb/examples/05_mini_Task/README.md",
-      "size": 3135,
-      "sha": "67bed137eab0111a8d71b491c38ff41ff0a6888b",
+      "size": 3137,
+      "sha": "8661552eaa43e80813640432bb5f9b9354cfbaf6",
       "type": "blob",
       "mode": "100644"
     },
     {
       "path": "controllers/stm32g431cb/examples/05_mini_Task/main.cpp",
-      "size": 929,
-      "sha": "44a65127e222662da170c1effedfb88949c43106",
+      "size": 968,
+      "sha": "07d5bcd8f3164c8752166d8fcdd1bcc057d55b72",
       "type": "blob",
       "mode": "100644"
     },
     {
       "path": "controllers/stm32g431cb/examples/06_mini_UART/HAL_spec.md",
-      "size": 1808,
-      "sha": "7bb4031e4d1a4555adcc361a3e088d8a8500bb77",
+      "size": 1818,
+      "sha": "554f3cf54e10d12cb43726bcd7e3aba0d65eb9f4",
       "type": "blob",
       "mode": "100644"
     },
     {
       "path": "controllers/stm32g431cb/examples/06_mini_UART/README.md",
-      "size": 6089,
-      "sha": "a6116342a61e9db87a2a7f1ce0e258581e480042",
+      "size": 6098,
+      "sha": "88ca49770817a892aa8de6b8d46d5266031f9834",
       "type": "blob",
       "mode": "100644"
     },
     {
       "path": "controllers/stm32g431cb/examples/06_mini_UART/main.cpp",
-      "size": 2311,
-      "sha": "e63b5f23fb1b74e2a6010b6c8dd5da6d176a0c20",
+      "size": 2386,
+      "sha": "c14a4de401cf6c947032563215aee2ac832a6e2c",
       "type": "blob",
       "mode": "100644"
     },
@@ -129,15 +129,15 @@
     },
     {
       "path": "controllers/stm32g431cb/examples/07_mini_CAN/README.md",
-      "size": 6583,
-      "sha": "dba60e69b004dc8d8713ae114311be232f5055db",
+      "size": 6573,
+      "sha": "d3cf15cedffc402b4604690f36d95310fb2203da",
       "type": "blob",
       "mode": "100644"
     },
     {
       "path": "controllers/stm32g431cb/examples/07_mini_CAN/main.cpp",
-      "size": 3214,
-      "sha": "643707f4472632126b415d62c6c650eb3b450e0c",
+      "size": 3274,
+      "sha": "0069a4107422ee2850d7bed0b95d39cc0d5ff1aa",
       "type": "blob",
       "mode": "100644"
     },
@@ -213,8 +213,8 @@
     },
     {
       "path": "controllers/stm32g431cb/libraries/can/CAN.hpp",
-      "size": 11663,
-      "sha": "a4ea6fd9e6213612b44bce0deb5789131ead6129",
+      "size": 11676,
+      "sha": "46a774d3e521dce3d63ae9299800410d7a9f78aa",
       "type": "blob",
       "mode": "100644"
     },
@@ -227,15 +227,15 @@
     },
     {
       "path": "controllers/stm32g431cb/libraries/clock/Clock.hpp",
-      "size": 2021,
-      "sha": "f85a68873292dae4ce4920c46aaa58e9e1a21808",
+      "size": 2034,
+      "sha": "aa2e406a39a16e515eaecf71ff59475d489d0a88",
       "type": "blob",
       "mode": "100644"
     },
     {
       "path": "controllers/stm32g431cb/libraries/controller/HAL.hpp",
-      "size": 54,
-      "sha": "e189450e627f4ae993c41d14520fe00b4276f5e9",
+      "size": 44,
+      "sha": "ba453bfa01392afcacf42f1ee7847158f6e37909",
       "type": "blob",
       "mode": "100644"
     },
@@ -255,8 +255,8 @@
     },
     {
       "path": "controllers/stm32g431cb/libraries/controller/task-uart-can/README.md",
-      "size": 129,
-      "sha": "87ffa20eab005b3edee88a6937022e7aca8d2527",
+      "size": 131,
+      "sha": "e896a8da31ff2392d6ce0fac5bb4ea962b6f6056",
       "type": "blob",
       "mode": "100644"
     },
@@ -269,8 +269,8 @@
     },
     {
       "path": "controllers/stm32g431cb/libraries/controller/task-uart/README.md",
-      "size": 344,
-      "sha": "e829a30432ac40f5a65afc66083ce03fcca64746",
+      "size": 338,
+      "sha": "f491ecdad32708e4ebd0437330e1a8c6a9741b43",
       "type": "blob",
       "mode": "100644"
     },
@@ -297,8 +297,8 @@
     },
     {
       "path": "controllers/stm32g431cb/libraries/gpio/DIO.hpp",
-      "size": 2393,
-      "sha": "1dbb261c6d68a4fc53587068780321efd8bdbba5",
+      "size": 2406,
+      "sha": "f738992cc6dff79966d249087be988406b9d8946",
       "type": "blob",
       "mode": "100644"
     },
@@ -325,8 +325,8 @@
     },
     {
       "path": "controllers/stm32g431cb/libraries/gpio/basic/DIO.hpp",
-      "size": 755,
-      "sha": "24827208cb2e1890f297d8ed28002b739e5d6f69",
+      "size": 768,
+      "sha": "e329ff1ea487bd241c0cccb1c4bc0b9d0fec3736",
       "type": "blob",
       "mode": "100644"
     },
@@ -353,8 +353,8 @@
     },
     {
       "path": "controllers/stm32g431cb/libraries/task/Task.hpp",
-      "size": 1854,
-      "sha": "3ef7db2c079eaa3fc990a613f46ce666c245556b",
+      "size": 1867,
+      "sha": "8e382fea945e4f4b4fbc8b50938c1a86232fe2bc",
       "type": "blob",
       "mode": "100644"
     },
@@ -367,8 +367,8 @@
     },
     {
       "path": "controllers/stm32g431cb/libraries/uart/UART.hpp",
-      "size": 3308,
-      "sha": "196003033316e7f726d36c46ad821850bbeff823",
+      "size": 3321,
+      "sha": "54b46e914b7689fa60b8e140de4900309a1a6738",
       "type": "blob",
       "mode": "100644"
     },
@@ -423,8 +423,8 @@
     },
     {
       "path": "webmcu-collection.json",
-      "size": 61100,
-      "sha": "b76eb55cc9bd3dc6eca8ecb0d7cf5ee853a6faad",
+      "size": 59995,
+      "sha": "21ed925053e9686abfd69e7563a6669f716f4f73",
       "type": "blob",
       "mode": "100644"
     }

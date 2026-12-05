@@ -1,5 +1,5 @@
 // STM32G431CB - Minimal blink example for the LED on PB1.
-#include "stm32g431xx.h"
+#include "Vendor/stm32g431xx.h"
 
 /**
  * @brief Blinkt PB1 über die STM32-Registernamen mit einer einfachen Warteschleife.

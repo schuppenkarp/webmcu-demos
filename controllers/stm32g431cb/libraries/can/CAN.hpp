@@ -1,5 +1,5 @@
 #pragma once
-#include "stm32g431xx.h"
+#include "../../Vendor/stm32g431xx.h"
 #include "DIO.hpp"
 
 /** STM32G431 FDCAN1: Classic CAN Datenframes (0..8 Bytes), Remote-Frames verworfen, Polling, keine CAN-Interrupts. */

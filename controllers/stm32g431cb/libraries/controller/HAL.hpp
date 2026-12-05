@@ -1,2 +1,2 @@
 #pragma once
-#include "STM32G431CBU/STM32G431CBU.hpp"
+#include "uC/STM32G431CBU.hpp"

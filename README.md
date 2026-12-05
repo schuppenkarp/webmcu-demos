@@ -17,8 +17,19 @@ Die IDE übernimmt die zum Beispiel gehörenden Bibliotheksdateien, Header und
 Projekteinstellungen. Doxygen an den Funktionen erscheint beim Hover im Editor.
 
 Die Beispiele liegen unter `controllers/stm32g431cb/examples`. Jede
-`example.json` nennt die installierten Zielpfade und die gemeinsamen
-Quelldateien. Die Bibliotheken sind nach ihrer Aufgabe organisiert:
+`example.json` ordnet die gemeinsamen Quelldateien ihren Zielpfaden im
+installierten Projekt zu.
+
+Im angelegten Projekt liegen `main.cpp` und `.stm32-project.json` im
+Projektstamm. `HAL_Lib/HAL.hpp` stellt das Controllerobjekt bereit.
+`HAL_Lib/uC` enthält die Controller-HAL, Startup und Linkerskript.
+`HAL_Lib/board` wird leer für künftige boardspezifische Dateien angelegt.
+`Vendor` enthält die unveränderten STM32- und CMSIS-Header samt Lizenzen.
+Unter `libraries` liegen die hardwareunabhängigen Dateien nach Funktion.
+Jedes Beispiel enthält nur die für dieses Projekt benötigten Dateien.
+Bei 01–03 liegen Startup und Linkerskript direkt im Projektstamm.
+
+Im Repository sind gemeinsame Quellen nach ihrer Aufgabe organisiert.
 
 - `libraries/buffers`, `libraries/math` und `libraries/units` enthalten die
   Hardware-unabhängigen Puffer, Rechenhilfen und Einheiten.
@@ -32,7 +43,8 @@ Quelldateien. Die Bibliotheken sind nach ihrer Aufgabe organisiert:
 
 Git dokumentiert die Versionen. Die Pfade in `example.json` bleiben fachlich
 benannt. Die Katalog-Prüfsummen kontrollieren die heruntergeladenen Dateien.
-Beim Anlegen eines Projekts gibt `target` die bisherigen Include-Pfade vor.
+In den offiziellen Beispielen ist `includePaths` leer. Lokale Includes geben
+den Pfad relativ zur einbindenden Datei an.
 STM32G431CB ist das einzige Controllerprofil dieser Sammlung.
 
 `webmcu-collection.json` und `webmcu-source.json` erzeugt das

@@ -14,16 +14,16 @@ DIO.hpp declares only the four LED outputs PB1, PB2, PC6, and PC14, plus PC15.
 |---|---|
 | main.cpp | Application using the public HAL interface |
 | HAL_Lib/HAL.hpp | Public include entry point |
-| HAL_Lib/STM32G431CBU/STM32G431CBU.hpp | Controller containing DI and DO; declares uC |
-| HAL_Lib/STM32G431CBU/STM32G431CBU.cpp | Defines the global controller instance uC |
-| HAL_Lib/STM32G431CBU/DIO.hpp | Port descriptors, GPIO clock activation, four LED pins, and the button pin |
-| HAL_Lib/STM32G431CBU/DI.hpp | Declares the only input method: read |
-| HAL_Lib/STM32G431CBU/DI.cpp | Enables digital input when needed and reads IDR |
-| HAL_Lib/STM32G431CBU/DO.hpp | Declares the only output method: write |
-| HAL_Lib/STM32G431CBU/DO.cpp | Writes BSRR and selects output mode directly |
-| HAL_Lib/include/ | Required STM32 device and CMSIS headers |
-| HAL_Lib/STM32G431CBU/startup.s | Microcontroller-specific firmware startup |
-| HAL_Lib/STM32G431CBU/stm32g431cb.ld | Microcontroller-specific memory layout |
+| HAL_Lib/uC/STM32G431CBU.hpp | Controller containing DI and DO; declares uC |
+| HAL_Lib/uC/STM32G431CBU.cpp | Defines the global controller instance uC |
+| HAL_Lib/uC/DIO.hpp | Port descriptors, GPIO clock activation, four LED pins, and the button pin |
+| HAL_Lib/uC/DI.hpp | Declares the only input method: read |
+| HAL_Lib/uC/DI.cpp | Enables digital input when needed and reads IDR |
+| HAL_Lib/uC/DO.hpp | Declares the only output method: write |
+| HAL_Lib/uC/DO.cpp | Writes BSRR and selects output mode directly |
+| Vendor/ | Required STM32 device and CMSIS headers |
+| HAL_Lib/uC/startup.s | Microcontroller-specific firmware startup |
+| HAL_Lib/uC/stm32g431cb.ld | Microcontroller-specific memory layout |
 
 ## Write operation
 

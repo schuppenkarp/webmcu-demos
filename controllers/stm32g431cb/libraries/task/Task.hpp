@@ -1,5 +1,5 @@
 #pragma once
-#include "stm32g431xx.h"
+#include "../../Vendor/stm32g431xx.h"
 
 using TaskCallback = void (*)(float dt, bool Reset);
 

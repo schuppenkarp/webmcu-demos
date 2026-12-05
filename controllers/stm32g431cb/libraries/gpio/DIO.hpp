@@ -1,6 +1,6 @@
 #pragma once
 
-#include "stm32g431xx.h"
+#include "../../Vendor/stm32g431xx.h"
 
 // Port and pin descriptors; only clock activation is shared.
 struct Port {

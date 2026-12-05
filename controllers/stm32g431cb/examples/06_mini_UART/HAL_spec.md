@@ -10,7 +10,7 @@
 - No UART interrupts, DMA, CAN implementation, parsing, or formatting in Task2.
 - Main consumes RX data; Task1 produces TX data. Each ring buffer has one
   producer and one consumer, including nested timer interrupt use.
-- Hardware-independent buffers reside in the project-local HTL_Lib directory.
+- Hardware-independent buffers reside in the project-local libraries directory.
 - Full interrupt-capable startup initializes data, BSS, and constructors.
 
 - Task.set takes TaskStartTrigger startTrigger as its final parameter.
@@ -18,7 +18,7 @@
 - Task.set assigns the requested interrupt priority before starting its timer.
 
 Frequency and baud-rate arguments use the hardware-independent factors from
-HTL_Lib/Units.hpp, for example 160 * MHz, 1 * MHz, 25 * kHz, and 1 * MBaud.
+libraries/units/Units.hpp, for example 160 * MHz, 1 * MHz, 25 * kHz, and 1 * MBaud.
 
 - Callbacks take (float dt, bool Reset); initialization runs once before start.
 - Configure Task1 before Task2 so buffers are initialized before polling begins.

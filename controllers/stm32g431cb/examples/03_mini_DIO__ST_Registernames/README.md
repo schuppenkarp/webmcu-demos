@@ -28,8 +28,8 @@ Each loop iteration performs the same GPIO actions as the HAL example:
 
 ## Files and build
 
-HAL_Lib/include contains the required STM32 and CMSIS headers.
-HAL_Lib/STM32G431CBU contains startup.s and stm32g431cb.ld.
+Vendor contains the required STM32 and CMSIS headers.
+the project root contains startup.s and stm32g431cb.ld.
 The structure, startup, linker script, and build settings are copied from example
 02: no FPU, no optimization, and no LTO. Startup provides only the stack pointer,
 reset vector, and branch to main; there is no RAM or C++ constructor initialization.

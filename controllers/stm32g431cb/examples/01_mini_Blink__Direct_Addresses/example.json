@@ -22,9 +22,7 @@
       "cppOptions": [],
       "linkerOptions": [],
       "defines": [],
-      "includePaths": [
-        "."
-      ],
+      "includePaths": [],
       "cStandard": "c17",
       "standard": "c++17",
       "optimization": "0",

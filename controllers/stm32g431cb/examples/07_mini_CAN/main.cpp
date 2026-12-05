@@ -1,7 +1,7 @@
-#include "HAL.hpp"
-#include "Units.hpp"
-#include "Ring_Buffer.h"
-#include "StringBuffer.h"
+#include "HAL_Lib/HAL.hpp"
+#include "libraries/units/Units.hpp"
+#include "libraries/buffers/Ring_Buffer.h"
+#include "libraries/buffers/StringBuffer.h"
 using namespace Units;
 
 // Puffer zwischen Anwendung (Task1) und Hardware-Polling (Task2).

@@ -49,11 +49,11 @@ The short once-per-second messages fit comfortably at the configured baud rate.
 
 HAL_Lib contains only Clock, DO, DIO, Task, UART, the controller, and required
 STM32/CMSIS headers. Task.cpp lists TIM6 and TIM17 only.
-HTL_Lib contains hardware-independent Ring_Buffer.h and StringBuffer.h.
+libraries/buffers contains hardware-independent Ring_Buffer.h and StringBuffer.h.
 Each project keeps its own dependencies to remain self-contained.
 UART.hpp accepts buffer types as templates and does not depend on StringBuffer.
 
-startup.s and stm32g431cb.ld remain in HAL_Lib/STM32G431CBU. Full startup is
+startup.s and stm32g431cb.ld remain in HAL_Lib/uC. Full startup is
 required to initialize RAM, counters, buffers, and timer state and provide timer
 interrupt vectors. The UART has no dedicated interrupt handler.
 
@@ -75,7 +75,7 @@ modes; sequential calls do not synchronize timers. Task.set accepts the priority
 before starting the timer; no external NVIC calls are required.
 
 Frequency and baud-rate arguments use the hardware-independent factors from
-HTL_Lib/Units.hpp, for example 160 * MHz, 1 * MHz, 25 * kHz, and 1 * MBaud.
+libraries/units/Units.hpp, for example 160 * MHz, 1 * MHz, 25 * kHz, and 1 * MBaud.
 
 ## Callback initialization and output-oriented calculation
 
@@ -89,7 +89,7 @@ Task2 can access them. Task1 accumulates dt using FloatIntegrator and subtracts
 1 * sec after each elapsed second, keeping the fractional remainder. State is
 calculated first; message creation and LED output form the final output block.
 Task2 skips its initialization call and performs only RX/TX transfers cyclically.
-HTL_Lib supplies the complete header-only class in FloatIntegrator.hpp. Addition and assignment of accumulator expressions preserve the residual;
+The complete header-only class is in libraries/math/FloatIntegrator.hpp. Addition and assignment of accumulator expressions preserve the residual;
 assignment from float resets it. Do not enable floating-point reassociation.
 
 Task.set accepts fractional task frequencies as float, including 0.5 * Hz.

@@ -1,8 +1,8 @@
-#include "HAL.hpp"
-#include "Units.hpp"
-#include "Ring_Buffer.h"
-#include "StringBuffer.h"
-#include "FloatIntegrator.hpp"
+#include "HAL_Lib/HAL.hpp"
+#include "libraries/units/Units.hpp"
+#include "libraries/buffers/Ring_Buffer.h"
+#include "libraries/buffers/StringBuffer.h"
+#include "libraries/math/FloatIntegrator.hpp"
 
 using namespace Units;
 

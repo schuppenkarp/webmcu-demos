@@ -30,7 +30,7 @@ Task1 (1 kHz, niedrigere Prioritaet) ist einziger TX-Produzent/RX-Konsument. Tas
 CAN-Bus: CAN_H J1/1, CAN_L J1/2, GND J1/3. V4 enthaelt bereits R20=120 Ohm; Terminierung passend zum gesamten Bus aufbauen. Normalbetrieb benoetigt einen aktiven zweiten Teilnehmer bei gleicher Bitrate, kein Listen-only-Adapter. Bei Bus-Off `uC.CAN.recover()` explizit aufrufen; keine versteckte automatische Wiederholung durch Software.
 
 ## Dateien und Nachweise
-Neue controllerbezogene HAL: HAL_Lib/STM32G431CBU/CAN.hpp + CAN.cpp. uC ergaenzt um CAN. Ring_Buffer.h lokal um peek erweitert. Herstellerheader/Startup unveraendert. Projektdatei .stm32-project.json enthalten.
+Neue controllerbezogene HAL: HAL_Lib/uC/CAN.hpp + CAN.cpp. uC ergaenzt um CAN. Ring_Buffer.h lokal um peek erweitert. Herstellerheader/Startup unveraendert. Projektdatei .stm32-project.json enthalten.
 WASM-Build und Registersimulation erfolgreich; physische CAN-Abnahme steht aus.
 
 Quellen: ST RM0440, Kapitel FDCAN (feste Message-RAM-Aufteilung und Loopback), ST DS12589 (AF9 PB8/PB9), etecMinimalBoard_STM32G431CB_V4.pdf.

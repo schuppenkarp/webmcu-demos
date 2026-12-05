@@ -1,4 +1,4 @@
-#include "HAL.hpp"
+#include "HAL_Lib/HAL.hpp"
 
 /**
  * @brief Demonstriert digitalen Ein- und Ausgang über die Mini-HAL.

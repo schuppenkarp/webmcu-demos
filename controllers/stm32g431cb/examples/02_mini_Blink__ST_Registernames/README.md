@@ -19,9 +19,9 @@ The masks, volatile register accesses, and delay loops are the same as in exampl
 01. ODR accesses are retained to match that example's exact operation sequence.
 The code assumes the GPIO reset configuration. The delay is approximate.
 
-HAL_Lib/include contains the required STM32 and CMSIS headers. The
+Vendor contains the required STM32 and CMSIS headers. The
 microcontroller-specific startup.s and stm32g431cb.ld are stored in
-HAL_Lib/STM32G431CBU. Startup and linker contents and compiler settings match
+the project root. Startup and linker contents and compiler settings match
 example 01: no FPU, no optimization, and no LTO. Startup only supplies the stack
 pointer, reset vector, and branch to main; it does not initialize RAM or C++
 constructors.
