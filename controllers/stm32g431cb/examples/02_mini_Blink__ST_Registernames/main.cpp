@@ -1,6 +1,9 @@
 // STM32G431CB - Minimal blink example for the LED on PB1.
 #include "stm32g431xx.h"
 
+/**
+ * @brief Blinkt PB1 über die STM32-Registernamen mit einer einfachen Warteschleife.
+ */
 extern "C" int main()
 {
   RCC->AHB2ENR |= 1u << 1;    // Enable the GPIOB clock.

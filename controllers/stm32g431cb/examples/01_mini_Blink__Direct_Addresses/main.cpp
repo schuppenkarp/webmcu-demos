@@ -1,5 +1,8 @@
 // STM32G431CB - Minimal Blinky für LED an Portpin PB1.
 
+/**
+ * @brief Blinkt PB1 über direkte Registeradressen mit einer einfachen Warteschleife.
+ */
 extern "C" int main() 
 {
   *(volatile unsigned *)0x4002104C |= 1u << 1;    // RCC_AHB2ENR: Enable the GPIOB clock.

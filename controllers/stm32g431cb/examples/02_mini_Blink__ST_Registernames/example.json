@@ -84,7 +84,7 @@
     {
       "target": "main.cpp",
       "path": "controllers/stm32g431cb/examples/02_mini_Blink__ST_Registernames/main.cpp",
-      "sha256": "1139d683583f37e6d02ce90125f4e26314c37eb3dd1c2229cbc4e7093e7803db"
+      "sha256": "99d0f8f275097d49e546ce25660abc9cd5bdb3ccccf45211722342f352a6423b"
     },
     {
       "target": "README.md",

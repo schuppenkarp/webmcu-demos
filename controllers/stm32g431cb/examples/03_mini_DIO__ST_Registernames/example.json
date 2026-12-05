@@ -84,7 +84,7 @@
     {
       "target": "main.cpp",
       "path": "controllers/stm32g431cb/examples/03_mini_DIO__ST_Registernames/main.cpp",
-      "sha256": "376b5ebe1cc3adb11b33d56da86654156b8a11f0853a8c19ef5fdcc277570a9a"
+      "sha256": "10066e761351dbe58d2013b65294a0d9b5cec3a159be1815ee4f400c68a29128"
     },
     {
       "target": "README.md",

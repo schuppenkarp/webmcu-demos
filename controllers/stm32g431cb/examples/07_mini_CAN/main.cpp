@@ -11,6 +11,10 @@ RingBuffer<CAN::Message, 64> CAN_TXdata;
 RingBuffer<CAN::Message, 64> CAN_RXdata;
 
 // Task1: Tastendruck sendet eine Nachricht; Empfang schaltet die zweite LED um.
+/**
+ * @brief Sendet auf einer Tastenflanke und zeigt empfangene CAN-Frames an der LED an.
+ * @param Reset true beim einmaligen Aufruf vor dem Timerstart.
+ */
 void Task1(float /*dt*/, bool Reset) {
   static bool wasPressed = false;
   if (Reset) { wasPressed = !uC.DI.read(PC15); return; }
@@ -34,6 +38,10 @@ void Task1(float /*dt*/, bool Reset) {
 // -----------------------------------------------------------------------------
 // Task2: Kommunikation (25 kHz) - UART und CAN per Polling
 // -----------------------------------------------------------------------------
+/**
+ * @brief Bedient UART und CAN zyklisch über getrennte RX- und TX-Puffer.
+ * @param Reset true vor dem Timerstart. Transfer läuft erst im zyklischen Aufruf.
+ */
 void Task2(float /*dt*/, bool Reset) {
   if (Reset) return;
   // Ein gemeinsamer Kommunikationstask: kein Warten, keine Textformatierung.
@@ -46,6 +54,9 @@ void Task2(float /*dt*/, bool Reset) {
 // -----------------------------------------------------------------------------
 // Initialisierung und Einstellungen
 // -----------------------------------------------------------------------------
+/**
+ * @brief Richtet Takt, UART und CAN ein und startet Tastenverarbeitung und Kommunikation.
+ */
 extern "C" int main() {
   uint32_t clockHz = uC.Clock.set(ExternalOscillator, 160 * MHz, 8 * MHz, PF1);
   // 1. Board und UART

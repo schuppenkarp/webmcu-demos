@@ -220,6 +220,86 @@
           "sha256": "830066cb25e408deba8d02a69775129364dda519a645773182a2889e9d72e391"
         }
       ]
+    },
+    {
+      "id": "gpio",
+      "version": "3.0.1",
+      "title": "GPIO · Pins einfach bedienen",
+      "controller": "STM32G431CB",
+      "description": "C++-Klasse GPIO. Porttakt, Push-Pull/Open-Drain, Ein-/Ausgang, Pull-Widerstände, Geschwindigkeit und Alternate Function. Pinnummern 0–15; keine Bitmasken. Gemeinsame API; STM32G431CB-Adapter.",
+      "usage": "#include \"mcu_gpio.h\"\n\nGPIO led(GPIO::Port::B, 1);\nled.enableClock();\nled.write(false);\nled.mode(GPIO::PushPull);\nled.pull(GPIO::NoPull);\nled.toggle();",
+      "files": [
+        {
+          "name": "mcu_gpio.h",
+          "path": "libraries/gpio/3.0.1/mcu_gpio.h",
+          "sha256": "aad0ba2ae0bde60b34aefd4ba483677a70768eac0244c96c3e9026c26493df9f"
+        },
+        {
+          "name": "mcu_gpio.cpp",
+          "path": "controllers/stm32g431cb/libraries/gpio/3.0.1/mcu_gpio.cpp",
+          "sha256": "bda2c8d59961f8d95914b89da3ce07ade70d59c3ef288360da77b2f7bb1b1414"
+        }
+      ]
+    },
+    {
+      "id": "uart",
+      "version": "3.0.1",
+      "title": "UART · Text und Bytes",
+      "controller": "STM32G431CB",
+      "description": "C++-Klasse UART. USART1/2/3, UART4 und LPUART1. 8N1 mit PCLK, einfache Textausgabe und nicht blockierende Byte-API. Pins separat konfigurieren. Pollbudget ist kein Millisekunden-Timeout. Gemeinsame API; STM32G431CB-Adapter.",
+      "usage": "#include \"mcu_uart.h\"\n\nUART serial(UART::Instance::Port1);\n// Configure PA9/PA10 AF7 first. Actual PCLK2 = 16 MHz.\nif (serial.begin(16000000, 115200)) {\n  serial.print(\"Hallo\\r\\n\", 100000);\n  uint8_t byte;\n  if (serial.tryRead(byte) == UART::Ok) serial.tryWrite(byte);\n}",
+      "files": [
+        {
+          "name": "mcu_uart.h",
+          "path": "libraries/uart/3.0.1/mcu_uart.h",
+          "sha256": "b9d8d18520a9f085447038c89901a9c13e758a84b596865da879fd80716a2f14"
+        },
+        {
+          "name": "mcu_uart.cpp",
+          "path": "controllers/stm32g431cb/libraries/uart/3.0.1/mcu_uart.cpp",
+          "sha256": "4cbb93a32a93725edb432bdd742a652b9959d66a91e954479e54cfdc01740378"
+        }
+      ]
+    },
+    {
+      "id": "can",
+      "version": "3.0.1",
+      "title": "CAN · Senden und Empfangen",
+      "controller": "STM32G431CB",
+      "description": "C++-Klasse CAN. Klassisches CAN auf FDCAN1: 11-/29-Bit-IDs, 0–8 Bytes, alle IDs angenommen. Drei TX-/RX-Plätze, Polling, Bus-Off-/Überlaufmeldung. Internes Loopback für den Einstieg. Kein CAN FD. Gemeinsame API; STM32G431CB-Adapter.",
+      "usage": "#include \"mcu_can.h\"\n\nCAN bus(CAN::Instance::Port1);\nif (bus.begin(16000000, 500000, CAN::InternalLoopback)) {\n  CAN::Message frame;\n  frame.id = 0x123;\n  frame.length = 1;\n  frame.data[0] = 42;\n  bus.send(frame);\n  CAN::Message received;\n  if (bus.receive(received) == CAN::Ok) { /* use received.data */ }\n}",
+      "files": [
+        {
+          "name": "mcu_can.h",
+          "path": "libraries/can/3.0.1/mcu_can.h",
+          "sha256": "d9db1b489111eda0b0cde6ea57173f0656e5ee2c1d8def9325bfac48bbabc792"
+        },
+        {
+          "name": "mcu_can.cpp",
+          "path": "controllers/stm32g431cb/libraries/can/3.0.1/mcu_can.cpp",
+          "sha256": "4c74d288d11a2b5e6b0470cd65121a94830f345dd64dca0b8228291e11e6bf59"
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "version": "2.0.1",
+      "title": "Clock · Taktquelle wählen",
+      "controller": "STM32G431CB",
+      "description": "Taktquelle Internal / ExternalCrystal / ExternalOscillator, Eingangsfrequenz und CPU-Wunschfrequenz. Automatische PLL-Berechnung bis 170 MHz, exakte Frequenz oder Fehler. Clock::settings im Debugger, frequencyHz() liest den aktiven Takt. Enable-Pins bleiben im Projekt.",
+      "usage": "uint32_t hz = Clock::configure(Clock::Source::ExternalOscillator, 8000000u, 168000000u);\nif (!hz) { /* Fehler behandeln */ }\n// Watch: Clock::settings; Abfrage: Clock::frequencyHz()",
+      "files": [
+        {
+          "name": "mcu_clock.h",
+          "path": "libraries/clock/2.0.1/mcu_clock.h",
+          "sha256": "46d73f8839e4a312cccc2f5967d86d7f04b61d9255fa9320a7f89b4d222427a1"
+        },
+        {
+          "name": "mcu_clock.cpp",
+          "path": "controllers/stm32g431cb/libraries/clock/2.0.1/mcu_clock.cpp",
+          "sha256": "830066cb25e408deba8d02a69775129364dda519a645773182a2889e9d72e391"
+        }
+      ]
     }
   ]
 }

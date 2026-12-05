@@ -38,7 +38,7 @@
     {
       "target": "main.cpp",
       "path": "controllers/stm32g431cb/examples/01_mini_Blink__Direct_Addresses/main.cpp",
-      "sha256": "6f17ce9b16f9211907133142f2b6c9422b0029edcb42eb42ceaa4e23250ebdf8"
+      "sha256": "43a0ea0fb0d3ccd2c7d24fd1ed9490948b4a17adf8bce91bbe8cda665b0b905b"
     },
     {
       "target": "README.md",

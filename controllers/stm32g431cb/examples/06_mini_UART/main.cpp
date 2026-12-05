@@ -10,6 +10,10 @@ RingBuffer<char, 1024> UART_RXdata;
 StringBuffer<256>      UART_TXdata;
 uint32_t               seconds;
 
+/**
+ * @brief Stellt den Sekundenzähler als Text für den UART-Sendetask bereit.
+ * @param Reset true beim einmaligen Aufruf vor dem Timerstart.
+ */
 void Task1(float dt, bool Reset) 
 {
   (void)dt; // dt is not used in this task
@@ -35,6 +39,10 @@ void Task1(float dt, bool Reset)
   }
 }
 
+/**
+ * @brief Bedient UART-RX und UART-TX über die beiden Softwarepuffer.
+ * @param Reset true vor dem Timerstart. Transfer läuft erst im zyklischen Aufruf.
+ */
 void Task2(float dt, bool Reset) {
   (void)dt; // Communication needs no application time calculation.
   (void)Reset;
@@ -45,6 +53,9 @@ void Task2(float dt, bool Reset) {
   uC.UART.write(USART3, UART_TXdata);
 }
 
+/**
+ * @brief Richtet den Takt, USART3 und die beiden zyklischen Aufgaben für den UART-Puffer ein.
+ */
 extern "C" int main() {
   uC.Clock.set(ExternalOscillator, 160 * MHz, 8 * MHz, PF1                                  ); // HSE bypass + PLL: CPU/APB/timers at 160 MHz.
   uC.UART.set (USART3            , 160 * MHz, 1 * MBaud, PB10, PB11                         ); // USART3: 1 Mbit/s, 8N1, FIFO enabled.

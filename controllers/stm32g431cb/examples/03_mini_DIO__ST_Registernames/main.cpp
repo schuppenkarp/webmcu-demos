@@ -1,6 +1,9 @@
 // STM32G431CB - Board button and red LED using ST register names.
 #include "stm32g431xx.h"
 
+/**
+ * @brief Liest digitale Eingänge und schaltet Ausgänge über STM32-Register.
+ */
 extern "C" int main() {
   while (true) 
   { 

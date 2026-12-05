@@ -18,3 +18,7 @@ Beim H723 ist der 192-KiB-Block zwischen ITCM und AXI umschaltbar und daher als 
 
 ## 07_mini_CAN
 CAN-Polling mit UART-Grundgeruest, Tastendruck und LED-Empfang. Neue CAN-/Controllerdateien in mini-hal/3.0.0 und Ringpuffer mit peek in mini-htl/1.2.0; unveraenderte Abhaengigkeiten aus bisherigen Revisionen. Keine Aenderung bestehender Projekte oder des integrierten Beispiels.
+
+## Doxygen im Editor
+
+Die Mini-HAL dokumentiert Clock-, Task-, UART- und CAN-Konfiguration direkt an den Deklarationen. Die Hilfe zeigt Einheiten, Wertebereiche, Rückgaben und typische Aufrufe. Auch GPIO, Pufferfunktionen und die Aufgaben der Beispiele haben passende Kommentare. Neue Dokumentation liegt in eigenen Bibliotheksrevisionen. Vorhandene lokale Projekte behalten ihre installierten Revisionen.

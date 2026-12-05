@@ -6,6 +6,10 @@ using namespace Units;
 
 FloatIntegrator t;
 
+/**
+ * @brief Erzeugt einen kurzen LED-Impuls pro Sekunde.
+ * @param Reset true beim einmaligen Aufruf vor dem Timerstart.
+ */
 void Task1(float dt, bool Reset) 
 {
   // compute time within blink-period
@@ -18,6 +22,9 @@ void Task1(float dt, bool Reset)
   else            uC.DO.write(PB1, false);
 }
 
+/**
+ * @brief Konfiguriert den Takt und startet die LED-Aufgabe über TIM17.
+ */
 extern "C" int main() 
 {  
   uC.Clock.set(ExternalOscillator, 160*MHz,  8*MHz, PF1                            ); // HSE bypass + PLL: CPU/APB/timers at 160 MHz.

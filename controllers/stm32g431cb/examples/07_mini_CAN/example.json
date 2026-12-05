@@ -126,8 +126,8 @@
     },
     {
       "target": "HAL_Lib/STM32G431CBU/Clock.hpp",
-      "path": "controllers/stm32g431cb/libraries/mini-hal/2.0.0/Clock.hpp",
-      "sha256": "fc3f18efc929c78a14695ff76ffe1712b9a5a5bc544957a5e4e239fe31801400"
+      "path": "controllers/stm32g431cb/libraries/mini-hal/2.0.1/Clock.hpp",
+      "sha256": "726a8af11caaff33bee1a00a21e46ce1bf5ad082f87c3e83ad55b8e12b1212c5"
     },
     {
       "target": "HAL_Lib/STM32G431CBU/DI.cpp",
@@ -136,8 +136,8 @@
     },
     {
       "target": "HAL_Lib/STM32G431CBU/DI.hpp",
-      "path": "controllers/stm32g431cb/libraries/mini-hal/2.0.0/DI.hpp",
-      "sha256": "2e3ced9954c006862b498f12323860299f2e02938283a4cebb5666ea999aedff"
+      "path": "controllers/stm32g431cb/libraries/mini-hal/2.0.1/DI.hpp",
+      "sha256": "c70ac76675a3d5732025f074508c85553c769b09688a804b6701281c89fb2a82"
     },
     {
       "target": "HAL_Lib/STM32G431CBU/DIO.hpp",
@@ -151,8 +151,8 @@
     },
     {
       "target": "HAL_Lib/STM32G431CBU/DO.hpp",
-      "path": "controllers/stm32g431cb/libraries/mini-hal/2.0.0/DO.hpp",
-      "sha256": "a01ba2bb9db1f39cf06fb8cad271368c44152ad42436a737d22562313b03f2dc"
+      "path": "controllers/stm32g431cb/libraries/mini-hal/2.0.1/DO.hpp",
+      "sha256": "f2d34faeb68fca12c7bfc7b3caf2b2cdc7ecf370dc8c2ce887789ebf3e0b9f98"
     },
     {
       "target": "HAL_Lib/STM32G431CBU/startup.s",
@@ -181,8 +181,8 @@
     },
     {
       "target": "HAL_Lib/STM32G431CBU/Task.hpp",
-      "path": "controllers/stm32g431cb/libraries/mini-hal/2.0.0/Task.hpp",
-      "sha256": "95075dcbbaed937fb19f03debc089f2ad4104c00b6899e67d783f074c1601fb7"
+      "path": "controllers/stm32g431cb/libraries/mini-hal/2.0.1/Task.hpp",
+      "sha256": "e898751b7368d707448a697b5ed9e919408680a05c82953cc43775d829ed7bc2"
     },
     {
       "target": "HAL_Lib/STM32G431CBU/UART.cpp",
@@ -191,8 +191,8 @@
     },
     {
       "target": "HAL_Lib/STM32G431CBU/UART.hpp",
-      "path": "controllers/stm32g431cb/libraries/mini-hal/2.0.0/UART.hpp",
-      "sha256": "bbc06cb004d27259fcd3af14f7bc44b5dfbeb6a2feab54f4371ef80d2e99b21a"
+      "path": "controllers/stm32g431cb/libraries/mini-hal/2.0.1/UART.hpp",
+      "sha256": "041c147e5b935da33734c25436b9e4c7f85ad7a6ce0e2ef7ef0252862d7a1971"
     },
     {
       "target": "HAL_spec.md",
@@ -216,8 +216,8 @@
     },
     {
       "target": "HTL_Lib/StringBuffer.h",
-      "path": "libraries/mini-htl/1.0.0/StringBuffer.h",
-      "sha256": "337d94ee7fe35e37e6d5863252296d3000b2f6cc4c7422eab66c6c6d8f285239"
+      "path": "libraries/mini-htl/1.0.1/StringBuffer.h",
+      "sha256": "d950dfa07c937b4bfe67ae4c30c084bf85dd39664887819679bd022a7ca0a403"
     },
     {
       "target": "HTL_Lib/Units.hpp",
@@ -227,12 +227,12 @@
     {
       "target": "main.cpp",
       "path": "controllers/stm32g431cb/examples/07_mini_CAN/main.cpp",
-      "sha256": "3c9dda949bb0e374439085a76d48c543d85f38737d19a728c27b419d00091068"
+      "sha256": "f6860655d29f9f0c6287c259b31e59fceea216d77b937c5bf34bc0f7f0159599"
     },
     {
       "target": "README.md",
       "path": "controllers/stm32g431cb/examples/07_mini_CAN/README.md",
-      "sha256": "bb88d034860a31160b67a18b7915f42f67d710e3467c6445ba01397fe16ef746"
+      "sha256": "402a467007468c6a8ce7fe1c7a2d59b479a50c072231cf299541b94eda401e00"
     }
   ]
 }
