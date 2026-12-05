@@ -157,8 +157,8 @@
     },
     {
       "path": "controllers/stm32g431cb/examples/07_mini_CAN/README.md",
-      "size": 6199,
-      "sha": "5b05a4801a11163b98acfc8ace78397659118a80",
+      "size": 6583,
+      "sha": "dba60e69b004dc8d8713ae114311be232f5055db",
       "type": "blob",
       "mode": "100644"
     },
@@ -669,7 +669,7 @@
     {
       "path": "webmcu-collection.json",
       "size": 61642,
-      "sha": "daceed60c3e371c7ac6df6394c40f7288700feb3",
+      "sha": "dd4d840f94cca957c359b8ee9164375447e2e7ff",
       "type": "blob",
       "mode": "100644"
     },

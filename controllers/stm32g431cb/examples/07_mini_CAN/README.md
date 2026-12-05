@@ -48,3 +48,7 @@ Die Epoche wartender Hardware-RX-Nachrichten wird auch bei vollem Software-Ring 
 Keine Frame-Formatierung oder Textausgabe in CAN.hpp/CAN.cpp. Die Demo verwendet CAN-TX/RX-Puffer, Tastenflanke und LEDs. UART bleibt mit Initialisierung und RX-/TX-Puffern im main-Grundgeruest, Polling in Task2. Keine CAN-Frame-Ausgabe. UART_RXdata steht fuer eigene Verarbeitung in Task1 bereit, UART_TXdata fuer eigene Texte.
 
 Die CAN-Funktionsdeklarationen enthalten ausfuehrliche Doxygen-Hilfe fuer Hover/Parameterhilfe (Einheiten, Pins, Rueckgaben, Verhalten, Beispiele). Keine IDE-Aenderung erforderlich.
+
+## UART-Puffer im Debugger
+
+Mit Debuginformationen bauen und die aktuelle Firmware flashen. Im Debugger oder in der Live-Watch `UART_TXdata` hinzufügen. Die Wertspalte zeigt den aktuell belegten Inhalt als Text. Über den Pfeil lassen sich `readIndex`, `writeIndex` und `data` öffnen. Das Beispiel nimmt keine UART-Textausgabe vor, deshalb ist der Sendepuffer beim Start leer.

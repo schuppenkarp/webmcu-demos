@@ -1091,10 +1091,10 @@
         {
           "target": "README.md",
           "path": "controllers/stm32g431cb/examples/07_mini_CAN/README.md",
-          "sha256": "bb88d034860a31160b67a18b7915f42f67d710e3467c6445ba01397fe16ef746"
+          "sha256": "402a467007468c6a8ce7fe1c7a2d59b479a50c072231cf299541b94eda401e00"
         }
       ],
-      "sha256": "a1b8e056a567f7c28026ee97db16fe79b4deed4bca713dc36482ece5299f3c46"
+      "sha256": "83132cc99d10cff8044b87cb63a71e636f2e7e8989bf98a101dbe9bea7ee537e"
     }
   ]
 }
