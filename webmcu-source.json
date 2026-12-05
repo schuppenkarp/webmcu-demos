@@ -205,268 +205,226 @@
       "mode": "100644"
     },
     {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.0/DI.cpp",
-      "size": 371,
-      "sha": "2b39e0b70ff3b33f8d0ab41488cb6ccba99168cf",
-      "type": "blob",
-      "mode": "100644"
-    },
-    {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.0/DIO.hpp",
-      "size": 755,
-      "sha": "24827208cb2e1890f297d8ed28002b739e5d6f69",
-      "type": "blob",
-      "mode": "100644"
-    },
-    {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.0/DO.cpp",
-      "size": 433,
-      "sha": "a4a3fd665a707c945391732c4f328d03b8ad5337",
-      "type": "blob",
-      "mode": "100644"
-    },
-    {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.0/HAL.hpp",
-      "size": 55,
-      "sha": "b99bec6a7ff89fbab43b1affe14c4bd33756f9e7",
-      "type": "blob",
-      "mode": "100644"
-    },
-    {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.0/STM32G431CBU.cpp",
-      "size": 46,
-      "sha": "31cec6059080b59fa46a97980bfc4dcd95f36831",
-      "type": "blob",
-      "mode": "100644"
-    },
-    {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.0/STM32G431CBU.hpp",
-      "size": 130,
-      "sha": "358f0abf0239dfc853996d1efb6a593f574e765e",
-      "type": "blob",
-      "mode": "100644"
-    },
-    {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.0/stm32g431cb.ld",
-      "size": 1236,
-      "sha": "f03d2ef22f498ff4502366122d12afeb1253e131",
-      "type": "blob",
-      "mode": "100644"
-    },
-    {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.1/DI.hpp",
-      "size": 398,
-      "sha": "c481929587030f5d2db26d785e043ea46d8a6954",
-      "type": "blob",
-      "mode": "100644"
-    },
-    {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.1/DO.hpp",
-      "size": 347,
-      "sha": "3bc20475f1d45b5a4dce92c672040972d28413bb",
-      "type": "blob",
-      "mode": "100644"
-    },
-    {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/2.0.0/Clock.cpp",
-      "size": 4877,
-      "sha": "3adea1fb733e74aa5350dc5aaf46883cf7965a25",
-      "type": "blob",
-      "mode": "100644"
-    },
-    {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/2.0.0/DIO.hpp",
-      "size": 2393,
-      "sha": "2f363747b26eec5a8f8f68267f25667788743e04",
-      "type": "blob",
-      "mode": "100644"
-    },
-    {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/2.0.0/DO.cpp",
-      "size": 1106,
-      "sha": "47c465f3dccc1e87d348307a35217b6f92feb9de",
-      "type": "blob",
-      "mode": "100644"
-    },
-    {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/2.0.0/HAL.hpp",
-      "size": 54,
-      "sha": "e189450e627f4ae993c41d14520fe00b4276f5e9",
-      "type": "blob",
-      "mode": "100644"
-    },
-    {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/2.0.0/README.md",
-      "size": 270,
-      "sha": "d2257e9d2f2f5472b05587be1ff840662c449b6f",
-      "type": "blob",
-      "mode": "100644"
-    },
-    {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/2.0.0/STM32G431CBU.hpp",
-      "size": 238,
-      "sha": "815e43cda75f59b03ef13a251aa3633c87f60426",
-      "type": "blob",
-      "mode": "100644"
-    },
-    {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/2.0.0/Task.cpp",
-      "size": 4612,
-      "sha": "4f44bf7f528345827038d18ffe82f57104684db6",
-      "type": "blob",
-      "mode": "100644"
-    },
-    {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/2.0.0/UART.cpp",
-      "size": 5695,
-      "sha": "e75c326ab565df217fb89ea7d45d9a28ed48f152",
-      "type": "blob",
-      "mode": "100644"
-    },
-    {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/2.0.0/startup.s",
-      "size": 12065,
-      "sha": "c308352b52ddcab56a0afdbbe51e236fc77ca5b9",
-      "type": "blob",
-      "mode": "100644"
-    },
-    {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/2.0.1/Clock.hpp",
-      "size": 2021,
-      "sha": "f85a68873292dae4ce4920c46aaa58e9e1a21808",
-      "type": "blob",
-      "mode": "100644"
-    },
-    {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/2.0.1/DI.hpp",
-      "size": 603,
-      "sha": "0cf1cc269d7cd41730d4550a1e26469fd62666c0",
-      "type": "blob",
-      "mode": "100644"
-    },
-    {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/2.0.1/DO.hpp",
-      "size": 972,
-      "sha": "99436442751f4e469b0a0692b84b624688d412fd",
-      "type": "blob",
-      "mode": "100644"
-    },
-    {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/2.0.1/Task.hpp",
-      "size": 1854,
-      "sha": "3ef7db2c079eaa3fc990a613f46ce666c245556b",
-      "type": "blob",
-      "mode": "100644"
-    },
-    {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/2.0.1/UART.hpp",
-      "size": 3308,
-      "sha": "196003033316e7f726d36c46ad821850bbeff823",
-      "type": "blob",
-      "mode": "100644"
-    },
-    {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/2.1.0/DIO.hpp",
-      "size": 2393,
-      "sha": "1dbb261c6d68a4fc53587068780321efd8bdbba5",
-      "type": "blob",
-      "mode": "100644"
-    },
-    {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/2.1.0/README.md",
-      "size": 344,
-      "sha": "e829a30432ac40f5a65afc66083ce03fcca64746",
-      "type": "blob",
-      "mode": "100644"
-    },
-    {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/3.0.0/CAN.cpp",
+      "path": "controllers/stm32g431cb/libraries/can/CAN.cpp",
       "size": 11788,
       "sha": "6fcb4867d9d752c3b5d189943314d99752a6ca4e",
       "type": "blob",
       "mode": "100644"
     },
     {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/3.0.0/CAN.hpp",
+      "path": "controllers/stm32g431cb/libraries/can/CAN.hpp",
       "size": 11663,
       "sha": "a4ea6fd9e6213612b44bce0deb5789131ead6129",
       "type": "blob",
       "mode": "100644"
     },
     {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/3.0.0/README.md",
+      "path": "controllers/stm32g431cb/libraries/clock/Clock.cpp",
+      "size": 4877,
+      "sha": "3adea1fb733e74aa5350dc5aaf46883cf7965a25",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/libraries/clock/Clock.hpp",
+      "size": 2021,
+      "sha": "f85a68873292dae4ce4920c46aaa58e9e1a21808",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/libraries/controller/HAL.hpp",
+      "size": 54,
+      "sha": "e189450e627f4ae993c41d14520fe00b4276f5e9",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/libraries/controller/STM32G431CBU.cpp",
+      "size": 46,
+      "sha": "31cec6059080b59fa46a97980bfc4dcd95f36831",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/libraries/controller/gpio-only/STM32G431CBU.hpp",
+      "size": 130,
+      "sha": "358f0abf0239dfc853996d1efb6a593f574e765e",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/libraries/controller/task-uart-can/README.md",
       "size": 129,
       "sha": "87ffa20eab005b3edee88a6937022e7aca8d2527",
       "type": "blob",
       "mode": "100644"
     },
     {
-      "path": "controllers/stm32g431cb/libraries/mini-hal/3.0.0/STM32G431CBU.hpp",
+      "path": "controllers/stm32g431cb/libraries/controller/task-uart-can/STM32G431CBU.hpp",
       "size": 270,
       "sha": "fc83a4e2efaa3c1fdb7db3d778983be08b06c852",
       "type": "blob",
       "mode": "100644"
     },
     {
-      "path": "libraries/mini-htl/1.0.0/FloatIntegrator.hpp",
-      "size": 1333,
-      "sha": "dec8995815bc0b4e93816fc81ba82869c18b2f50",
+      "path": "controllers/stm32g431cb/libraries/controller/task-uart/README.md",
+      "size": 344,
+      "sha": "e829a30432ac40f5a65afc66083ce03fcca64746",
       "type": "blob",
       "mode": "100644"
     },
     {
-      "path": "libraries/mini-htl/1.0.0/README.md",
-      "size": 459,
-      "sha": "ec7016045cd853f9745bf3631a568892a3d484bd",
+      "path": "controllers/stm32g431cb/libraries/controller/task-uart/STM32G431CBU.hpp",
+      "size": 238,
+      "sha": "815e43cda75f59b03ef13a251aa3633c87f60426",
       "type": "blob",
       "mode": "100644"
     },
     {
-      "path": "libraries/mini-htl/1.0.0/Ring_Buffer.h",
-      "size": 1976,
-      "sha": "52ad74db11d88b2ec0d4af6a521953df8160e3e8",
+      "path": "controllers/stm32g431cb/libraries/gpio/DI.cpp",
+      "size": 371,
+      "sha": "2b39e0b70ff3b33f8d0ab41488cb6ccba99168cf",
       "type": "blob",
       "mode": "100644"
     },
     {
-      "path": "libraries/mini-htl/1.0.0/Units.hpp",
-      "size": 8478,
-      "sha": "8ff022f8ba63a9afdc099a4edc6f1b23e5d21fdd",
+      "path": "controllers/stm32g431cb/libraries/gpio/DI.hpp",
+      "size": 603,
+      "sha": "0cf1cc269d7cd41730d4550a1e26469fd62666c0",
       "type": "blob",
       "mode": "100644"
     },
     {
-      "path": "libraries/mini-htl/1.0.1/StringBuffer.h",
-      "size": 5243,
-      "sha": "2a0a2b33b7764ab91c56f2d5c59490187eaeb50f",
+      "path": "controllers/stm32g431cb/libraries/gpio/DIO.hpp",
+      "size": 2393,
+      "sha": "1dbb261c6d68a4fc53587068780321efd8bdbba5",
       "type": "blob",
       "mode": "100644"
     },
     {
-      "path": "libraries/mini-htl/1.1.0/FloatIntegrator.hpp",
-      "size": 1376,
-      "sha": "553b199566b9da1c3335c0e9bea9e94b4ccbd172",
+      "path": "controllers/stm32g431cb/libraries/gpio/DO.cpp",
+      "size": 1106,
+      "sha": "47c465f3dccc1e87d348307a35217b6f92feb9de",
       "type": "blob",
       "mode": "100644"
     },
     {
-      "path": "libraries/mini-htl/1.1.0/README.md",
+      "path": "controllers/stm32g431cb/libraries/gpio/DO.hpp",
+      "size": 972,
+      "sha": "99436442751f4e469b0a0692b84b624688d412fd",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/libraries/gpio/basic/DI.hpp",
+      "size": 398,
+      "sha": "c481929587030f5d2db26d785e043ea46d8a6954",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/libraries/gpio/basic/DIO.hpp",
+      "size": 755,
+      "sha": "24827208cb2e1890f297d8ed28002b739e5d6f69",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/libraries/gpio/basic/DO.cpp",
+      "size": 433,
+      "sha": "a4a3fd665a707c945391732c4f328d03b8ad5337",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/libraries/gpio/basic/DO.hpp",
+      "size": 347,
+      "sha": "3bc20475f1d45b5a4dce92c672040972d28413bb",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/libraries/task/Task.cpp",
+      "size": 4612,
+      "sha": "4f44bf7f528345827038d18ffe82f57104684db6",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/libraries/task/Task.hpp",
+      "size": 1854,
+      "sha": "3ef7db2c079eaa3fc990a613f46ce666c245556b",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/libraries/uart/UART.cpp",
+      "size": 5695,
+      "sha": "e75c326ab565df217fb89ea7d45d9a28ed48f152",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/libraries/uart/UART.hpp",
+      "size": 3308,
+      "sha": "196003033316e7f726d36c46ad821850bbeff823",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/linker/stm32g431cb-mini-project.ld",
+      "size": 1236,
+      "sha": "f03d2ef22f498ff4502366122d12afeb1253e131",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/src/startup-mini-project.s",
+      "size": 12065,
+      "sha": "c308352b52ddcab56a0afdbbe51e236fc77ca5b9",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "libraries/README.md",
       "size": 920,
       "sha": "71dfa9bc6d63f6144fa156d9392e340701be8058",
       "type": "blob",
       "mode": "100644"
     },
     {
-      "path": "libraries/mini-htl/1.2.0/Ring_Buffer.h",
+      "path": "libraries/buffers/Ring_Buffer.h",
       "size": 2271,
       "sha": "cc1088182ff8eb0b7b35e0c44d9d51728b918a6a",
       "type": "blob",
       "mode": "100644"
     },
     {
+      "path": "libraries/buffers/StringBuffer.h",
+      "size": 5243,
+      "sha": "2a0a2b33b7764ab91c56f2d5c59490187eaeb50f",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "libraries/math/FloatIntegrator.hpp",
+      "size": 1376,
+      "sha": "553b199566b9da1c3335c0e9bea9e94b4ccbd172",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "libraries/units/Units.hpp",
+      "size": 8478,
+      "sha": "8ff022f8ba63a9afdc099a4edc6f1b23e5d21fdd",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
       "path": "webmcu-collection.json",
-      "size": 61642,
-      "sha": "dd3c82b57c43319b79f90552b5e0ac98d7f602da",
+      "size": 61100,
+      "sha": "b76eb55cc9bd3dc6eca8ecb0d7cf5ee853a6faad",
       "type": "blob",
       "mode": "100644"
     }

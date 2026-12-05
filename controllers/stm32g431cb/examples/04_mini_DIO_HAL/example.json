@@ -41,8 +41,8 @@
   "files": [
     {
       "target": "HAL_Lib/HAL.hpp",
-      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.0/HAL.hpp",
-      "sha256": "934963fb881591276d8a5871f2b62dfb4071bbcefe88e2a3518737365c9a1203"
+      "path": "controllers/stm32g431cb/libraries/controller/HAL.hpp",
+      "sha256": "5745bea8f41bf443b15318666a11a1a61cd022e3cad0ceaa15c49780eb1074dc"
     },
     {
       "target": "HAL_Lib/include/cmsis_compiler.h",
@@ -81,27 +81,27 @@
     },
     {
       "target": "HAL_Lib/STM32G431CBU/DI.cpp",
-      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.0/DI.cpp",
+      "path": "controllers/stm32g431cb/libraries/gpio/DI.cpp",
       "sha256": "08b5d67eb93105964c5dd96809eee61a86a6ef410b1f3aa96bf73327e49b407d"
     },
     {
       "target": "HAL_Lib/STM32G431CBU/DI.hpp",
-      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.1/DI.hpp",
+      "path": "controllers/stm32g431cb/libraries/gpio/basic/DI.hpp",
       "sha256": "c171e5765ce1bdb33877266db88ec0c2ad5cd7c9046a7eb0d2e94744cecb6173"
     },
     {
       "target": "HAL_Lib/STM32G431CBU/DIO.hpp",
-      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.0/DIO.hpp",
+      "path": "controllers/stm32g431cb/libraries/gpio/basic/DIO.hpp",
       "sha256": "9072419f0d7e77ffcd71b8f8c01ddb0ff06f19e79a211871ac00dfe67b2ac152"
     },
     {
       "target": "HAL_Lib/STM32G431CBU/DO.cpp",
-      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.0/DO.cpp",
+      "path": "controllers/stm32g431cb/libraries/gpio/basic/DO.cpp",
       "sha256": "e57e87ec68baec9aa6e0973411fe25989b060a90eb4ae7dc2348c96210051946"
     },
     {
       "target": "HAL_Lib/STM32G431CBU/DO.hpp",
-      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.1/DO.hpp",
+      "path": "controllers/stm32g431cb/libraries/gpio/basic/DO.hpp",
       "sha256": "f2dfff938febf338803ab4aa20636f536645dde49084640166838ac624b109a8"
     },
     {
@@ -111,17 +111,17 @@
     },
     {
       "target": "HAL_Lib/STM32G431CBU/stm32g431cb.ld",
-      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.0/stm32g431cb.ld",
+      "path": "controllers/stm32g431cb/linker/stm32g431cb-mini-project.ld",
       "sha256": "ed9cb59ab0a8795af570f8ee2a8b47e700e89fb498c6bcf306a83c167649ac2f"
     },
     {
       "target": "HAL_Lib/STM32G431CBU/STM32G431CBU.cpp",
-      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.0/STM32G431CBU.cpp",
+      "path": "controllers/stm32g431cb/libraries/controller/STM32G431CBU.cpp",
       "sha256": "336e3e66ab99a3a8b06dfbad1cbd06e59f20a1823a7c236ac8bf5cc1d8ebffb9"
     },
     {
       "target": "HAL_Lib/STM32G431CBU/STM32G431CBU.hpp",
-      "path": "controllers/stm32g431cb/libraries/mini-hal/1.0.0/STM32G431CBU.hpp",
+      "path": "controllers/stm32g431cb/libraries/controller/gpio-only/STM32G431CBU.hpp",
       "sha256": "0ac8dc9ddb604360529063a2fe88f0e73a6238ef1d56c22409ab2564d3b89156"
     },
     {

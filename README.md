@@ -18,7 +18,21 @@ Projekteinstellungen. Doxygen an den Funktionen erscheint beim Hover im Editor.
 
 Die Beispiele liegen unter `controllers/stm32g431cb/examples`. Jede
 `example.json` nennt die installierten Zielpfade und die gemeinsamen
-Quelldateien. Mini-HAL, HTL-Helfer und Herstellerheader werden zentral gepflegt.
+Quelldateien. Die Bibliotheken sind nach ihrer Aufgabe organisiert:
+
+- `libraries/buffers`, `libraries/math` und `libraries/units` enthalten die
+  Hardware-unabhängigen Puffer, Rechenhilfen und Einheiten.
+- `controllers/stm32g431cb/libraries` enthält `gpio`, `clock`, `task`,
+  `uart`, `can` und die Controllerobjekte unter `controller`.
+- `gpio/basic` ist die kleine Ein-/Ausgabe für das Grundlagenbeispiel.
+  `controller/gpio-only`, `controller/task-uart` und
+  `controller/task-uart-can` bündeln die jeweiligen Funktionen als `uC`.
+- Herstellerheader liegen in `includes`, Startup-Dateien in `src` und
+  Linkerskripte in `linker` des Controllers.
+
+Git dokumentiert die Versionen. Die Pfade in `example.json` bleiben fachlich
+benannt. Die Katalog-Prüfsummen kontrollieren die heruntergeladenen Dateien.
+Beim Anlegen eines Projekts gibt `target` die bisherigen Include-Pfade vor.
 STM32G431CB ist das einzige Controllerprofil dieser Sammlung.
 
 `webmcu-collection.json` und `webmcu-source.json` erzeugt das
