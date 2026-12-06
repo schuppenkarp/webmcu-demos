@@ -184,6 +184,20 @@
       "mode": "100644"
     },
     {
+      "path": "controllers/stm32g431cb/examples/08_mini_UART_FormatParse/README.md",
+      "size": 765,
+      "sha": "40ddd0f01c90679e115ba5854cbcab06bacec51c",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/examples/08_mini_UART_FormatParse/main.cpp",
+      "size": 1413,
+      "sha": "f5d5db6566a78db8d580a007dfe1228206534318",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
       "path": "controllers/stm32g431cb/includes/CMSIS-LICENSE.txt",
       "size": 11357,
       "sha": "8dada3edaf50dbc082c9a125058f25def75e625a",
@@ -451,8 +465,8 @@
     },
     {
       "path": "webmcu-collection.json",
-      "size": 64475,
-      "sha": "f56b8a88c96540a0a7e5efb79ac693d3eb00c809",
+      "size": 75132,
+      "sha": "50af9fa3d28b53282000c9aea67a0c903084531a",
       "type": "blob",
       "mode": "100644"
     }

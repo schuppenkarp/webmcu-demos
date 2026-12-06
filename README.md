@@ -1,6 +1,6 @@
 # webMCU Mini-Projekte für STM32G431CB
 
-Die offizielle Sammlung enthält sieben Beispiele:
+Die offizielle Sammlung enthält acht Beispiele.
 
 | Projekt | Thema |
 | --- | --- |
@@ -11,6 +11,7 @@ Die offizielle Sammlung enthält sieben Beispiele:
 | 05_mini_Task | Zeitgesteuerter LED-Impuls |
 | 06_mini_UART | UART mit RX-/TX-Puffern |
 | 07_mini_CAN | CAN mit Polling, Hardwarezeitstempeln und Eigen-Echo |
+| 08_mini_UART_FormatParse | UART-Zeilen parsen und formatiert beantworten |
 
 In webMCU **Neues Projekt aus Vorlage** öffnen und das gewünschte Beispiel wählen.
 Die IDE übernimmt die zum Beispiel gehörenden Bibliotheksdateien, Header und

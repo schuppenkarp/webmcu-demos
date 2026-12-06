@@ -1,0 +1,175 @@
+{
+  "id": "08_mini_uart_format_parse",
+  "name": "08_mini_UART_FormatParse",
+  "description": "USART3 mit 1 MBaud. Eine Zeile mit Kanal und Messwert einlesen und mit zwei Nachkommastellen beantworten.",
+  "controller": "STM32G431CB",
+  "format": "files",
+  "project": {
+    "name": "08_mini_UART_FormatParse",
+    "active": "main.cpp",
+    "config": {
+      "programmer": "stlink",
+      "controller": "STM32G431CB",
+      "cpu": "cortex-m4",
+      "fpu": "fpv4-sp-d16",
+      "flashBase": 134217728,
+      "flashKiB": 128,
+      "ramBase": 536870912,
+      "ramKiB": 22,
+      "linkerScript": "HAL_Lib/uC/stm32g431cb.ld",
+      "compilerOptions": [],
+      "cOptions": [],
+      "cppOptions": [],
+      "linkerOptions": [],
+      "defines": [],
+      "includePaths": [],
+      "cStandard": "c17",
+      "standard": "c++17",
+      "optimization": "z",
+      "lto": "full",
+      "omitDebugInfo": false,
+      "releaseWithoutDebug": false
+    },
+    "watches": [],
+    "folders": [
+      "HAL_Lib",
+      "HAL_Lib/board",
+      "HAL_Lib/uC",
+      "Vendor",
+      "libraries",
+      "libraries/buffers",
+      "libraries/text",
+      "libraries/units"
+    ]
+  },
+  "libraries": [
+    {
+      "id": "stm32g431cb/gpio",
+      "revision": "latest"
+    },
+    {
+      "id": "stm32g431cb/clock",
+      "revision": "latest"
+    },
+    {
+      "id": "stm32g431cb/task",
+      "revision": "latest"
+    },
+    {
+      "id": "stm32g431cb/uart",
+      "revision": "latest"
+    },
+    {
+      "id": "general/ring-buffer",
+      "revision": "latest"
+    },
+    {
+      "id": "general/string-buffer",
+      "revision": "latest"
+    },
+    {
+      "id": "general/units",
+      "revision": "latest"
+    },
+    {
+      "id": "general/text-formatter",
+      "revision": "latest"
+    },
+    {
+      "id": "general/text-parser",
+      "revision": "latest"
+    }
+  ],
+  "files": [
+    {
+      "target": "HAL_Lib/HAL.hpp",
+      "path": "controllers/stm32g431cb/libraries/controller/HAL.hpp",
+      "sha256": "1bf16accbb0f1cf36a687e5f336aa0900ade864a15dfa5ffe7a5735ee50c13f2"
+    },
+    {
+      "target": "Vendor/cmsis_compiler.h",
+      "path": "controllers/stm32g431cb/includes/cmsis_compiler.h",
+      "sha256": "b51963d271c1571ca3463654c76aa7ea50c4eac5d0a2710df10414ac64d9e0f8"
+    },
+    {
+      "target": "Vendor/cmsis_gcc.h",
+      "path": "controllers/stm32g431cb/includes/cmsis_gcc.h",
+      "sha256": "43bfd1fe69fbbc2ca70aaf7d43cc3e20f16e0c7f66e1bdef9b51af6dc14b2617"
+    },
+    {
+      "target": "Vendor/cmsis_version.h",
+      "path": "controllers/stm32g431cb/includes/cmsis_version.h",
+      "sha256": "184c19fd3ee73632edf35a0b4d49cd48be75fbf49e6ccb19d9db05fa83bea4b3"
+    },
+    {
+      "target": "Vendor/core_cm4.h",
+      "path": "controllers/stm32g431cb/includes/core_cm4.h",
+      "sha256": "f5b63d52dd1557b15ca414cb59c264f595a7b5669db2a5878dffe22f4caedc8c"
+    },
+    {
+      "target": "Vendor/mpu_armv7.h",
+      "path": "controllers/stm32g431cb/includes/mpu_armv7.h",
+      "sha256": "29206b52ee02290ed6f5a5415ebd4187de802cf176d9b3cb844390d8e5571372"
+    },
+    {
+      "target": "Vendor/stm32g431xx.h",
+      "path": "controllers/stm32g431cb/includes/stm32g431xx.h",
+      "sha256": "24e2bc3be8a04bb5f2f46e43f52ea9ceeeb003cd8d7b7f38c0f62905d43f1411"
+    },
+    {
+      "target": "Vendor/system_stm32g4xx.h",
+      "path": "controllers/stm32g431cb/includes/system_stm32g4xx.h",
+      "sha256": "36304c07e9cee84064015ebd7ae517af6f466c466c1bbf5e342c57a296601db2"
+    },
+    {
+      "target": "HAL_Lib/README.md",
+      "path": "controllers/stm32g431cb/libraries/controller/task-uart/README.md",
+      "sha256": "ca7543f1cec90b18140b4a333d043c0ef571cc8d01bc6013a3eb1fb158c9f735"
+    },
+    {
+      "target": "HAL_Lib/uC/startup.s",
+      "path": "controllers/stm32g431cb/src/startup-mini-project.s",
+      "sha256": "07fadd57f304864b5215ac0cfa816e1ac2de08e55fb175d6e8762f29fbb8bb53"
+    },
+    {
+      "target": "HAL_Lib/uC/stm32g431cb.ld",
+      "path": "controllers/stm32g431cb/linker/stm32g431cb-mini-project.ld",
+      "sha256": "ed9cb59ab0a8795af570f8ee2a8b47e700e89fb498c6bcf306a83c167649ac2f"
+    },
+    {
+      "target": "HAL_Lib/uC/STM32G431CBU.cpp",
+      "path": "controllers/stm32g431cb/libraries/controller/STM32G431CBU.cpp",
+      "sha256": "336e3e66ab99a3a8b06dfbad1cbd06e59f20a1823a7c236ac8bf5cc1d8ebffb9"
+    },
+    {
+      "target": "HAL_Lib/uC/STM32G431CBU.hpp",
+      "path": "controllers/stm32g431cb/libraries/controller/task-uart/STM32G431CBU.hpp",
+      "sha256": "81f8a429a187d927d736996207259c3437c683cc7602fa95389605823a34cd8f"
+    },
+    {
+      "target": "libraries/README.md",
+      "path": "libraries/README.md",
+      "sha256": "96cbad75c7342d1b6d153526d1118858f5e4bcd64a7ed07242787f39afcd0b2d"
+    },
+    {
+      "target": "main.cpp",
+      "path": "controllers/stm32g431cb/examples/08_mini_UART_FormatParse/main.cpp",
+      "sha256": "666a9c3b33b769ea16d88ba2b0c9a5c42f00f96703c5ae174b67e8d25eff54c3"
+    },
+    {
+      "target": "README.md",
+      "path": "controllers/stm32g431cb/examples/08_mini_UART_FormatParse/README.md",
+      "sha256": "99d81d437345272eecf1dc5e168db15bceacf8882a2cceb56ea7a44b36c16928"
+    },
+    {
+      "target": "Vendor/CMSIS-LICENSE.txt",
+      "path": "controllers/stm32g431cb/includes/CMSIS-LICENSE.txt",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    {
+      "target": "Vendor/ST-LICENSE.md",
+      "path": "controllers/stm32g431cb/includes/ST-LICENSE.md",
+      "sha256": "44fd163ed2e04fe99f519f1093c2c39b21d9cc9371071de902ff0c2c8c3c57dc"
+    }
+  ]
+}
