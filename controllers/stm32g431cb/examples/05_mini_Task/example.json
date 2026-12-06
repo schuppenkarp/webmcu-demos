@@ -43,6 +43,7 @@
       "libraries",
       "libraries/buffers",
       "libraries/math",
+      "libraries/text",
       "libraries/units"
     ]
   },
@@ -77,6 +78,10 @@
     },
     {
       "id": "general/units",
+      "revision": "latest"
+    },
+    {
+      "id": "general/text-formatter",
       "revision": "latest"
     }
   ],
@@ -154,7 +159,7 @@
     {
       "target": "libraries/README.md",
       "path": "libraries/README.md",
-      "sha256": "c0e50a62213b57ef3875e2f4a2c66bcb22be192d21b5e24805cfb3885141348e"
+      "sha256": "4c769a9cfa165194bd03af260fc9906a6bf7f820d64f668348d4cb98a30b0668"
     },
     {
       "target": "main.cpp",

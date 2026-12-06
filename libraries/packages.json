@@ -46,9 +46,15 @@
   "general/string-buffer": {
     "name": "String Buffer",
     "description": "Textpuffer mit begrenzter Formatierung.",
-    "requires": ["general/ring-buffer"],
+    "requires": ["general/ring-buffer", "general/text-formatter"],
     "path": "libraries/buffers/string-buffer",
     "target": "libraries/buffers"
+  },
+  "general/text-formatter": {
+    "name": "Text Formatter",
+    "description": "Text-, Zahlen- und printf-Formatierung für eingebettete Systeme.",
+    "path": "libraries/text/text-formatter",
+    "target": "libraries/text"
   },
   "general/float-integrator": {
     "name": "Float Integrator",

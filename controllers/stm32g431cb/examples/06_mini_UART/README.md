@@ -50,6 +50,8 @@ The short once-per-second messages fit comfortably at the configured baud rate.
 HAL_Lib contains only Clock, DO, DIO, Task, UART, the controller, and required
 STM32/CMSIS headers. Task.cpp lists TIM6 and TIM17 only.
 libraries/buffers contains hardware-independent Ring_Buffer.h and StringBuffer.h.
+libraries/text contains TextFormatter.h, which implements the print methods
+without libc formatting. Task1 still calls printU32 and print for its UART message.
 Each project keeps its own dependencies to remain self-contained.
 UART.hpp accepts buffer types as templates and does not depend on StringBuffer.
 

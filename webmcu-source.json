@@ -150,8 +150,8 @@
     },
     {
       "path": "controllers/stm32g431cb/examples/06_mini_UART/README.md",
-      "size": 6098,
-      "sha": "88ca49770817a892aa8de6b8d46d5266031f9834",
+      "size": 6258,
+      "sha": "8c84d437b4262423dc1e618ec5c0e4c08be0c38d",
       "type": "blob",
       "mode": "100644"
     },
@@ -395,8 +395,8 @@
     },
     {
       "path": "libraries/README.md",
-      "size": 920,
-      "sha": "71dfa9bc6d63f6144fa156d9392e340701be8058",
+      "size": 1805,
+      "sha": "52451139f5d0c95fa592fb5e6eec5ede24c0beb3",
       "type": "blob",
       "mode": "100644"
     },
@@ -409,8 +409,8 @@
     },
     {
       "path": "libraries/buffers/string-buffer/StringBuffer.h",
-      "size": 5243,
-      "sha": "2a0a2b33b7764ab91c56f2d5c59490187eaeb50f",
+      "size": 1652,
+      "sha": "52c8e04b575cee26f83501c99dad6cf89c73346b",
       "type": "blob",
       "mode": "100644"
     },
@@ -423,8 +423,15 @@
     },
     {
       "path": "libraries/packages.json",
-      "size": 2162,
-      "sha": "6bcc049252cf53df66ed51e7aeeaabfc000a594e",
+      "size": 2417,
+      "sha": "282ae23ba492c11caea28d4b6d353cf8aa3b86ec",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "libraries/text/text-formatter/TextFormatter.h",
+      "size": 19031,
+      "sha": "dfe99784dfb840b377907bcf3947a59f28a31110",
       "type": "blob",
       "mode": "100644"
     },
@@ -437,8 +444,8 @@
     },
     {
       "path": "webmcu-collection.json",
-      "size": 61961,
-      "sha": "3ab0da70c92ff2a8ec612850ab5f25e28e383eb9",
+      "size": 63278,
+      "sha": "cb0ad4c0e8ac42607c3ae6c265e3922df619b862",
       "type": "blob",
       "mode": "100644"
     }
