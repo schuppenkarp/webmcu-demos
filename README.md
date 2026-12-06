@@ -16,9 +16,21 @@ In webMCU **Neues Projekt aus Vorlage** öffnen und das gewünschte Beispiel wä
 Die IDE übernimmt die zum Beispiel gehörenden Bibliotheksdateien, Header und
 Projekteinstellungen. Doxygen an den Funktionen erscheint beim Hover im Editor.
 
-Die Beispiele liegen unter `controllers/stm32g431cb/examples`. Jede
-`example.json` ordnet die gemeinsamen Quelldateien ihren Zielpfaden im
-installierten Projekt zu.
+Die Beispiele liegen unter `controllers/stm32g431cb/examples`. In
+`example.json` stehen die einzelnen Projektdateien unter `files`.
+Gemeinsame Bibliotheken werden unter `libraries` als Funktionspakete
+referenziert, etwa `{ "id": "general/float-integrator", "revision": "latest" }`.
+Ein Paket enthält alle Dateien der Funktion, bei CAN also `CAN.hpp` und
+`CAN.cpp`.
+
+`libraries/packages.json` beschreibt je Paket Name, Zweck, Quell- und
+Zielordner sowie erforderliche andere Pakete. STM32-Pakete geben den
+unterstützten Controller an und nutzen dessen vorhandene Herstellerheader.
+`stm32g431cb/*` ist für den STM32G431CB bestimmt. `general/*` enthält
+hardwareunabhängige Bibliotheken. Beim Erzeugen des Katalogs wird
+`latest` auf die Dateien des Git-Stands aufgelöst, aus dem der Katalog
+veröffentlicht wird. Der Katalog enthält die Prüfsumme des Pakets und die
+Prüfsummen aller enthaltenen Dateien.
 
 Im angelegten Projekt liegen `main.cpp` und `.stm32-project.json` im
 Projektstamm. `HAL_Lib/HAL.hpp` stellt das Controllerobjekt bereit.
@@ -50,6 +62,8 @@ STM32G431CB ist das einzige Controllerprofil dieser Sammlung.
 
 `webmcu-collection.json` und `webmcu-source.json` erzeugt das
 Anwendungsrepository mit `node scripts/prepare-register-libraries.mjs`.
+Nach Änderungen an gemeinsamen Bibliotheken oder Beispielmanifesten
+beide Katalogdateien neu erzeugen und zusammen veröffentlichen.
 Nach einer Veröffentlichung übernimmt webMCU den neuen Katalog beim
 Online-Aktualisieren. Bereits installierte Projekte behalten ihre Dateien.
 

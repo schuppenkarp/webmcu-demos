@@ -401,23 +401,30 @@
       "mode": "100644"
     },
     {
-      "path": "libraries/buffers/Ring_Buffer.h",
+      "path": "libraries/buffers/ring-buffer/Ring_Buffer.h",
       "size": 2271,
       "sha": "cc1088182ff8eb0b7b35e0c44d9d51728b918a6a",
       "type": "blob",
       "mode": "100644"
     },
     {
-      "path": "libraries/buffers/StringBuffer.h",
+      "path": "libraries/buffers/string-buffer/StringBuffer.h",
       "size": 5243,
       "sha": "2a0a2b33b7764ab91c56f2d5c59490187eaeb50f",
       "type": "blob",
       "mode": "100644"
     },
     {
-      "path": "libraries/math/FloatIntegrator.hpp",
+      "path": "libraries/math/float-integrator/FloatIntegrator.hpp",
       "size": 1376,
       "sha": "553b199566b9da1c3335c0e9bea9e94b4ccbd172",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "libraries/packages.json",
+      "size": 2162,
+      "sha": "6bcc049252cf53df66ed51e7aeeaabfc000a594e",
       "type": "blob",
       "mode": "100644"
     },
@@ -430,8 +437,8 @@
     },
     {
       "path": "webmcu-collection.json",
-      "size": 57304,
-      "sha": "6b2686a45a7a3736a839ae992d5ab5cf1d6f3331",
+      "size": 61961,
+      "sha": "3ab0da70c92ff2a8ec612850ab5f25e28e383eb9",
       "type": "blob",
       "mode": "100644"
     }

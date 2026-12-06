@@ -46,6 +46,40 @@
       "libraries/units"
     ]
   },
+  "libraries": [
+    {
+      "id": "stm32g431cb/gpio",
+      "revision": "latest"
+    },
+    {
+      "id": "stm32g431cb/clock",
+      "revision": "latest"
+    },
+    {
+      "id": "stm32g431cb/task",
+      "revision": "latest"
+    },
+    {
+      "id": "stm32g431cb/uart",
+      "revision": "latest"
+    },
+    {
+      "id": "general/ring-buffer",
+      "revision": "latest"
+    },
+    {
+      "id": "general/string-buffer",
+      "revision": "latest"
+    },
+    {
+      "id": "general/float-integrator",
+      "revision": "latest"
+    },
+    {
+      "id": "general/units",
+      "revision": "latest"
+    }
+  ],
   "files": [
     {
       "target": "HAL_Lib/HAL.hpp",
@@ -93,41 +127,6 @@
       "sha256": "ca7543f1cec90b18140b4a333d043c0ef571cc8d01bc6013a3eb1fb158c9f735"
     },
     {
-      "target": "HAL_Lib/uC/Clock.cpp",
-      "path": "controllers/stm32g431cb/libraries/clock/Clock.cpp",
-      "sha256": "462101102bc08bac4d42eee8a26b5d6d89013023b6a8114d02c232045ebe696e"
-    },
-    {
-      "target": "HAL_Lib/uC/Clock.hpp",
-      "path": "controllers/stm32g431cb/libraries/clock/Clock.hpp",
-      "sha256": "7c3036b31507fb5a6c1f8c1841baa05c93ac7f001dfad4020870f236824bce6b"
-    },
-    {
-      "target": "HAL_Lib/uC/DI.cpp",
-      "path": "controllers/stm32g431cb/libraries/gpio/DI.cpp",
-      "sha256": "08b5d67eb93105964c5dd96809eee61a86a6ef410b1f3aa96bf73327e49b407d"
-    },
-    {
-      "target": "HAL_Lib/uC/DI.hpp",
-      "path": "controllers/stm32g431cb/libraries/gpio/DI.hpp",
-      "sha256": "c70ac76675a3d5732025f074508c85553c769b09688a804b6701281c89fb2a82"
-    },
-    {
-      "target": "HAL_Lib/uC/DIO.hpp",
-      "path": "controllers/stm32g431cb/libraries/gpio/DIO.hpp",
-      "sha256": "001f71ae1aa89abfba3f100a4ef12bc42e507b0c2cd19dcf061c358d1ac77625"
-    },
-    {
-      "target": "HAL_Lib/uC/DO.cpp",
-      "path": "controllers/stm32g431cb/libraries/gpio/DO.cpp",
-      "sha256": "3208312c1c8b0fe43b3e3786ec2325ff913bb309bc228e9d06fa1551fef21886"
-    },
-    {
-      "target": "HAL_Lib/uC/DO.hpp",
-      "path": "controllers/stm32g431cb/libraries/gpio/DO.hpp",
-      "sha256": "f2d34faeb68fca12c7bfc7b3caf2b2cdc7ecf370dc8c2ce887789ebf3e0b9f98"
-    },
-    {
       "target": "HAL_Lib/uC/startup.s",
       "path": "controllers/stm32g431cb/src/startup-mini-project.s",
       "sha256": "07fadd57f304864b5215ac0cfa816e1ac2de08e55fb175d6e8762f29fbb8bb53"
@@ -148,54 +147,14 @@
       "sha256": "81f8a429a187d927d736996207259c3437c683cc7602fa95389605823a34cd8f"
     },
     {
-      "target": "HAL_Lib/uC/Task.cpp",
-      "path": "controllers/stm32g431cb/libraries/task/Task.cpp",
-      "sha256": "de185832e9047eb5ca32f66d3ef97565f3d58c1fe1008000233926a951890c3b"
-    },
-    {
-      "target": "HAL_Lib/uC/Task.hpp",
-      "path": "controllers/stm32g431cb/libraries/task/Task.hpp",
-      "sha256": "ccb3f414982f7944fe8656b609a6cba9771dfb8474d0798017cf82fbfa07d9a4"
-    },
-    {
-      "target": "HAL_Lib/uC/UART.cpp",
-      "path": "controllers/stm32g431cb/libraries/uart/UART.cpp",
-      "sha256": "1d79ea04ce79fd43bf8da066a08ec3dbd3429b6a1bd30825e8b09e0c4ea7ca5b"
-    },
-    {
-      "target": "HAL_Lib/uC/UART.hpp",
-      "path": "controllers/stm32g431cb/libraries/uart/UART.hpp",
-      "sha256": "d85743fd5c405b665a1844f9af05ccf5935238e5dade5371714172282a3041c6"
-    },
-    {
       "target": "HAL_spec.md",
       "path": "controllers/stm32g431cb/examples/05_mini_Task/HAL_spec.md",
       "sha256": "4987867553bad7b36cb3c0b089d44d392ae4a925fd8b01d4d79a012d2670d751"
     },
     {
-      "target": "libraries/math/FloatIntegrator.hpp",
-      "path": "libraries/math/FloatIntegrator.hpp",
-      "sha256": "ed32318b496fb961cc1216bc919ea0675138d010b485f32f549276fa80064589"
-    },
-    {
       "target": "libraries/README.md",
       "path": "libraries/README.md",
       "sha256": "c0e50a62213b57ef3875e2f4a2c66bcb22be192d21b5e24805cfb3885141348e"
-    },
-    {
-      "target": "libraries/buffers/Ring_Buffer.h",
-      "path": "libraries/buffers/Ring_Buffer.h",
-      "sha256": "5001dc29d2fe4018ae3463ab0d89e60cb7056f9a7fd66420c2791308181a3c99"
-    },
-    {
-      "target": "libraries/buffers/StringBuffer.h",
-      "path": "libraries/buffers/StringBuffer.h",
-      "sha256": "d950dfa07c937b4bfe67ae4c30c084bf85dd39664887819679bd022a7ca0a403"
-    },
-    {
-      "target": "libraries/units/Units.hpp",
-      "path": "libraries/units/Units.hpp",
-      "sha256": "bf5425bd76d2a76a18b253f4cf7a05e6d4538739d35483206f51ba26d2c1b9e3"
     },
     {
       "target": "main.cpp",

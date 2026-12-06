@@ -1,0 +1,65 @@
+{
+  "stm32g431cb/gpio": {
+    "name": "GPIO",
+    "description": "Digitale Ein- und Ausgänge mit STM32G431CB-Pinliste.",
+    "controller": "STM32G431CB",
+    "path": "controllers/stm32g431cb/libraries/gpio",
+    "target": "HAL_Lib/uC"
+  },
+  "stm32g431cb/clock": {
+    "name": "Clock",
+    "description": "Systemtakt und PLL für den STM32G431CB.",
+    "controller": "STM32G431CB",
+    "requires": ["stm32g431cb/gpio"],
+    "path": "controllers/stm32g431cb/libraries/clock",
+    "target": "HAL_Lib/uC"
+  },
+  "stm32g431cb/task": {
+    "name": "Task",
+    "description": "Zyklische Aufrufe über STM32-Timer.",
+    "controller": "STM32G431CB",
+    "path": "controllers/stm32g431cb/libraries/task",
+    "target": "HAL_Lib/uC"
+  },
+  "stm32g431cb/uart": {
+    "name": "UART",
+    "description": "Serielle Kommunikation über USART, UART oder LPUART.",
+    "controller": "STM32G431CB",
+    "requires": ["stm32g431cb/gpio"],
+    "path": "controllers/stm32g431cb/libraries/uart",
+    "target": "HAL_Lib/uC"
+  },
+  "stm32g431cb/can": {
+    "name": "CAN",
+    "description": "Classic CAN über FDCAN1 mit Polling.",
+    "controller": "STM32G431CB",
+    "requires": ["stm32g431cb/gpio"],
+    "path": "controllers/stm32g431cb/libraries/can",
+    "target": "HAL_Lib/uC"
+  },
+  "general/ring-buffer": {
+    "name": "Ring Buffer",
+    "description": "Ringpuffer mit fester Kapazität für einen Produzenten und einen Verbraucher.",
+    "path": "libraries/buffers/ring-buffer",
+    "target": "libraries/buffers"
+  },
+  "general/string-buffer": {
+    "name": "String Buffer",
+    "description": "Textpuffer mit begrenzter Formatierung.",
+    "requires": ["general/ring-buffer"],
+    "path": "libraries/buffers/string-buffer",
+    "target": "libraries/buffers"
+  },
+  "general/float-integrator": {
+    "name": "Float Integrator",
+    "description": "Kompensierte Addition für Gleitkommawerte.",
+    "path": "libraries/math/float-integrator",
+    "target": "libraries/math"
+  },
+  "general/units": {
+    "name": "Units",
+    "description": "Konstanten für SI-Skalierungen, Frequenzen, Zeit und Baudraten.",
+    "path": "libraries/units",
+    "target": "libraries/units"
+  }
+}
