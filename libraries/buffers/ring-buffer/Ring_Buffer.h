@@ -1,12 +1,18 @@
 #pragma once
 #include <stdint.h>
 
-// Single producer / single consumer, including foreground/interrupt use.
-// One slot remains unused. No dynamic allocation or C++ standard library.
+/**
+ * @brief Ringpuffer mit fester Kapazität für einen Produzenten und einen Konsumenten.
+ * @tparam T Typ eines Pufferelements.
+ * @tparam TSize Anzahl der Speicherplätze. TSize minus eins davon sind nutzbar.
+ * @note Produzent und Konsument dürfen in unterschiedlichen Ausführungskontexten
+ * laufen, etwa im UART-Interrupt und in der Hauptschleife.
+ */
 template <typename T, unsigned int TSize> class RingBuffer {
   static_assert(TSize >= 2 && TSize <= 65535, "Invalid buffer size");
 
 public:
+  /** @brief Hängt als Produzent einen Wert an. Gibt bei vollem Puffer false zurück. */
   bool push(T value) {
     uint32_t w = load(&writeIndex, __ATOMIC_RELAXED);
     uint32_t next = (w + 1) % TSize;
@@ -16,7 +22,7 @@ public:
     store(&writeIndex, next, __ATOMIC_RELEASE);
     return true;
   }
-  // Consumer only: inspect without releasing the slot (CAN backpressure).
+  /** @brief Liest als Konsument den ersten Wert, ohne ihn zu entfernen. */
   bool peek(T* value) const {
     if (!value) return false;
     uint32_t r = load(&readIndex, __ATOMIC_RELAXED);
@@ -24,6 +30,31 @@ public:
     *value = data[r];
     return true;
   }
+  /**
+   * @brief Liest als Konsument einen Wert, ohne ihn zu entfernen.
+   * @param offset Abstand zur aktuellen Leseposition in Elementen. Null liest den ersten Wert.
+   * @return false, wenn das Ziel fehlt oder der Wert noch nicht verfügbar ist.
+   */
+  bool peekAt(uint32_t offset, T* value) const {
+    if (!value) return false;
+    const uint32_t r = load(&readIndex, __ATOMIC_RELAXED);
+    const uint32_t w = load(&writeIndex, __ATOMIC_ACQUIRE);
+    if (offset >= (w + TSize - r) % TSize) return false;
+    *value = data[(r + offset) % TSize];
+    return true;
+  }
+  /**
+   * @brief Entfernt als Konsument count Werte in einem Schritt.
+   * @return false, wenn weniger Werte verfügbar sind. Der Puffer bleibt dann erhalten.
+   */
+  bool discard(uint32_t count) {
+    const uint32_t r = load(&readIndex, __ATOMIC_RELAXED);
+    const uint32_t w = load(&writeIndex, __ATOMIC_ACQUIRE);
+    if (count > (w + TSize - r) % TSize) return false;
+    store(&readIndex, (r + count) % TSize, __ATOMIC_RELEASE);
+    return true;
+  }
+  /** @brief Entnimmt als Konsument den nächsten Wert. Bei false bleibt das Ziel unverändert. */
   bool pop(T* value) {
     if (!value)
       return false;
@@ -34,6 +65,7 @@ public:
     store(&readIndex, (r + 1) % TSize, __ATOMIC_RELEASE);
     return true;
   }
+  /** @brief Hängt als Produzent einen Block an, wenn der gesamte Block hineinpasst. */
   bool pushBlock(const T* values, uint16_t length) {
     if ((!values && length) || GetFree() < length)
       return false;
@@ -41,6 +73,7 @@ public:
       push(values[i]);
     return true;
   }
+  /** @brief Entnimmt bis zu length Werte und liefert die tatsächlich gelesene Anzahl. */
   uint16_t popBlock(T* values, uint16_t length) {
     if (!values)
       return 0;
@@ -49,15 +82,17 @@ public:
       ++n;
     return n;
   }
+  /** @brief Liefert die Anzahl der derzeit belegten Plätze. */
   uint32_t GetDataCount() const {
     uint32_t r = load(&readIndex, __ATOMIC_ACQUIRE);
     uint32_t w = load(&writeIndex, __ATOMIC_ACQUIRE);
     return (w + TSize - r) % TSize;
   }
+  /** @brief Liefert die Anzahl der derzeit freien Plätze. */
   uint32_t GetFree() const {
     return TSize - 1 - GetDataCount();
   }
-  // Consumer only; discard everything published by the producer so far.
+  /** @brief Verwirft als Konsument alle zu diesem Zeitpunkt veröffentlichten Werte. */
   void clear() {
     store(&readIndex, load(&writeIndex, __ATOMIC_ACQUIRE), __ATOMIC_RELEASE);
   }

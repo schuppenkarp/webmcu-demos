@@ -492,12 +492,12 @@
         {
           "id": "general/ring-buffer",
           "revision": "latest",
-          "sha256": "0dbc3c9b35159270e5f552c61dcfb9621359087979acc652038701927abae854"
+          "sha256": "aacac74cf39c32a91cf7d592144d47174f74628fb0d620bbb6d2cfdf86ff47e2"
         },
         {
           "id": "general/string-buffer",
           "revision": "latest",
-          "sha256": "1be1b6e6ef97a7433723f1e157edf9e0f365ee91fd4a52b01d8cc3948cad3f96"
+          "sha256": "0b619507587f3355008dc12994317fa3632aaa25e8f4583a6bf2d3c97d0641fd"
         },
         {
           "id": "general/float-integrator",
@@ -512,7 +512,12 @@
         {
           "id": "general/text-formatter",
           "revision": "latest",
-          "sha256": "b8a251dfb74dfdcf1579f1c14620b6c5a3426098d181ffe4b8e82431e8a05856"
+          "sha256": "2f06fd8d931df324686d48730a06157e368cce43a34abb9257d130aead0bd999"
+        },
+        {
+          "id": "general/text-parser",
+          "revision": "latest",
+          "sha256": "1f11afa202fe7a91f2b31a30d5a615a2f4da11e1537ee215c603c8a4e939ba54"
         }
       ],
       "files": [
@@ -589,7 +594,7 @@
         {
           "target": "libraries/README.md",
           "path": "libraries/README.md",
-          "sha256": "4c769a9cfa165194bd03af260fc9906a6bf7f820d64f668348d4cb98a30b0668"
+          "sha256": "96cbad75c7342d1b6d153526d1118858f5e4bcd64a7ed07242787f39afcd0b2d"
         },
         {
           "target": "main.cpp",
@@ -669,12 +674,12 @@
         {
           "path": "libraries/buffers/ring-buffer/Ring_Buffer.h",
           "target": "libraries/buffers/Ring_Buffer.h",
-          "sha256": "5001dc29d2fe4018ae3463ab0d89e60cb7056f9a7fd66420c2791308181a3c99"
+          "sha256": "4b5532458365a24d5036666573c8831296105f0f7a42cf4a97905360d39bdd65"
         },
         {
           "path": "libraries/buffers/string-buffer/StringBuffer.h",
           "target": "libraries/buffers/StringBuffer.h",
-          "sha256": "579322bbf5a7c7d6d5bbbad7f5b48972dea066a48c2bcfb2e80127cd1f4c1d3d"
+          "sha256": "752f1ca8fbe1ab6e5848034d6dca06a67b6c015ec230e89b3bc7df16c1cfa27f"
         },
         {
           "path": "libraries/math/float-integrator/FloatIntegrator.hpp",
@@ -689,10 +694,15 @@
         {
           "path": "libraries/text/text-formatter/TextFormatter.h",
           "target": "libraries/text/TextFormatter.h",
-          "sha256": "ec6936ed78e9800970fc091f85848e87a83067716e51d023084a8b0efd305d0c"
+          "sha256": "35375fe3a5eca3873263ab27101ec41ba430c85de1005e28b6e5b31275d1fc40"
+        },
+        {
+          "path": "libraries/text/text-parser/TextParser.h",
+          "target": "libraries/text/TextParser.h",
+          "sha256": "a90d228c1466a6bfae36693b5c9b0d8a0999f3641a5cecf688c9a436f3ddd8bc"
         }
       ],
-      "sha256": "93c186ebb387e80ceeece89b27d3f2c580b33a146b4ee2ed1393adbdf32fae4c"
+      "sha256": "2749e511c3d334cb8d43469e49b1eadcf6dfc0cdc4dd434490e00dbec91550bf"
     },
     {
       "id": "06_mini_uart",
@@ -763,12 +773,12 @@
         {
           "id": "general/ring-buffer",
           "revision": "latest",
-          "sha256": "0dbc3c9b35159270e5f552c61dcfb9621359087979acc652038701927abae854"
+          "sha256": "aacac74cf39c32a91cf7d592144d47174f74628fb0d620bbb6d2cfdf86ff47e2"
         },
         {
           "id": "general/string-buffer",
           "revision": "latest",
-          "sha256": "1be1b6e6ef97a7433723f1e157edf9e0f365ee91fd4a52b01d8cc3948cad3f96"
+          "sha256": "0b619507587f3355008dc12994317fa3632aaa25e8f4583a6bf2d3c97d0641fd"
         },
         {
           "id": "general/float-integrator",
@@ -783,7 +793,12 @@
         {
           "id": "general/text-formatter",
           "revision": "latest",
-          "sha256": "b8a251dfb74dfdcf1579f1c14620b6c5a3426098d181ffe4b8e82431e8a05856"
+          "sha256": "2f06fd8d931df324686d48730a06157e368cce43a34abb9257d130aead0bd999"
+        },
+        {
+          "id": "general/text-parser",
+          "revision": "latest",
+          "sha256": "1f11afa202fe7a91f2b31a30d5a615a2f4da11e1537ee215c603c8a4e939ba54"
         }
       ],
       "files": [
@@ -860,7 +875,7 @@
         {
           "target": "libraries/README.md",
           "path": "libraries/README.md",
-          "sha256": "4c769a9cfa165194bd03af260fc9906a6bf7f820d64f668348d4cb98a30b0668"
+          "sha256": "96cbad75c7342d1b6d153526d1118858f5e4bcd64a7ed07242787f39afcd0b2d"
         },
         {
           "target": "main.cpp",
@@ -940,12 +955,12 @@
         {
           "path": "libraries/buffers/ring-buffer/Ring_Buffer.h",
           "target": "libraries/buffers/Ring_Buffer.h",
-          "sha256": "5001dc29d2fe4018ae3463ab0d89e60cb7056f9a7fd66420c2791308181a3c99"
+          "sha256": "4b5532458365a24d5036666573c8831296105f0f7a42cf4a97905360d39bdd65"
         },
         {
           "path": "libraries/buffers/string-buffer/StringBuffer.h",
           "target": "libraries/buffers/StringBuffer.h",
-          "sha256": "579322bbf5a7c7d6d5bbbad7f5b48972dea066a48c2bcfb2e80127cd1f4c1d3d"
+          "sha256": "752f1ca8fbe1ab6e5848034d6dca06a67b6c015ec230e89b3bc7df16c1cfa27f"
         },
         {
           "path": "libraries/math/float-integrator/FloatIntegrator.hpp",
@@ -960,10 +975,15 @@
         {
           "path": "libraries/text/text-formatter/TextFormatter.h",
           "target": "libraries/text/TextFormatter.h",
-          "sha256": "ec6936ed78e9800970fc091f85848e87a83067716e51d023084a8b0efd305d0c"
+          "sha256": "35375fe3a5eca3873263ab27101ec41ba430c85de1005e28b6e5b31275d1fc40"
+        },
+        {
+          "path": "libraries/text/text-parser/TextParser.h",
+          "target": "libraries/text/TextParser.h",
+          "sha256": "a90d228c1466a6bfae36693b5c9b0d8a0999f3641a5cecf688c9a436f3ddd8bc"
         }
       ],
-      "sha256": "2907a995e787f2d950b31c1dc27f6b3ba4b8b97926abe036ce32e7450fcb7386"
+      "sha256": "69400bac7ed1a313f27d65f9684a00f75f3577631079941fd13bb9ce738acec0"
     },
     {
       "id": "07_mini_can",
@@ -1048,12 +1068,12 @@
         {
           "id": "general/ring-buffer",
           "revision": "latest",
-          "sha256": "0dbc3c9b35159270e5f552c61dcfb9621359087979acc652038701927abae854"
+          "sha256": "aacac74cf39c32a91cf7d592144d47174f74628fb0d620bbb6d2cfdf86ff47e2"
         },
         {
           "id": "general/string-buffer",
           "revision": "latest",
-          "sha256": "1be1b6e6ef97a7433723f1e157edf9e0f365ee91fd4a52b01d8cc3948cad3f96"
+          "sha256": "0b619507587f3355008dc12994317fa3632aaa25e8f4583a6bf2d3c97d0641fd"
         },
         {
           "id": "general/float-integrator",
@@ -1068,7 +1088,12 @@
         {
           "id": "general/text-formatter",
           "revision": "latest",
-          "sha256": "b8a251dfb74dfdcf1579f1c14620b6c5a3426098d181ffe4b8e82431e8a05856"
+          "sha256": "2f06fd8d931df324686d48730a06157e368cce43a34abb9257d130aead0bd999"
+        },
+        {
+          "id": "general/text-parser",
+          "revision": "latest",
+          "sha256": "1f11afa202fe7a91f2b31a30d5a615a2f4da11e1537ee215c603c8a4e939ba54"
         }
       ],
       "files": [
@@ -1155,7 +1180,7 @@
         {
           "target": "libraries/README.md",
           "path": "libraries/README.md",
-          "sha256": "4c769a9cfa165194bd03af260fc9906a6bf7f820d64f668348d4cb98a30b0668"
+          "sha256": "96cbad75c7342d1b6d153526d1118858f5e4bcd64a7ed07242787f39afcd0b2d"
         },
         {
           "target": "main.cpp",
@@ -1235,12 +1260,12 @@
         {
           "path": "libraries/buffers/ring-buffer/Ring_Buffer.h",
           "target": "libraries/buffers/Ring_Buffer.h",
-          "sha256": "5001dc29d2fe4018ae3463ab0d89e60cb7056f9a7fd66420c2791308181a3c99"
+          "sha256": "4b5532458365a24d5036666573c8831296105f0f7a42cf4a97905360d39bdd65"
         },
         {
           "path": "libraries/buffers/string-buffer/StringBuffer.h",
           "target": "libraries/buffers/StringBuffer.h",
-          "sha256": "579322bbf5a7c7d6d5bbbad7f5b48972dea066a48c2bcfb2e80127cd1f4c1d3d"
+          "sha256": "752f1ca8fbe1ab6e5848034d6dca06a67b6c015ec230e89b3bc7df16c1cfa27f"
         },
         {
           "path": "libraries/math/float-integrator/FloatIntegrator.hpp",
@@ -1255,10 +1280,15 @@
         {
           "path": "libraries/text/text-formatter/TextFormatter.h",
           "target": "libraries/text/TextFormatter.h",
-          "sha256": "ec6936ed78e9800970fc091f85848e87a83067716e51d023084a8b0efd305d0c"
+          "sha256": "35375fe3a5eca3873263ab27101ec41ba430c85de1005e28b6e5b31275d1fc40"
+        },
+        {
+          "path": "libraries/text/text-parser/TextParser.h",
+          "target": "libraries/text/TextParser.h",
+          "sha256": "a90d228c1466a6bfae36693b5c9b0d8a0999f3641a5cecf688c9a436f3ddd8bc"
         }
       ],
-      "sha256": "6846f09a17695727fde2a0211e1b4706eee33040f9b953e0a00618dc1f4a2a19"
+      "sha256": "f968e83657786f4b9510b907cb06f4ad259634b4a757dd95ecdf52c59c160727"
     }
   ]
 }

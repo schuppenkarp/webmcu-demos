@@ -79,6 +79,10 @@
     {
       "id": "general/text-formatter",
       "revision": "latest"
+    },
+    {
+      "id": "general/text-parser",
+      "revision": "latest"
     }
   ],
   "files": [
@@ -155,7 +159,7 @@
     {
       "target": "libraries/README.md",
       "path": "libraries/README.md",
-      "sha256": "4c769a9cfa165194bd03af260fc9906a6bf7f820d64f668348d4cb98a30b0668"
+      "sha256": "96cbad75c7342d1b6d153526d1118858f5e4bcd64a7ed07242787f39afcd0b2d"
     },
     {
       "target": "main.cpp",

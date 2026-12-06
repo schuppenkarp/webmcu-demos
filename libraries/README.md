@@ -25,6 +25,35 @@ the value. Fixed-point formatting supports 0–9 fractional digits and rounds
 ties away from zero. Brace fields use `{index,width:format}` or automatic
 indexing, with doubled braces for literal braces.
 
+## Receiving text
+
+`TextParser.h` reads fixed-width integers (`%d`/`%i`, `%u`, `%x`, `%b`),
+decimal floats with an optional exponent (`%f`), single characters (`%c`) and
+whitespace-delimited words (`%s`) into typed references. Use a fixed-size
+`char[]` for `%s`. `%%` matches a literal percent sign. The entire input
+must match, apart from trailing whitespace. Parsing uses neither libc
+functions nor heap allocation.
+
+```cpp
+uint32_t channel;
+float voltage;
+char unit[4];
+TextParser::scan("CH=3 1.25 V", "CH=%u %f %s", channel, voltage, unit);
+
+StringBuffer<128> rx;
+// Append incoming UART bytes to rx before scanning.
+auto status = rx.scan("CH=%u %f %s", channel, voltage, unit);
+if (status == TextParser::Result::Invalid) rx.discardLine();
+```
+
+`StringBuffer::scan()` waits for LF, accepts CRLF and removes the line on
+success. Incomplete lines and mismatches leave both stored bytes and output
+variables intact. `readLine(char[N])` reads raw text with a terminating null
+and reports `NoSpace` if it does not fit. The ring must have room for the line
+and its terminator. Keep the input separate from the variables written by the
+parser and use only one consumer. Unused parsing and formatting methods can
+be eliminated during linking.
+
 Units.hpp provides constant SI scaling factors, including Hz, kHz, MHz,
 seconds, and baud-rate factors. Applications import the Units namespace explicitly.
 

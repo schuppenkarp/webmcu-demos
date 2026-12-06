@@ -10,6 +10,7 @@ template <class Output> class TextFormatter {
 public:
   explicit TextFormatter(Output& output) : output(output) {}
 
+  /** @brief Hängt nullterminierten Text ohne Abschluss-Null an, wenn er vollständig hineinpasst. */
   bool print(const char* text) {
     if (!text) return false;
     const uint32_t free = output.GetFree();
@@ -22,7 +23,11 @@ public:
     return true;
   }
 
-  // Minimum field width, space padding; never truncate digits or insert partially.
+  /**
+   * @brief Schreibt eine vorzeichenlose Dezimalzahl.
+   * @param size Mindestbreite. Fehlende Stellen werden mit Leerzeichen aufgefüllt.
+   * @param rightAligned true füllt links auf, false rechts.
+   */
   bool printU32(uint32_t data, uint32_t size, bool rightAligned) {
     char digits[10];
     uint32_t count = 0;
@@ -47,8 +52,12 @@ public:
     return true;
   }
 
-  // Fixed decimal, 0..9 places, nearest rounding with ties away from zero.
-  // Field width includes sign/point; reject nonfinite values without output.
+  /**
+   * @brief Schreibt eine endliche Fließkommazahl im Festkommaformat.
+   * @param total_digits Mindestbreite einschließlich Vorzeichen und Dezimalpunkt.
+   * @param post_digits Nachkommastellen von 0 bis 9. Genau halbe Werte werden von null weg gerundet.
+   * @param rightAligned true füllt links auf, false rechts.
+   */
   bool printF32(float value, uint32_t total_digits, uint32_t post_digits, bool rightAligned) {
     const uint32_t bits = bitCopy<uint32_t>(value);
     uint32_t exponent = (bits >> 23) & 255u;
@@ -122,9 +131,11 @@ public:
     return true;
   }
 
-  // Complete messages only: failed formatting or a full FIFO adds no partial text.
-  // Typed printf subset: %% %s %c %d %i %u %x %X %b %f; -/0, width, .precision.
-  // Integer l/ll modifiers are accepted; actual argument types remain checked.
+  /**
+   * @brief Formatiert u. a. %d, %u, %x, %b, %f, %s, %c und %%.
+   * @note Unterstützt Mindestbreite, Präzision und die passenden Flags - und 0.
+   * @return false bei Formatfehler, unpassendem Typ oder zu wenig Platz.
+   */
   template <typename... Args> bool printf(const char* pattern, Args... args) {
     if constexpr (sizeof...(Args) == 0) {
       return formatted(pattern, nullptr, 0, false);
@@ -134,7 +145,7 @@ public:
     }
   }
 
-  // C#-style: {0}, {1,8:F2}, {0:X8}; also sequential {}, {:F2}. {{ and }} escape.
+  /** @brief Formatiert Felder wie {0}, {1,8:F2} oder {}. Doppelte Klammern ergeben eine wörtliche Klammer. */
   template <typename... Args> bool format(const char* pattern, Args... args) {
     if constexpr (sizeof...(Args) == 0) {
       return formatted(pattern, nullptr, 0, true);

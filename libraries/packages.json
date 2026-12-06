@@ -45,8 +45,8 @@
   },
   "general/string-buffer": {
     "name": "String Buffer",
-    "description": "Textpuffer mit begrenzter Formatierung.",
-    "requires": ["general/ring-buffer", "general/text-formatter"],
+    "description": "Zeichenpuffer mit Textformatierung und zeilenweisem Einlesen.",
+    "requires": ["general/ring-buffer", "general/text-formatter", "general/text-parser"],
     "path": "libraries/buffers/string-buffer",
     "target": "libraries/buffers"
   },
@@ -54,6 +54,12 @@
     "name": "Text Formatter",
     "description": "Text-, Zahlen- und printf-Formatierung für eingebettete Systeme.",
     "path": "libraries/text/text-formatter",
+    "target": "libraries/text"
+  },
+  "general/text-parser": {
+    "name": "Text Parser",
+    "description": "Typisiertes Einlesen von Zahlen, Zeichen und Text aus Strings und Puffern.",
+    "path": "libraries/text/text-parser",
     "target": "libraries/text"
   },
   "general/float-integrator": {

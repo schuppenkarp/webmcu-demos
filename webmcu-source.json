@@ -395,22 +395,22 @@
     },
     {
       "path": "libraries/README.md",
-      "size": 1805,
-      "sha": "52451139f5d0c95fa592fb5e6eec5ede24c0beb3",
+      "size": 3045,
+      "sha": "0b1fd8404cdd933b8227aa2d3d92c42114c0f608",
       "type": "blob",
       "mode": "100644"
     },
     {
       "path": "libraries/buffers/ring-buffer/Ring_Buffer.h",
-      "size": 2271,
-      "sha": "cc1088182ff8eb0b7b35e0c44d9d51728b918a6a",
+      "size": 4027,
+      "sha": "a30a223da2e63ddf3bc79b7630b0425fb1598dcb",
       "type": "blob",
       "mode": "100644"
     },
     {
       "path": "libraries/buffers/string-buffer/StringBuffer.h",
-      "size": 1652,
-      "sha": "52c8e04b575cee26f83501c99dad6cf89c73346b",
+      "size": 2962,
+      "sha": "a1ad07195979ff89080e20c0f854038bc1eb62fb",
       "type": "blob",
       "mode": "100644"
     },
@@ -423,15 +423,22 @@
     },
     {
       "path": "libraries/packages.json",
-      "size": 2417,
-      "sha": "282ae23ba492c11caea28d4b6d353cf8aa3b86ec",
+      "size": 2691,
+      "sha": "071fe4de76c68f2dd981063b13364bca09e0c986",
       "type": "blob",
       "mode": "100644"
     },
     {
       "path": "libraries/text/text-formatter/TextFormatter.h",
-      "size": 19031,
-      "sha": "dfe99784dfb840b377907bcf3947a59f28a31110",
+      "size": 19468,
+      "sha": "f6b4ce7fdefa51c88737f8d3dfa79dcda14f5a58",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "libraries/text/text-parser/TextParser.h",
+      "size": 11224,
+      "sha": "fa7bd4c6c2e0579c5497344f1df59ea2142de2f6",
       "type": "blob",
       "mode": "100644"
     },
@@ -444,8 +451,8 @@
     },
     {
       "path": "webmcu-collection.json",
-      "size": 63278,
-      "sha": "cb0ad4c0e8ac42607c3ae6c265e3922df619b862",
+      "size": 64475,
+      "sha": "f56b8a88c96540a0a7e5efb79ac693d3eb00c809",
       "type": "blob",
       "mode": "100644"
     }
