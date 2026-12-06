@@ -1,6 +1,6 @@
 # webMCU Mini-Projekte für STM32G431CB
 
-Die offizielle Sammlung enthält acht Beispiele.
+Die offizielle Sammlung enthält neun Beispiele.
 
 | Projekt | Thema |
 | --- | --- |
@@ -12,6 +12,7 @@ Die offizielle Sammlung enthält acht Beispiele.
 | 06_mini_UART | UART mit RX-/TX-Puffern |
 | 07_mini_CAN | CAN mit Polling, Hardwarezeitstempeln und Eigen-Echo |
 | 08_mini_UART_FormatParse | UART-Zeilen parsen und formatiert beantworten |
+| 09_mini_PWM | LED-PWM mit Compare-Callback und komplementäres PWM-Paar |
 
 In webMCU **Neues Projekt aus Vorlage** öffnen und das gewünschte Beispiel wählen.
 Die IDE übernimmt die zum Beispiel gehörenden Bibliotheksdateien, Header und
@@ -47,7 +48,7 @@ Im Repository sind gemeinsame Quellen nach ihrer Aufgabe organisiert.
 - `libraries/buffers`, `libraries/math` und `libraries/units` enthalten die
   Hardware-unabhängigen Puffer, Rechenhilfen und Einheiten.
 - `controllers/stm32g431cb/libraries` enthält `gpio`, `clock`, `task`,
-  `uart`, `can` und die Controllerobjekte unter `controller`.
+  `uart`, `can`, `pwm` und die Controllerobjekte unter `controller`.
 - `controllers/stm32g431cb/libraries/gpio` enthält die vollständige GPIO-HAL.
   `04_mini_DIO_HAL` bringt seine Mini-GPIO unter `HAL_Lib/uC` selbst mit.
 - `controller/task-uart` und `controller/task-uart-can` bündeln die
@@ -59,10 +60,10 @@ Git dokumentiert die Versionen. Die Pfade in `example.json` bleiben fachlich
 benannt. Die Katalog-Prüfsummen kontrollieren die heruntergeladenen Dateien.
 In den offiziellen Beispielen ist `includePaths` leer. Lokale Includes geben
 den Pfad relativ zur einbindenden Datei an.
-Alle acht Vorlagen kommen ohne benutzerdefinierte Defines oder zusätzliche
+Alle neun Vorlagen kommen ohne benutzerdefinierte Defines oder zusätzliche
 Compiler- und Linkeroptionen aus. Die Toolchain-Flags ergeben sich aus den
 Projekteinstellungen für Ziel, FPU, Sprachstandard, Optimierung und LTO.
-In 05–08 aktiviert `main()` den externen 8-MHz-Oszillator mit
+In 05–09 aktiviert `main()` den externen 8-MHz-Oszillator mit
 `uC.DO.write(PF1, true)` vor dem Aufruf von `Clock.set()`.
 STM32G431CB ist das einzige Controllerprofil dieser Sammlung.
 
@@ -72,6 +73,13 @@ Nach Änderungen an gemeinsamen Bibliotheken oder Beispielmanifesten
 beide Katalogdateien neu erzeugen und zusammen veröffentlichen.
 Nach einer Veröffentlichung übernimmt webMCU den neuen Katalog beim
 Online-Aktualisieren. Bereits installierte Projekte behalten ihre Dateien.
+
+Die PWM-Routen für das UFQFPN48-Gehäuse stehen in `PWM_Routes.hpp`.
+Der Timer gehört jeweils einer Zeitbasis. Falls ein Projekt PWM-IRQs
+verwendet, leitet der zuständige Projekt-Handler den IRQ an `uC.PWM.irq()`
+weiter. Bei einem geteilten Vektor bedient derselbe Handler auch die
+anderen Ereignisquellen. Die vorhandene Task-Library und die Startup-Dateien
+werden dafür nicht geändert.
 
 Die Lizenz für eigene Bibliotheksdateien steht in [LICENSE](LICENSE).
 Für ST/CMSIS-Dateien gelten die mitgelieferten Hersteller-Lizenzhinweise.

@@ -36,6 +36,14 @@
     "path": "controllers/stm32g431cb/libraries/can",
     "target": "HAL_Lib/uC"
   },
+  "stm32g431cb/pwm": {
+    "name": "PWM",
+    "description": "Hardware-PWM, Pinpaare mit Totzeit und Compare-Callbacks.",
+    "controller": "STM32G431CB",
+    "requires": ["stm32g431cb/gpio"],
+    "path": "controllers/stm32g431cb/libraries/pwm",
+    "target": "HAL_Lib/uC"
+  },
   "general/ring-buffer": {
     "name": "Ring Buffer",
     "description": "Ringpuffer mit fester Kapazität für einen Produzenten und einen Verbraucher.",

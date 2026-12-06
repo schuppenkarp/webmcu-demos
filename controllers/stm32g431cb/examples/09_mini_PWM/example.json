@@ -1,0 +1,128 @@
+{
+  "id": "09_mini_pwm",
+  "name": "09_mini_PWM",
+  "description": "Grüne LED mit PWM und Compare-Callback. Komplementäres Paar auf PA8 und PA7 mit 500 ns Totzeit.",
+  "controller": "STM32G431CB",
+  "format": "files",
+  "project": {
+    "name": "09_mini_PWM",
+    "active": "main.cpp",
+    "config": {
+      "programmer": "stlink",
+      "controller": "STM32G431CB",
+      "cpu": "cortex-m4",
+      "fpu": "fpv4-sp-d16",
+      "flashBase": 134217728,
+      "flashKiB": 128,
+      "ramBase": 536870912,
+      "ramKiB": 22,
+      "linkerScript": "HAL_Lib/uC/stm32g431cb.ld",
+      "compilerOptions": [],
+      "cOptions": [],
+      "cppOptions": [],
+      "linkerOptions": [],
+      "defines": [],
+      "includePaths": [],
+      "cStandard": "c17",
+      "standard": "c++17",
+      "optimization": "z",
+      "lto": "full",
+      "omitDebugInfo": false
+    },
+    "watches": [
+      "ledCompareCount"
+    ],
+    "folders": [
+      "HAL_Lib",
+      "HAL_Lib/board",
+      "HAL_Lib/uC",
+      "Vendor",
+      "libraries",
+      "libraries/units"
+    ]
+  },
+  "libraries": [
+    {
+      "id": "stm32g431cb/gpio",
+      "revision": "latest"
+    },
+    {
+      "id": "stm32g431cb/clock",
+      "revision": "latest"
+    },
+    {
+      "id": "stm32g431cb/pwm",
+      "revision": "latest"
+    },
+    {
+      "id": "general/units",
+      "revision": "latest"
+    }
+  ],
+  "files": [
+    {
+      "target": "HAL_Lib/HAL.hpp",
+      "path": "controllers/stm32g431cb/libraries/controller/HAL.hpp"
+    },
+    {
+      "target": "Vendor/cmsis_compiler.h",
+      "path": "controllers/stm32g431cb/includes/cmsis_compiler.h"
+    },
+    {
+      "target": "Vendor/cmsis_gcc.h",
+      "path": "controllers/stm32g431cb/includes/cmsis_gcc.h"
+    },
+    {
+      "target": "Vendor/cmsis_version.h",
+      "path": "controllers/stm32g431cb/includes/cmsis_version.h"
+    },
+    {
+      "target": "Vendor/core_cm4.h",
+      "path": "controllers/stm32g431cb/includes/core_cm4.h"
+    },
+    {
+      "target": "Vendor/mpu_armv7.h",
+      "path": "controllers/stm32g431cb/includes/mpu_armv7.h"
+    },
+    {
+      "target": "Vendor/stm32g431xx.h",
+      "path": "controllers/stm32g431cb/includes/stm32g431xx.h"
+    },
+    {
+      "target": "Vendor/system_stm32g4xx.h",
+      "path": "controllers/stm32g431cb/includes/system_stm32g4xx.h"
+    },
+    {
+      "target": "HAL_Lib/uC/startup.s",
+      "path": "controllers/stm32g431cb/src/startup-mini-project.s"
+    },
+    {
+      "target": "HAL_Lib/uC/stm32g431cb.ld",
+      "path": "controllers/stm32g431cb/linker/stm32g431cb-mini-project.ld"
+    },
+    {
+      "target": "HAL_Lib/uC/STM32G431CBU.cpp",
+      "path": "controllers/stm32g431cb/libraries/controller/STM32G431CBU.cpp"
+    },
+    {
+      "target": "HAL_Lib/uC/STM32G431CBU.hpp",
+      "path": "controllers/stm32g431cb/libraries/controller/pwm/STM32G431CBU.hpp"
+    },
+    {
+      "target": "main.cpp",
+      "path": "controllers/stm32g431cb/examples/09_mini_PWM/main.cpp"
+    },
+    {
+      "target": "README.md",
+      "path": "controllers/stm32g431cb/examples/09_mini_PWM/README.md"
+    },
+    {
+      "target": "Vendor/CMSIS-LICENSE.txt",
+      "path": "controllers/stm32g431cb/includes/CMSIS-LICENSE.txt"
+    },
+    {
+      "target": "Vendor/ST-LICENSE.md",
+      "path": "controllers/stm32g431cb/includes/ST-LICENSE.md"
+    }
+  ]
+}

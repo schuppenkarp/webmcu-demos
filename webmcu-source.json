@@ -198,6 +198,20 @@
       "mode": "100644"
     },
     {
+      "path": "controllers/stm32g431cb/examples/09_mini_PWM/README.md",
+      "size": 363,
+      "sha": "6c31318901019b25050bfd050088fb5e1f416aa8",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/examples/09_mini_PWM/main.cpp",
+      "size": 836,
+      "sha": "2831b37f4fb41a4e818fc10ed081f5dee3baf56e",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
       "path": "controllers/stm32g431cb/includes/CMSIS-LICENSE.txt",
       "size": 11357,
       "sha": "8dada3edaf50dbc082c9a125058f25def75e625a",
@@ -303,6 +317,13 @@
       "mode": "100644"
     },
     {
+      "path": "controllers/stm32g431cb/libraries/controller/pwm/STM32G431CBU.hpp",
+      "size": 175,
+      "sha": "5cc2d2709ae060b64d58d5134d7e0d4079687b50",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
       "path": "controllers/stm32g431cb/libraries/controller/task-uart-can/README.md",
       "size": 131,
       "sha": "e896a8da31ff2392d6ce0fac5bb4ea962b6f6056",
@@ -362,6 +383,27 @@
       "path": "controllers/stm32g431cb/libraries/gpio/DO.hpp",
       "size": 972,
       "sha": "99436442751f4e469b0a0692b84b624688d412fd",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/libraries/pwm/PWM.cpp",
+      "size": 19405,
+      "sha": "fa1cb3a449bc677648639b8453fcfb15c3bc1e3b",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/libraries/pwm/PWM.hpp",
+      "size": 10351,
+      "sha": "3c1c2c61b73200bf9d3904a348b145c359ecd171",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/libraries/pwm/PWM_Routes.hpp",
+      "size": 18896,
+      "sha": "99476155428f9a201eaf6abb8c0af4ef10ffb5f2",
       "type": "blob",
       "mode": "100644"
     },
@@ -437,8 +479,8 @@
     },
     {
       "path": "libraries/packages.json",
-      "size": 2653,
-      "sha": "649e6e1b7bce3e05fc8cb8b2e22ebbd707d956ac",
+      "size": 2931,
+      "sha": "687c60c3bb7a81c440c9f571aff80696048769b1",
       "type": "blob",
       "mode": "100644"
     },
@@ -465,8 +507,8 @@
     },
     {
       "path": "webmcu-collection.json",
-      "size": 74898,
-      "sha": "14973b21a54d378c0dd410ec1609dfdbab58ccb0",
+      "size": 82964,
+      "sha": "70f3025744c2401b9ff561e1fac207e1b0021294",
       "type": "blob",
       "mode": "100644"
     }
