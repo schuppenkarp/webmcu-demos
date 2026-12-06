@@ -206,8 +206,8 @@
     },
     {
       "path": "controllers/stm32g431cb/examples/09_mini_PWM/main.cpp",
-      "size": 836,
-      "sha": "2831b37f4fb41a4e818fc10ed081f5dee3baf56e",
+      "size": 768,
+      "sha": "f880cb878b20dea82cdd5e612bc9772efc11d1e7",
       "type": "blob",
       "mode": "100644"
     },
@@ -388,15 +388,15 @@
     },
     {
       "path": "controllers/stm32g431cb/libraries/pwm/PWM.cpp",
-      "size": 19405,
-      "sha": "fa1cb3a449bc677648639b8453fcfb15c3bc1e3b",
+      "size": 20394,
+      "sha": "ff7136e202409d5e3d4c2fce90c578aa1ea37cf6",
       "type": "blob",
       "mode": "100644"
     },
     {
       "path": "controllers/stm32g431cb/libraries/pwm/PWM.hpp",
-      "size": 10351,
-      "sha": "3c1c2c61b73200bf9d3904a348b145c359ecd171",
+      "size": 10373,
+      "sha": "7713f2cac1392278bba176678fdc3283f6802235",
       "type": "blob",
       "mode": "100644"
     },
@@ -444,8 +444,15 @@
     },
     {
       "path": "controllers/stm32g431cb/src/startup-mini-project.s",
-      "size": 12065,
-      "sha": "c308352b52ddcab56a0afdbbe51e236fc77ca5b9",
+      "size": 12024,
+      "sha": "2646d078ea66ef2f29377967a7881dfc2595c548",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/src/startup-pwm.s",
+      "size": 286,
+      "sha": "32d30dc0d7471e619bbf4c6f52be90ae7a089cff",
       "type": "blob",
       "mode": "100644"
     },
@@ -507,8 +514,8 @@
     },
     {
       "path": "webmcu-collection.json",
-      "size": 82964,
-      "sha": "70f3025744c2401b9ff561e1fac207e1b0021294",
+      "size": 83194,
+      "sha": "769c2aaf8a15aab16411faebffe0a6d7ee930457",
       "type": "blob",
       "mode": "100644"
     }

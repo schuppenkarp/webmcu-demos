@@ -75,11 +75,10 @@ Nach einer Veröffentlichung übernimmt webMCU den neuen Katalog beim
 Online-Aktualisieren. Bereits installierte Projekte behalten ihre Dateien.
 
 Die PWM-Routen für das UFQFPN48-Gehäuse stehen in `PWM_Routes.hpp`.
-Der Timer gehört jeweils einer Zeitbasis. Falls ein Projekt PWM-IRQs
-verwendet, leitet der zuständige Projekt-Handler den IRQ an `uC.PWM.irq()`
-weiter. Bei einem geteilten Vektor bedient derselbe Handler auch die
-anderen Ereignisquellen. Die vorhandene Task-Library und die Startup-Dateien
-werden dafür nicht geändert.
+Der Timer gehört jeweils einer Zeitbasis. Der PWM-Startup installiert
+die Timer-IRQ-Anbindung der Library automatisch. Im Beispiel genügt der
+Aufruf von `onCompare()` oder `onUpdate()`. Bei einem geteilten Vektor
+ruft die Anbindung auch den vorhandenen Projekt- oder Task-Handler auf.
 
 Die Lizenz für eigene Bibliotheksdateien steht in [LICENSE](LICENSE).
 Für ST/CMSIS-Dateien gelten die mitgelieferten Hersteller-Lizenzhinweise.

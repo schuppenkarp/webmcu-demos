@@ -567,7 +567,7 @@
         {
           "target": "HAL_Lib/uC/startup.s",
           "path": "controllers/stm32g431cb/src/startup-mini-project.s",
-          "sha256": "07fadd57f304864b5215ac0cfa816e1ac2de08e55fb175d6e8762f29fbb8bb53"
+          "sha256": "6e38bbe59cec272e81dcfbeeda6c3cbf6d3782f660708f35ffc446f4b0921fa6"
         },
         {
           "target": "HAL_Lib/uC/stm32g431cb.ld",
@@ -700,7 +700,7 @@
           "sha256": "fd87ee0fd8486eee494799aff2f91d940c25efc6af679fcf89556b8f4427e2e6"
         }
       ],
-      "sha256": "bcfc5804d1a8efffa0b5e10b832f60d654c087b19f0a284054d39561693ccf55"
+      "sha256": "9ac0960520f0d2f0be357320bf04705d64b41083ec8a8b615a99cf36786a6769"
     },
     {
       "id": "06_mini_uart",
@@ -847,7 +847,7 @@
         {
           "target": "HAL_Lib/uC/startup.s",
           "path": "controllers/stm32g431cb/src/startup-mini-project.s",
-          "sha256": "07fadd57f304864b5215ac0cfa816e1ac2de08e55fb175d6e8762f29fbb8bb53"
+          "sha256": "6e38bbe59cec272e81dcfbeeda6c3cbf6d3782f660708f35ffc446f4b0921fa6"
         },
         {
           "target": "HAL_Lib/uC/stm32g431cb.ld",
@@ -980,7 +980,7 @@
           "sha256": "fd87ee0fd8486eee494799aff2f91d940c25efc6af679fcf89556b8f4427e2e6"
         }
       ],
-      "sha256": "5216dbfbd15b9483aac54629bb9c546cc1ff2cad29a1c35996422dd4ebb17e82"
+      "sha256": "52e1302935ac7d20ea07baabe38a3f8cf0475b2447513b97bd9ea2ed84f873e9"
     },
     {
       "id": "07_mini_can",
@@ -1151,7 +1151,7 @@
         {
           "target": "HAL_Lib/uC/startup.s",
           "path": "controllers/stm32g431cb/src/startup-mini-project.s",
-          "sha256": "07fadd57f304864b5215ac0cfa816e1ac2de08e55fb175d6e8762f29fbb8bb53"
+          "sha256": "6e38bbe59cec272e81dcfbeeda6c3cbf6d3782f660708f35ffc446f4b0921fa6"
         },
         {
           "target": "HAL_Lib/uC/stm32g431cb.ld",
@@ -1284,7 +1284,7 @@
           "sha256": "fd87ee0fd8486eee494799aff2f91d940c25efc6af679fcf89556b8f4427e2e6"
         }
       ],
-      "sha256": "be54865ec5b6c8f00ffc690ac0ae66a217febb7ab19b90cc1f1d5b54c676dc71"
+      "sha256": "f50acde144a8540e6ecdf40d4bc6793cd1694760a0ba573bdcba4fb739af92e0"
     },
     {
       "id": "08_mini_uart_format_parse",
@@ -1425,7 +1425,7 @@
         {
           "target": "HAL_Lib/uC/startup.s",
           "path": "controllers/stm32g431cb/src/startup-mini-project.s",
-          "sha256": "07fadd57f304864b5215ac0cfa816e1ac2de08e55fb175d6e8762f29fbb8bb53"
+          "sha256": "6e38bbe59cec272e81dcfbeeda6c3cbf6d3782f660708f35ffc446f4b0921fa6"
         },
         {
           "target": "HAL_Lib/uC/stm32g431cb.ld",
@@ -1548,7 +1548,7 @@
           "sha256": "fd87ee0fd8486eee494799aff2f91d940c25efc6af679fcf89556b8f4427e2e6"
         }
       ],
-      "sha256": "90c2e4cfd1334949e0e41d87fb10d2ff9c0d12d65402ecadb47fa6616416f25e"
+      "sha256": "82d9d1d505d1c4893a99223b36475e2e056d99db9e421bed1a28874527faa55a"
     },
     {
       "id": "09_mini_pwm",
@@ -1607,7 +1607,7 @@
         {
           "id": "stm32g431cb/pwm",
           "revision": "latest",
-          "sha256": "516eb6f9068a038b225fd909fa7d2490327090bbb94bd31291e95b555e57c6e4"
+          "sha256": "c414e4612b3211932f472f0df3dc033fe65f685be8fa8f5955c27308c14f92b8"
         },
         {
           "id": "general/units",
@@ -1658,8 +1658,13 @@
         },
         {
           "target": "HAL_Lib/uC/startup.s",
+          "path": "controllers/stm32g431cb/src/startup-pwm.s",
+          "sha256": "677e8786974e7d6248d8cfe88078c53ef1efc4360ed75c70e819ab546480547d"
+        },
+        {
+          "target": "HAL_Lib/uC/startup-mini-project.inc",
           "path": "controllers/stm32g431cb/src/startup-mini-project.s",
-          "sha256": "07fadd57f304864b5215ac0cfa816e1ac2de08e55fb175d6e8762f29fbb8bb53"
+          "sha256": "6e38bbe59cec272e81dcfbeeda6c3cbf6d3782f660708f35ffc446f4b0921fa6"
         },
         {
           "target": "HAL_Lib/uC/stm32g431cb.ld",
@@ -1679,7 +1684,7 @@
         {
           "target": "main.cpp",
           "path": "controllers/stm32g431cb/examples/09_mini_PWM/main.cpp",
-          "sha256": "952d2f870805615e21169257859d8e6470308e175a1bfe33df7c58b7716f4421"
+          "sha256": "3c9eba564b94248b27164224ca35055155b35d7613d15063aa295e7a5f412a48"
         },
         {
           "target": "README.md",
@@ -1734,12 +1739,12 @@
         {
           "path": "controllers/stm32g431cb/libraries/pwm/PWM.cpp",
           "target": "HAL_Lib/uC/PWM.cpp",
-          "sha256": "df0006339cf5ea8c68862917ba8d50a6ee46655de26bd95ba20ac6564738ac46"
+          "sha256": "67e6351f95915b7ac774fca2acfd8cb4095ee02977ca05467c0fe264ecd5812d"
         },
         {
           "path": "controllers/stm32g431cb/libraries/pwm/PWM.hpp",
           "target": "HAL_Lib/uC/PWM.hpp",
-          "sha256": "fe7bc2e8159ebe759da3a1903560806a0a7506d54195b9f479451cb282d7d050"
+          "sha256": "36a671755b78586b89fd92bc948685e72912f6f566006c4e42d2c1163b9cc688"
         },
         {
           "path": "controllers/stm32g431cb/libraries/pwm/PWM_Routes.hpp",
@@ -1752,7 +1757,7 @@
           "sha256": "bf5425bd76d2a76a18b253f4cf7a05e6d4538739d35483206f51ba26d2c1b9e3"
         }
       ],
-      "sha256": "bef9f97c6a6760d17e98f3e95f3d33f02ed0ace8b69af89e4d41c30e0ab192fd"
+      "sha256": "63d728384a925fd2767313759b9f80f7fe17c284d393c4f57df97521627dba94"
     }
   ]
 }

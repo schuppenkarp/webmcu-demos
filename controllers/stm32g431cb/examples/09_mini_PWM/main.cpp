@@ -8,8 +8,6 @@ volatile uint32_t ledCompareCount = 0;
 /** @brief Zählt die Compare-Treffer der LED für die Live-Watch. */
 void onLedCompare() { ++ledCompareCount; }
 
-extern "C" void TIM3_IRQHandler() { uC.PWM.irq(TIM3, TIM3_IRQn); }
-
 extern "C" int main() {
   uC.DO.write(PF1, true);  // Externen 8-MHz-Oszillator des Boards einschalten.
   const uint32_t cpuHz = uC.Clock.set(ExternalOscillator, 160 * MHz, 8 * MHz);

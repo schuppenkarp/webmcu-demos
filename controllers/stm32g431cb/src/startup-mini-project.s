@@ -8,6 +8,19 @@
 .syntax unified
 .cpu cortex-m4
 .thumb
+.macro timer_vector handler
+  .ifdef WEBMCU_PWM_VECTOR_TABLE
+    .word PWM_\handler
+  .else
+    .word \handler
+  .endif
+.endm
+.macro timer_default handler
+  .weak \handler
+  .ifndef WEBMCU_PWM_VECTOR_TABLE
+    .thumb_set \handler, Default_Handler
+  .endif
+.endm
 .section .isr_vector,"a",%progbits
 .balign 512
 .global g_pfnVectors
@@ -53,13 +66,13 @@ g_pfnVectors:
   .word FDCAN1_IT0_IRQHandler // IRQ 21
   .word FDCAN1_IT1_IRQHandler // IRQ 22
   .word EXTI9_5_IRQHandler // IRQ 23
-  .word TIM1_BRK_TIM15_IRQHandler // IRQ 24
-  .word TIM1_UP_TIM16_IRQHandler // IRQ 25
-  .word TIM1_TRG_COM_TIM17_IRQHandler // IRQ 26
-  .word TIM1_CC_IRQHandler // IRQ 27
-  .word TIM2_IRQHandler // IRQ 28
-  .word TIM3_IRQHandler // IRQ 29
-  .word TIM4_IRQHandler // IRQ 30
+  timer_vector TIM1_BRK_TIM15_IRQHandler // IRQ 24
+  timer_vector TIM1_UP_TIM16_IRQHandler // IRQ 25
+  timer_vector TIM1_TRG_COM_TIM17_IRQHandler // IRQ 26
+  timer_vector TIM1_CC_IRQHandler // IRQ 27
+  timer_vector TIM2_IRQHandler // IRQ 28
+  timer_vector TIM3_IRQHandler // IRQ 29
+  timer_vector TIM4_IRQHandler // IRQ 30
   .word I2C1_EV_IRQHandler // IRQ 31
   .word I2C1_ER_IRQHandler // IRQ 32
   .word I2C2_EV_IRQHandler // IRQ 33
@@ -73,9 +86,9 @@ g_pfnVectors:
   .word RTC_Alarm_IRQHandler // IRQ 41
   .word USBWakeUp_IRQHandler // IRQ 42
   .word TIM8_BRK_IRQHandler // IRQ 43
-  .word TIM8_UP_IRQHandler // IRQ 44
+  timer_vector TIM8_UP_IRQHandler // IRQ 44
   .word TIM8_TRG_COM_IRQHandler // IRQ 45
-  .word TIM8_CC_IRQHandler // IRQ 46
+  timer_vector TIM8_CC_IRQHandler // IRQ 46
   .word 0 // IRQ 47 (reserved)
   .word 0 // IRQ 48 (reserved)
   .word LPTIM1_IRQHandler // IRQ 49
@@ -299,26 +312,19 @@ Default_Handler:
 .weak EXTI9_5_IRQHandler
 .thumb_set EXTI9_5_IRQHandler, Default_Handler
 
-.weak TIM1_BRK_TIM15_IRQHandler
-.thumb_set TIM1_BRK_TIM15_IRQHandler, Default_Handler
+timer_default TIM1_BRK_TIM15_IRQHandler
 
-.weak TIM1_UP_TIM16_IRQHandler
-.thumb_set TIM1_UP_TIM16_IRQHandler, Default_Handler
+timer_default TIM1_UP_TIM16_IRQHandler
 
-.weak TIM1_TRG_COM_TIM17_IRQHandler
-.thumb_set TIM1_TRG_COM_TIM17_IRQHandler, Default_Handler
+timer_default TIM1_TRG_COM_TIM17_IRQHandler
 
-.weak TIM1_CC_IRQHandler
-.thumb_set TIM1_CC_IRQHandler, Default_Handler
+timer_default TIM1_CC_IRQHandler
 
-.weak TIM2_IRQHandler
-.thumb_set TIM2_IRQHandler, Default_Handler
+timer_default TIM2_IRQHandler
 
-.weak TIM3_IRQHandler
-.thumb_set TIM3_IRQHandler, Default_Handler
+timer_default TIM3_IRQHandler
 
-.weak TIM4_IRQHandler
-.thumb_set TIM4_IRQHandler, Default_Handler
+timer_default TIM4_IRQHandler
 
 .weak I2C1_EV_IRQHandler
 .thumb_set I2C1_EV_IRQHandler, Default_Handler
@@ -359,14 +365,12 @@ Default_Handler:
 .weak TIM8_BRK_IRQHandler
 .thumb_set TIM8_BRK_IRQHandler, Default_Handler
 
-.weak TIM8_UP_IRQHandler
-.thumb_set TIM8_UP_IRQHandler, Default_Handler
+timer_default TIM8_UP_IRQHandler
 
 .weak TIM8_TRG_COM_IRQHandler
 .thumb_set TIM8_TRG_COM_IRQHandler, Default_Handler
 
-.weak TIM8_CC_IRQHandler
-.thumb_set TIM8_CC_IRQHandler, Default_Handler
+timer_default TIM8_CC_IRQHandler
 
 .weak LPTIM1_IRQHandler
 .thumb_set LPTIM1_IRQHandler, Default_Handler

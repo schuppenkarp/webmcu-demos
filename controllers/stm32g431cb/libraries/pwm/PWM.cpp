@@ -522,3 +522,32 @@ void PwmDriver::irq(TIM_TypeDef* timer, IRQn_Type vector) {
   for (uint32_t ch = 0; ch < timers[i].channels; ++ch)
     if ((fired & (TIM_SR_CC1IF << ch)) && st.channel[ch].callback) st.channel[ch].callback();
 }
+
+namespace {
+void dispatchVector(IRQn_Type vector, PwmDriver::Callback previous) {
+  PwmDriver driver;
+  for (uint32_t i = 0; i < timerCount; ++i)
+    if (timers[i].update == vector || timers[i].compare == vector)
+      driver.irq(registers(i), vector);
+
+  // The regular startup entry can still be overridden by Task or the project.
+  if (previous) previous();
+}
+} // namespace
+
+extern "C" {
+#define PWM_VECTOR(handler, vector) \
+  void handler() __attribute__((weak)); \
+  void PWM_##handler() { dispatchVector(vector, handler); }
+
+PWM_VECTOR(TIM1_BRK_TIM15_IRQHandler, TIM1_BRK_TIM15_IRQn)
+PWM_VECTOR(TIM1_UP_TIM16_IRQHandler, TIM1_UP_TIM16_IRQn)
+PWM_VECTOR(TIM1_TRG_COM_TIM17_IRQHandler, TIM1_TRG_COM_TIM17_IRQn)
+PWM_VECTOR(TIM1_CC_IRQHandler, TIM1_CC_IRQn)
+PWM_VECTOR(TIM2_IRQHandler, TIM2_IRQn)
+PWM_VECTOR(TIM3_IRQHandler, TIM3_IRQn)
+PWM_VECTOR(TIM4_IRQHandler, TIM4_IRQn)
+PWM_VECTOR(TIM8_UP_IRQHandler, TIM8_UP_IRQn)
+PWM_VECTOR(TIM8_CC_IRQHandler, TIM8_CC_IRQn)
+#undef PWM_VECTOR
+}

@@ -94,6 +94,10 @@
     },
     {
       "target": "HAL_Lib/uC/startup.s",
+      "path": "controllers/stm32g431cb/src/startup-pwm.s"
+    },
+    {
+      "target": "HAL_Lib/uC/startup-mini-project.inc",
       "path": "controllers/stm32g431cb/src/startup-mini-project.s"
     },
     {

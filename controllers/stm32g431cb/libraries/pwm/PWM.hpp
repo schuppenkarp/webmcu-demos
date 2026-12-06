@@ -175,7 +175,7 @@ public:
    * @param callback Funktion mit Signatur void(). nullptr entfernt die Registrierung.
    * @param irqPriority NVIC-Priorität 0 bis 15. Kleinere Zahlen sind höher priorisiert.
    * @return false bei ungültigem Timer oder abweichender Priorität am selben IRQ-Vektor.
-   * @note Der Projekt-IRQ-Handler leitet den Vektor mit irq() weiter.
+   * @note Der PWM-Startup verbindet die Timer-Vektoren mit der Bibliothek.
    */
   bool onUpdate(TIM_TypeDef* timer, Callback callback, uint32_t irqPriority);
 
@@ -194,7 +194,7 @@ public:
   bool onCompare(TIM_TypeDef* timer, PwmChannel channel, Callback callback, uint32_t irqPriority);
 
   /**
-   * @brief Bedient PWM-Quellen eines Vektors aus dem zugehörigen IRQ-Handler.
+   * @brief Bedient PWM-Quellen eines Vektors. Die PWM-Startup-Anbindung ruft diese Methode auf.
    * @param timer Dem Handler zugeordneter TIMx.
    * @param vector Tatsächlich ausgelöster IRQ-Vektor, etwa TIM3_IRQn.
    * @note Bei geteilten Vektoren alle beteiligten Timer aus demselben Handler bedienen.
