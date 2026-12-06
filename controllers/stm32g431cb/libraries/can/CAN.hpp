@@ -32,7 +32,11 @@ public:
     uint64_t transmission = 0; ///< Eindeutige lokale Sendungsnummer, keine CAN-ID; 0 fuer fremden RX.
     bool timestampValid = false;
     bool ack = false; ///< Nur Normalbetrieb: Hardware hat erfolgreich gesendet. Kein ACK-Flag fuer fremden RX.
-    /** TX-Update derselben Sendung zuordnen; Empfangszeit und Nutzdaten bleiben erhalten. */
+    /**
+     * @brief Übernimmt den Bestätigungsstatus für eine eigene Sendung.
+     * @param update TX-Statusereignis TxConfirmed mit derselben Sendungsnummer.
+     * @return true bei passendem Ereignis. Zeitstempel und Nutzdaten bleiben erhalten.
+     */
     bool apply(const Message& update) {
       if (!own || !transmission || transmission != update.transmission || update.event != TxConfirmed) return false;
       ack = update.ack;
@@ -66,13 +70,13 @@ public:
    *        angegebenen Takt exakt darstellbar sein, z. B. 1 * MBaud.
    * @param tx TX-Pin: PB9 oder PA12 (AF9). Richtung vom Controller zum Transceiver.
    * @param rx RX-Pin: PB8 oder PA11 (AF9). Richtung vom Transceiver zum Controller.
-   * @param samplePermille Abtastpunkt in Promille, 500..950; 800 = 80 %, 875 = 87.5 %.
+   * @param samplePermille Abtastpunkt in Promille, 500..950. Standard 800 (80 %), 875 entspricht 87.5 %.
    *        Der naechste darstellbare Wert und die Bitsegmente stehen in settings.
-   * @param ids StdID: 11 Bit; ExtID: 29 Bit; Both: beide. Gilt fuer RX und TX.
+   * @param ids StdID für 11 Bit, ExtID für 29 Bit, Both für beide Formate (Standard). Gilt fuer RX und TX.
    *        Remote-Frames werden verworfen. Keine Einzel-ID-Filter, kein CAN FD.
-   * @param mode Normal: echter Bus. InternalLoopback: lokaler Test ohne Busausgabe.
+   * @param mode Normal (Standard) verwendet den echten Bus. InternalLoopback testet ohne Busausgabe.
    *        ExternalLoopback: TX-Pin aktiv, RX intern; keine fremden Busnachrichten.
-   * @param receiveOwn ReceiveOwn: lokales Echo sofort bei Hardwareannahme im
+   * @param receiveOwn ReceiveOwn (Standard) erzeugt ein lokales Echo sofort bei Hardwareannahme im
    *        Normalbetrieb, ohne auf ACK zu warten. TxConfirmed mit gleicher
    *        transmission folgt nach erfolgreicher Sendung. IgnoreOwn: kein Echo.
    *        Loopback empfaengt sich immer per Hardware, ohne externes ACK-Flag.

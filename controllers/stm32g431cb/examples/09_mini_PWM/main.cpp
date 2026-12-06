@@ -16,8 +16,7 @@ extern "C" int main() {
   uC.PWM.write    (PB1, 25.0f);                    // Grüne LED.
   uC.PWM.onCompare(TIM3, PWM.CH4, onLedCompare, 2);
 
-  constexpr uint32_t deadTimeNs = 500;
-  uC.PWM.setPair(PWM.PAIR.TIM1_CH1.PA8_PA7, cpuHz, 20 * MHz, 20 * kHz, deadTimeNs, 40.0f);
+  uC.PWM.setPair(PWM.PAIR.TIM1_CH1.PA8_PA7, cpuHz, 20 * MHz, 20 * kHz, 500 * ns, 40.0f);
 
   while (true) __WFI();
 }

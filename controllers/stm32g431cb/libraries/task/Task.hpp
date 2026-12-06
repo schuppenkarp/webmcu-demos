@@ -32,10 +32,12 @@ public:
             TaskStartTrigger startTrigger);
   /**
    * @brief Stoppt den Timer und seine Update-Aufrufe. Die Konfiguration bleibt erhalten.
+   * @param timer Der mit set() eingerichtete Timer. Bei einem anderen Timer bleibt der Zustand unverändert.
    */
   void stop(TIM_TypeDef* timer);
   /**
    * @brief Setzt den Timerzähler auf null. Der Callback wird dabei nicht erneut initialisiert.
+   * @param timer Der mit set() eingerichtete Timer.
    */
   void reset(TIM_TypeDef* timer);
 };

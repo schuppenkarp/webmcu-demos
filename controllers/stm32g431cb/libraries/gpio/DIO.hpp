@@ -6,10 +6,15 @@
 struct Port {
   uint32_t number;
   uintptr_t portAddress;
+  /** @brief Schaltet den AHB2-Peripherietakt des Ports für GPIO-Zugriffe ein. */
   void enableClock() const {
     RCC->AHB2ENR |= 1u << number;
     (void)RCC->AHB2ENR; // Ensure the peripheral clock is active before GPIO access.
   }
+  /**
+   * @brief Liefert den Zugriff auf die GPIO-Register dieses Ports.
+   * @return Zeiger auf die GPIO-Register an der typisierten Basisadresse.
+   */
   GPIO_TypeDef* regs() const {
     return reinterpret_cast<GPIO_TypeDef*>(portAddress);
   }

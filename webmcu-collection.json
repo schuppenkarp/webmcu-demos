@@ -470,52 +470,52 @@
         {
           "id": "stm32g431cb/gpio",
           "revision": "latest",
-          "sha256": "d67cf01f69e5e4125ce29b99934d129f1c9ad116b83170bbfaa90996428e6423"
+          "sha256": "011f367e5f466e63ca99219ebd89d7d0f806c074c7c03bc32193aebad831cf39"
         },
         {
           "id": "stm32g431cb/clock",
           "revision": "latest",
-          "sha256": "ae3b7d00af0b703273af3902520c1ba231ab7625cc722ea3afd7a7b0c6dbf045"
+          "sha256": "57953941a62378839b1469c49e3301a71a38c43dbc1f1351b10e99ee1d400401"
         },
         {
           "id": "stm32g431cb/task",
           "revision": "latest",
-          "sha256": "7e1f533024b376c7b975c2b0de6e7d454512dae85661c642db3b072a0b106192"
+          "sha256": "678b30cd0d01c41fcec74fe9469fe30f3236f4f76b36a7fedef8f88ac3690c48"
         },
         {
           "id": "stm32g431cb/uart",
           "revision": "latest",
-          "sha256": "325ea4b314e861e54a47917ec73e5e78a669644554d590962c30ea47ada38fa3"
+          "sha256": "d7bfcf0ba9412f99e201c02711ef97a278b46c4a6bc1ebaa3fef2ff20486978f"
         },
         {
           "id": "general/ring-buffer",
           "revision": "latest",
-          "sha256": "aacac74cf39c32a91cf7d592144d47174f74628fb0d620bbb6d2cfdf86ff47e2"
+          "sha256": "96d60af26a390e1bec498bacee807be4c8844fc15f8e376180bc6f296b1eb91f"
         },
         {
           "id": "general/string-buffer",
           "revision": "latest",
-          "sha256": "ca6a0a72aff73890fc5cc4eefe4bf03c877ff76783082487c863d65b8d226d68"
+          "sha256": "0bd514c41c1a1f9994e079162eb125eb31da110726da846a124ba335b95c310f"
         },
         {
           "id": "general/float-integrator",
           "revision": "latest",
-          "sha256": "24a2954498198152f69cefbc8235af996368894a4e007c5fc17f16ddc0f4a88c"
+          "sha256": "dac171798dba48f74d241880760f718b85c72f3daa3e91e2cc64bfc3041f7ae2"
         },
         {
           "id": "general/units",
           "revision": "latest",
-          "sha256": "126323275c23096e7cd66f58eeab62ecee92056bbb3d25a6bfa8a92679354b61"
+          "sha256": "585f735470a3adf6434b830828362f29b2f08ae7101b20511b9a29ced282d799"
         },
         {
           "id": "general/text-formatter",
           "revision": "latest",
-          "sha256": "cd3801d8737a9504787490be636184bc33e0e9279e9d295d2c8d714ac710c9c7"
+          "sha256": "53583faaf1855a4fdeb6039fdedbdd8ce96f298da479551bbb0f550f20e8375f"
         },
         {
           "id": "general/text-parser",
           "revision": "latest",
-          "sha256": "f4d72bdf03e2b3fc788457b1b5cf0ad99a6d9680113e7c7977b9f2bb78f91b3d"
+          "sha256": "3e40f7b15b06b151104f366b5ac021fe8bd65776b5f845c4f64aa52c4754157a"
         }
       ],
       "files": [
@@ -622,12 +622,12 @@
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DI.hpp",
           "target": "HAL_Lib/uC/DI.hpp",
-          "sha256": "c70ac76675a3d5732025f074508c85553c769b09688a804b6701281c89fb2a82"
+          "sha256": "f4dd132f4539bfab547e0bd6d419cad4b51debcb842a78bf0c247a8a718f33f6"
         },
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DIO.hpp",
           "target": "HAL_Lib/uC/DIO.hpp",
-          "sha256": "001f71ae1aa89abfba3f100a4ef12bc42e507b0c2cd19dcf061c358d1ac77625"
+          "sha256": "968e3ddd10d689bcddadf357a09baac501bd0cff0594ed83b921dd9473f71918"
         },
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DO.cpp",
@@ -637,7 +637,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DO.hpp",
           "target": "HAL_Lib/uC/DO.hpp",
-          "sha256": "f2d34faeb68fca12c7bfc7b3caf2b2cdc7ecf370dc8c2ce887789ebf3e0b9f98"
+          "sha256": "5a01f5e7ea3d4222c6084e7de0f58a20cc1b8e3a1efa17f70490e10112c70858"
         },
         {
           "path": "controllers/stm32g431cb/libraries/clock/Clock.cpp",
@@ -647,7 +647,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/clock/Clock.hpp",
           "target": "HAL_Lib/uC/Clock.hpp",
-          "sha256": "df30553d81242218cd1f22b5f0680e3efd342117c97f4eac4da5322fd480f152"
+          "sha256": "ea875aa96ee2c9dd6f24b320d2beed5b68df64034d418c4c3a6e0a4e243e16ae"
         },
         {
           "path": "controllers/stm32g431cb/libraries/task/Task.cpp",
@@ -657,7 +657,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/task/Task.hpp",
           "target": "HAL_Lib/uC/Task.hpp",
-          "sha256": "ccb3f414982f7944fe8656b609a6cba9771dfb8474d0798017cf82fbfa07d9a4"
+          "sha256": "1ce036942a0564592bb4b2f70e2a6aa2980bb11861b2b4a7e0993b2d90be780b"
         },
         {
           "path": "controllers/stm32g431cb/libraries/uart/UART.cpp",
@@ -667,40 +667,40 @@
         {
           "path": "controllers/stm32g431cb/libraries/uart/UART.hpp",
           "target": "HAL_Lib/uC/UART.hpp",
-          "sha256": "d85743fd5c405b665a1844f9af05ccf5935238e5dade5371714172282a3041c6"
+          "sha256": "e124b148d950df528312032079214f838b0d76d487820b4fbfa127f6fa2baa84"
         },
         {
           "path": "libraries/buffers/ring-buffer/Ring_Buffer.h",
           "target": "libraries/buffers/Ring_Buffer.h",
-          "sha256": "4b5532458365a24d5036666573c8831296105f0f7a42cf4a97905360d39bdd65"
+          "sha256": "cadff94c50c9ad8c5d86ad7acd83ced64ab6e08f4e2605a7fa97d1d67a7bca6d"
         },
         {
           "path": "libraries/buffers/string-buffer/StringBuffer.h",
           "target": "libraries/buffers/StringBuffer.h",
-          "sha256": "3f23ff9982538228deca1e7bb26b8f944129b24b2dd37ac244642910e3f6b575"
+          "sha256": "acb13044c0f97c0d767d3c716e778642b26eb2e58be7194fc0f411693a073d9f"
         },
         {
           "path": "libraries/math/float-integrator/FloatIntegrator.hpp",
           "target": "libraries/math/FloatIntegrator.hpp",
-          "sha256": "ed32318b496fb961cc1216bc919ea0675138d010b485f32f549276fa80064589"
+          "sha256": "2c2368ecddde685c030ec18935b7df675daf586772c5ce4e5f7cba6b9843795f"
         },
         {
           "path": "libraries/units/Units.hpp",
           "target": "libraries/units/Units.hpp",
-          "sha256": "bf5425bd76d2a76a18b253f4cf7a05e6d4538739d35483206f51ba26d2c1b9e3"
+          "sha256": "8bb1de1745b249c491ae60a763cf316aa556e9e5a35ebb8b83fcd57b2b1de7fb"
         },
         {
           "path": "libraries/text/text-formatter/TextFormatter.h",
           "target": "libraries/text/TextFormatter.h",
-          "sha256": "e35116af24491573fa86f695f09d533736abdb8180ca4e9b55d9035d7b039cfb"
+          "sha256": "c27b4cd0a88b4aed2ac4c1a0e982783531b1462f1a2888fef3e842697a7dac1b"
         },
         {
           "path": "libraries/text/text-parser/TextParser.h",
           "target": "libraries/text/TextParser.h",
-          "sha256": "fd87ee0fd8486eee494799aff2f91d940c25efc6af679fcf89556b8f4427e2e6"
+          "sha256": "094e9c004c6483c52ad0cc7a4e8f92af36aca04c8600c99f815f368da47f9221"
         }
       ],
-      "sha256": "9ac0960520f0d2f0be357320bf04705d64b41083ec8a8b615a99cf36786a6769"
+      "sha256": "35bff3969bea837cc6d5cb631cac7d6db4af94755ef1bcb3b015d8ddff7dcfc3"
     },
     {
       "id": "06_mini_uart",
@@ -750,52 +750,52 @@
         {
           "id": "stm32g431cb/gpio",
           "revision": "latest",
-          "sha256": "d67cf01f69e5e4125ce29b99934d129f1c9ad116b83170bbfaa90996428e6423"
+          "sha256": "011f367e5f466e63ca99219ebd89d7d0f806c074c7c03bc32193aebad831cf39"
         },
         {
           "id": "stm32g431cb/clock",
           "revision": "latest",
-          "sha256": "ae3b7d00af0b703273af3902520c1ba231ab7625cc722ea3afd7a7b0c6dbf045"
+          "sha256": "57953941a62378839b1469c49e3301a71a38c43dbc1f1351b10e99ee1d400401"
         },
         {
           "id": "stm32g431cb/task",
           "revision": "latest",
-          "sha256": "7e1f533024b376c7b975c2b0de6e7d454512dae85661c642db3b072a0b106192"
+          "sha256": "678b30cd0d01c41fcec74fe9469fe30f3236f4f76b36a7fedef8f88ac3690c48"
         },
         {
           "id": "stm32g431cb/uart",
           "revision": "latest",
-          "sha256": "325ea4b314e861e54a47917ec73e5e78a669644554d590962c30ea47ada38fa3"
+          "sha256": "d7bfcf0ba9412f99e201c02711ef97a278b46c4a6bc1ebaa3fef2ff20486978f"
         },
         {
           "id": "general/ring-buffer",
           "revision": "latest",
-          "sha256": "aacac74cf39c32a91cf7d592144d47174f74628fb0d620bbb6d2cfdf86ff47e2"
+          "sha256": "96d60af26a390e1bec498bacee807be4c8844fc15f8e376180bc6f296b1eb91f"
         },
         {
           "id": "general/string-buffer",
           "revision": "latest",
-          "sha256": "ca6a0a72aff73890fc5cc4eefe4bf03c877ff76783082487c863d65b8d226d68"
+          "sha256": "0bd514c41c1a1f9994e079162eb125eb31da110726da846a124ba335b95c310f"
         },
         {
           "id": "general/float-integrator",
           "revision": "latest",
-          "sha256": "24a2954498198152f69cefbc8235af996368894a4e007c5fc17f16ddc0f4a88c"
+          "sha256": "dac171798dba48f74d241880760f718b85c72f3daa3e91e2cc64bfc3041f7ae2"
         },
         {
           "id": "general/units",
           "revision": "latest",
-          "sha256": "126323275c23096e7cd66f58eeab62ecee92056bbb3d25a6bfa8a92679354b61"
+          "sha256": "585f735470a3adf6434b830828362f29b2f08ae7101b20511b9a29ced282d799"
         },
         {
           "id": "general/text-formatter",
           "revision": "latest",
-          "sha256": "cd3801d8737a9504787490be636184bc33e0e9279e9d295d2c8d714ac710c9c7"
+          "sha256": "53583faaf1855a4fdeb6039fdedbdd8ce96f298da479551bbb0f550f20e8375f"
         },
         {
           "id": "general/text-parser",
           "revision": "latest",
-          "sha256": "f4d72bdf03e2b3fc788457b1b5cf0ad99a6d9680113e7c7977b9f2bb78f91b3d"
+          "sha256": "3e40f7b15b06b151104f366b5ac021fe8bd65776b5f845c4f64aa52c4754157a"
         }
       ],
       "files": [
@@ -902,12 +902,12 @@
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DI.hpp",
           "target": "HAL_Lib/uC/DI.hpp",
-          "sha256": "c70ac76675a3d5732025f074508c85553c769b09688a804b6701281c89fb2a82"
+          "sha256": "f4dd132f4539bfab547e0bd6d419cad4b51debcb842a78bf0c247a8a718f33f6"
         },
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DIO.hpp",
           "target": "HAL_Lib/uC/DIO.hpp",
-          "sha256": "001f71ae1aa89abfba3f100a4ef12bc42e507b0c2cd19dcf061c358d1ac77625"
+          "sha256": "968e3ddd10d689bcddadf357a09baac501bd0cff0594ed83b921dd9473f71918"
         },
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DO.cpp",
@@ -917,7 +917,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DO.hpp",
           "target": "HAL_Lib/uC/DO.hpp",
-          "sha256": "f2d34faeb68fca12c7bfc7b3caf2b2cdc7ecf370dc8c2ce887789ebf3e0b9f98"
+          "sha256": "5a01f5e7ea3d4222c6084e7de0f58a20cc1b8e3a1efa17f70490e10112c70858"
         },
         {
           "path": "controllers/stm32g431cb/libraries/clock/Clock.cpp",
@@ -927,7 +927,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/clock/Clock.hpp",
           "target": "HAL_Lib/uC/Clock.hpp",
-          "sha256": "df30553d81242218cd1f22b5f0680e3efd342117c97f4eac4da5322fd480f152"
+          "sha256": "ea875aa96ee2c9dd6f24b320d2beed5b68df64034d418c4c3a6e0a4e243e16ae"
         },
         {
           "path": "controllers/stm32g431cb/libraries/task/Task.cpp",
@@ -937,7 +937,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/task/Task.hpp",
           "target": "HAL_Lib/uC/Task.hpp",
-          "sha256": "ccb3f414982f7944fe8656b609a6cba9771dfb8474d0798017cf82fbfa07d9a4"
+          "sha256": "1ce036942a0564592bb4b2f70e2a6aa2980bb11861b2b4a7e0993b2d90be780b"
         },
         {
           "path": "controllers/stm32g431cb/libraries/uart/UART.cpp",
@@ -947,40 +947,40 @@
         {
           "path": "controllers/stm32g431cb/libraries/uart/UART.hpp",
           "target": "HAL_Lib/uC/UART.hpp",
-          "sha256": "d85743fd5c405b665a1844f9af05ccf5935238e5dade5371714172282a3041c6"
+          "sha256": "e124b148d950df528312032079214f838b0d76d487820b4fbfa127f6fa2baa84"
         },
         {
           "path": "libraries/buffers/ring-buffer/Ring_Buffer.h",
           "target": "libraries/buffers/Ring_Buffer.h",
-          "sha256": "4b5532458365a24d5036666573c8831296105f0f7a42cf4a97905360d39bdd65"
+          "sha256": "cadff94c50c9ad8c5d86ad7acd83ced64ab6e08f4e2605a7fa97d1d67a7bca6d"
         },
         {
           "path": "libraries/buffers/string-buffer/StringBuffer.h",
           "target": "libraries/buffers/StringBuffer.h",
-          "sha256": "3f23ff9982538228deca1e7bb26b8f944129b24b2dd37ac244642910e3f6b575"
+          "sha256": "acb13044c0f97c0d767d3c716e778642b26eb2e58be7194fc0f411693a073d9f"
         },
         {
           "path": "libraries/math/float-integrator/FloatIntegrator.hpp",
           "target": "libraries/math/FloatIntegrator.hpp",
-          "sha256": "ed32318b496fb961cc1216bc919ea0675138d010b485f32f549276fa80064589"
+          "sha256": "2c2368ecddde685c030ec18935b7df675daf586772c5ce4e5f7cba6b9843795f"
         },
         {
           "path": "libraries/units/Units.hpp",
           "target": "libraries/units/Units.hpp",
-          "sha256": "bf5425bd76d2a76a18b253f4cf7a05e6d4538739d35483206f51ba26d2c1b9e3"
+          "sha256": "8bb1de1745b249c491ae60a763cf316aa556e9e5a35ebb8b83fcd57b2b1de7fb"
         },
         {
           "path": "libraries/text/text-formatter/TextFormatter.h",
           "target": "libraries/text/TextFormatter.h",
-          "sha256": "e35116af24491573fa86f695f09d533736abdb8180ca4e9b55d9035d7b039cfb"
+          "sha256": "c27b4cd0a88b4aed2ac4c1a0e982783531b1462f1a2888fef3e842697a7dac1b"
         },
         {
           "path": "libraries/text/text-parser/TextParser.h",
           "target": "libraries/text/TextParser.h",
-          "sha256": "fd87ee0fd8486eee494799aff2f91d940c25efc6af679fcf89556b8f4427e2e6"
+          "sha256": "094e9c004c6483c52ad0cc7a4e8f92af36aca04c8600c99f815f368da47f9221"
         }
       ],
-      "sha256": "52e1302935ac7d20ea07baabe38a3f8cf0475b2447513b97bd9ea2ed84f873e9"
+      "sha256": "efaa3bde62571610828a4679aaf71cac167d4960aaf964769d60938dcf138271"
     },
     {
       "id": "07_mini_can",
@@ -1039,57 +1039,57 @@
         {
           "id": "stm32g431cb/gpio",
           "revision": "latest",
-          "sha256": "d67cf01f69e5e4125ce29b99934d129f1c9ad116b83170bbfaa90996428e6423"
+          "sha256": "011f367e5f466e63ca99219ebd89d7d0f806c074c7c03bc32193aebad831cf39"
         },
         {
           "id": "stm32g431cb/clock",
           "revision": "latest",
-          "sha256": "ae3b7d00af0b703273af3902520c1ba231ab7625cc722ea3afd7a7b0c6dbf045"
+          "sha256": "57953941a62378839b1469c49e3301a71a38c43dbc1f1351b10e99ee1d400401"
         },
         {
           "id": "stm32g431cb/task",
           "revision": "latest",
-          "sha256": "7e1f533024b376c7b975c2b0de6e7d454512dae85661c642db3b072a0b106192"
+          "sha256": "678b30cd0d01c41fcec74fe9469fe30f3236f4f76b36a7fedef8f88ac3690c48"
         },
         {
           "id": "stm32g431cb/uart",
           "revision": "latest",
-          "sha256": "325ea4b314e861e54a47917ec73e5e78a669644554d590962c30ea47ada38fa3"
+          "sha256": "d7bfcf0ba9412f99e201c02711ef97a278b46c4a6bc1ebaa3fef2ff20486978f"
         },
         {
           "id": "stm32g431cb/can",
           "revision": "latest",
-          "sha256": "b587559bf67b04795ffcddb5d7fc8512ab85def817e6668c60c84445d09150e0"
+          "sha256": "e50aa1fb7ab6dc7cd34e6c789b39bc42320de1d29d96a054801bdc1d34bc9be5"
         },
         {
           "id": "general/ring-buffer",
           "revision": "latest",
-          "sha256": "aacac74cf39c32a91cf7d592144d47174f74628fb0d620bbb6d2cfdf86ff47e2"
+          "sha256": "96d60af26a390e1bec498bacee807be4c8844fc15f8e376180bc6f296b1eb91f"
         },
         {
           "id": "general/string-buffer",
           "revision": "latest",
-          "sha256": "ca6a0a72aff73890fc5cc4eefe4bf03c877ff76783082487c863d65b8d226d68"
+          "sha256": "0bd514c41c1a1f9994e079162eb125eb31da110726da846a124ba335b95c310f"
         },
         {
           "id": "general/float-integrator",
           "revision": "latest",
-          "sha256": "24a2954498198152f69cefbc8235af996368894a4e007c5fc17f16ddc0f4a88c"
+          "sha256": "dac171798dba48f74d241880760f718b85c72f3daa3e91e2cc64bfc3041f7ae2"
         },
         {
           "id": "general/units",
           "revision": "latest",
-          "sha256": "126323275c23096e7cd66f58eeab62ecee92056bbb3d25a6bfa8a92679354b61"
+          "sha256": "585f735470a3adf6434b830828362f29b2f08ae7101b20511b9a29ced282d799"
         },
         {
           "id": "general/text-formatter",
           "revision": "latest",
-          "sha256": "cd3801d8737a9504787490be636184bc33e0e9279e9d295d2c8d714ac710c9c7"
+          "sha256": "53583faaf1855a4fdeb6039fdedbdd8ce96f298da479551bbb0f550f20e8375f"
         },
         {
           "id": "general/text-parser",
           "revision": "latest",
-          "sha256": "f4d72bdf03e2b3fc788457b1b5cf0ad99a6d9680113e7c7977b9f2bb78f91b3d"
+          "sha256": "3e40f7b15b06b151104f366b5ac021fe8bd65776b5f845c4f64aa52c4754157a"
         }
       ],
       "files": [
@@ -1196,12 +1196,12 @@
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DI.hpp",
           "target": "HAL_Lib/uC/DI.hpp",
-          "sha256": "c70ac76675a3d5732025f074508c85553c769b09688a804b6701281c89fb2a82"
+          "sha256": "f4dd132f4539bfab547e0bd6d419cad4b51debcb842a78bf0c247a8a718f33f6"
         },
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DIO.hpp",
           "target": "HAL_Lib/uC/DIO.hpp",
-          "sha256": "001f71ae1aa89abfba3f100a4ef12bc42e507b0c2cd19dcf061c358d1ac77625"
+          "sha256": "968e3ddd10d689bcddadf357a09baac501bd0cff0594ed83b921dd9473f71918"
         },
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DO.cpp",
@@ -1211,7 +1211,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DO.hpp",
           "target": "HAL_Lib/uC/DO.hpp",
-          "sha256": "f2d34faeb68fca12c7bfc7b3caf2b2cdc7ecf370dc8c2ce887789ebf3e0b9f98"
+          "sha256": "5a01f5e7ea3d4222c6084e7de0f58a20cc1b8e3a1efa17f70490e10112c70858"
         },
         {
           "path": "controllers/stm32g431cb/libraries/clock/Clock.cpp",
@@ -1221,7 +1221,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/clock/Clock.hpp",
           "target": "HAL_Lib/uC/Clock.hpp",
-          "sha256": "df30553d81242218cd1f22b5f0680e3efd342117c97f4eac4da5322fd480f152"
+          "sha256": "ea875aa96ee2c9dd6f24b320d2beed5b68df64034d418c4c3a6e0a4e243e16ae"
         },
         {
           "path": "controllers/stm32g431cb/libraries/task/Task.cpp",
@@ -1231,7 +1231,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/task/Task.hpp",
           "target": "HAL_Lib/uC/Task.hpp",
-          "sha256": "ccb3f414982f7944fe8656b609a6cba9771dfb8474d0798017cf82fbfa07d9a4"
+          "sha256": "1ce036942a0564592bb4b2f70e2a6aa2980bb11861b2b4a7e0993b2d90be780b"
         },
         {
           "path": "controllers/stm32g431cb/libraries/uart/UART.cpp",
@@ -1241,7 +1241,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/uart/UART.hpp",
           "target": "HAL_Lib/uC/UART.hpp",
-          "sha256": "d85743fd5c405b665a1844f9af05ccf5935238e5dade5371714172282a3041c6"
+          "sha256": "e124b148d950df528312032079214f838b0d76d487820b4fbfa127f6fa2baa84"
         },
         {
           "path": "controllers/stm32g431cb/libraries/can/CAN.cpp",
@@ -1251,40 +1251,40 @@
         {
           "path": "controllers/stm32g431cb/libraries/can/CAN.hpp",
           "target": "HAL_Lib/uC/CAN.hpp",
-          "sha256": "c88a667de43951dfdec7de85c5f88650a02d73f376a6535bc5476f318193de7f"
+          "sha256": "5bb2ceb2c4fd91dda17ab4be71cd2b92efffe41ff165ca35e52ec9a216fa06be"
         },
         {
           "path": "libraries/buffers/ring-buffer/Ring_Buffer.h",
           "target": "libraries/buffers/Ring_Buffer.h",
-          "sha256": "4b5532458365a24d5036666573c8831296105f0f7a42cf4a97905360d39bdd65"
+          "sha256": "cadff94c50c9ad8c5d86ad7acd83ced64ab6e08f4e2605a7fa97d1d67a7bca6d"
         },
         {
           "path": "libraries/buffers/string-buffer/StringBuffer.h",
           "target": "libraries/buffers/StringBuffer.h",
-          "sha256": "3f23ff9982538228deca1e7bb26b8f944129b24b2dd37ac244642910e3f6b575"
+          "sha256": "acb13044c0f97c0d767d3c716e778642b26eb2e58be7194fc0f411693a073d9f"
         },
         {
           "path": "libraries/math/float-integrator/FloatIntegrator.hpp",
           "target": "libraries/math/FloatIntegrator.hpp",
-          "sha256": "ed32318b496fb961cc1216bc919ea0675138d010b485f32f549276fa80064589"
+          "sha256": "2c2368ecddde685c030ec18935b7df675daf586772c5ce4e5f7cba6b9843795f"
         },
         {
           "path": "libraries/units/Units.hpp",
           "target": "libraries/units/Units.hpp",
-          "sha256": "bf5425bd76d2a76a18b253f4cf7a05e6d4538739d35483206f51ba26d2c1b9e3"
+          "sha256": "8bb1de1745b249c491ae60a763cf316aa556e9e5a35ebb8b83fcd57b2b1de7fb"
         },
         {
           "path": "libraries/text/text-formatter/TextFormatter.h",
           "target": "libraries/text/TextFormatter.h",
-          "sha256": "e35116af24491573fa86f695f09d533736abdb8180ca4e9b55d9035d7b039cfb"
+          "sha256": "c27b4cd0a88b4aed2ac4c1a0e982783531b1462f1a2888fef3e842697a7dac1b"
         },
         {
           "path": "libraries/text/text-parser/TextParser.h",
           "target": "libraries/text/TextParser.h",
-          "sha256": "fd87ee0fd8486eee494799aff2f91d940c25efc6af679fcf89556b8f4427e2e6"
+          "sha256": "094e9c004c6483c52ad0cc7a4e8f92af36aca04c8600c99f815f368da47f9221"
         }
       ],
-      "sha256": "f50acde144a8540e6ecdf40d4bc6793cd1694760a0ba573bdcba4fb739af92e0"
+      "sha256": "f07934a1130ecdc9cf6f6ca6d487966f7e974e42123c02277aad97354233025c"
     },
     {
       "id": "08_mini_uart_format_parse",
@@ -1333,47 +1333,47 @@
         {
           "id": "stm32g431cb/gpio",
           "revision": "latest",
-          "sha256": "d67cf01f69e5e4125ce29b99934d129f1c9ad116b83170bbfaa90996428e6423"
+          "sha256": "011f367e5f466e63ca99219ebd89d7d0f806c074c7c03bc32193aebad831cf39"
         },
         {
           "id": "stm32g431cb/clock",
           "revision": "latest",
-          "sha256": "ae3b7d00af0b703273af3902520c1ba231ab7625cc722ea3afd7a7b0c6dbf045"
+          "sha256": "57953941a62378839b1469c49e3301a71a38c43dbc1f1351b10e99ee1d400401"
         },
         {
           "id": "stm32g431cb/task",
           "revision": "latest",
-          "sha256": "7e1f533024b376c7b975c2b0de6e7d454512dae85661c642db3b072a0b106192"
+          "sha256": "678b30cd0d01c41fcec74fe9469fe30f3236f4f76b36a7fedef8f88ac3690c48"
         },
         {
           "id": "stm32g431cb/uart",
           "revision": "latest",
-          "sha256": "325ea4b314e861e54a47917ec73e5e78a669644554d590962c30ea47ada38fa3"
+          "sha256": "d7bfcf0ba9412f99e201c02711ef97a278b46c4a6bc1ebaa3fef2ff20486978f"
         },
         {
           "id": "general/ring-buffer",
           "revision": "latest",
-          "sha256": "aacac74cf39c32a91cf7d592144d47174f74628fb0d620bbb6d2cfdf86ff47e2"
+          "sha256": "96d60af26a390e1bec498bacee807be4c8844fc15f8e376180bc6f296b1eb91f"
         },
         {
           "id": "general/string-buffer",
           "revision": "latest",
-          "sha256": "ca6a0a72aff73890fc5cc4eefe4bf03c877ff76783082487c863d65b8d226d68"
+          "sha256": "0bd514c41c1a1f9994e079162eb125eb31da110726da846a124ba335b95c310f"
         },
         {
           "id": "general/units",
           "revision": "latest",
-          "sha256": "126323275c23096e7cd66f58eeab62ecee92056bbb3d25a6bfa8a92679354b61"
+          "sha256": "585f735470a3adf6434b830828362f29b2f08ae7101b20511b9a29ced282d799"
         },
         {
           "id": "general/text-formatter",
           "revision": "latest",
-          "sha256": "cd3801d8737a9504787490be636184bc33e0e9279e9d295d2c8d714ac710c9c7"
+          "sha256": "53583faaf1855a4fdeb6039fdedbdd8ce96f298da479551bbb0f550f20e8375f"
         },
         {
           "id": "general/text-parser",
           "revision": "latest",
-          "sha256": "f4d72bdf03e2b3fc788457b1b5cf0ad99a6d9680113e7c7977b9f2bb78f91b3d"
+          "sha256": "3e40f7b15b06b151104f366b5ac021fe8bd65776b5f845c4f64aa52c4754157a"
         }
       ],
       "files": [
@@ -1475,12 +1475,12 @@
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DI.hpp",
           "target": "HAL_Lib/uC/DI.hpp",
-          "sha256": "c70ac76675a3d5732025f074508c85553c769b09688a804b6701281c89fb2a82"
+          "sha256": "f4dd132f4539bfab547e0bd6d419cad4b51debcb842a78bf0c247a8a718f33f6"
         },
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DIO.hpp",
           "target": "HAL_Lib/uC/DIO.hpp",
-          "sha256": "001f71ae1aa89abfba3f100a4ef12bc42e507b0c2cd19dcf061c358d1ac77625"
+          "sha256": "968e3ddd10d689bcddadf357a09baac501bd0cff0594ed83b921dd9473f71918"
         },
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DO.cpp",
@@ -1490,7 +1490,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DO.hpp",
           "target": "HAL_Lib/uC/DO.hpp",
-          "sha256": "f2d34faeb68fca12c7bfc7b3caf2b2cdc7ecf370dc8c2ce887789ebf3e0b9f98"
+          "sha256": "5a01f5e7ea3d4222c6084e7de0f58a20cc1b8e3a1efa17f70490e10112c70858"
         },
         {
           "path": "controllers/stm32g431cb/libraries/clock/Clock.cpp",
@@ -1500,7 +1500,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/clock/Clock.hpp",
           "target": "HAL_Lib/uC/Clock.hpp",
-          "sha256": "df30553d81242218cd1f22b5f0680e3efd342117c97f4eac4da5322fd480f152"
+          "sha256": "ea875aa96ee2c9dd6f24b320d2beed5b68df64034d418c4c3a6e0a4e243e16ae"
         },
         {
           "path": "controllers/stm32g431cb/libraries/task/Task.cpp",
@@ -1510,7 +1510,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/task/Task.hpp",
           "target": "HAL_Lib/uC/Task.hpp",
-          "sha256": "ccb3f414982f7944fe8656b609a6cba9771dfb8474d0798017cf82fbfa07d9a4"
+          "sha256": "1ce036942a0564592bb4b2f70e2a6aa2980bb11861b2b4a7e0993b2d90be780b"
         },
         {
           "path": "controllers/stm32g431cb/libraries/uart/UART.cpp",
@@ -1520,35 +1520,35 @@
         {
           "path": "controllers/stm32g431cb/libraries/uart/UART.hpp",
           "target": "HAL_Lib/uC/UART.hpp",
-          "sha256": "d85743fd5c405b665a1844f9af05ccf5935238e5dade5371714172282a3041c6"
+          "sha256": "e124b148d950df528312032079214f838b0d76d487820b4fbfa127f6fa2baa84"
         },
         {
           "path": "libraries/buffers/ring-buffer/Ring_Buffer.h",
           "target": "libraries/buffers/Ring_Buffer.h",
-          "sha256": "4b5532458365a24d5036666573c8831296105f0f7a42cf4a97905360d39bdd65"
+          "sha256": "cadff94c50c9ad8c5d86ad7acd83ced64ab6e08f4e2605a7fa97d1d67a7bca6d"
         },
         {
           "path": "libraries/buffers/string-buffer/StringBuffer.h",
           "target": "libraries/buffers/StringBuffer.h",
-          "sha256": "3f23ff9982538228deca1e7bb26b8f944129b24b2dd37ac244642910e3f6b575"
+          "sha256": "acb13044c0f97c0d767d3c716e778642b26eb2e58be7194fc0f411693a073d9f"
         },
         {
           "path": "libraries/units/Units.hpp",
           "target": "libraries/units/Units.hpp",
-          "sha256": "bf5425bd76d2a76a18b253f4cf7a05e6d4538739d35483206f51ba26d2c1b9e3"
+          "sha256": "8bb1de1745b249c491ae60a763cf316aa556e9e5a35ebb8b83fcd57b2b1de7fb"
         },
         {
           "path": "libraries/text/text-formatter/TextFormatter.h",
           "target": "libraries/text/TextFormatter.h",
-          "sha256": "e35116af24491573fa86f695f09d533736abdb8180ca4e9b55d9035d7b039cfb"
+          "sha256": "c27b4cd0a88b4aed2ac4c1a0e982783531b1462f1a2888fef3e842697a7dac1b"
         },
         {
           "path": "libraries/text/text-parser/TextParser.h",
           "target": "libraries/text/TextParser.h",
-          "sha256": "fd87ee0fd8486eee494799aff2f91d940c25efc6af679fcf89556b8f4427e2e6"
+          "sha256": "094e9c004c6483c52ad0cc7a4e8f92af36aca04c8600c99f815f368da47f9221"
         }
       ],
-      "sha256": "82d9d1d505d1c4893a99223b36475e2e056d99db9e421bed1a28874527faa55a"
+      "sha256": "2f9ed1ec875656e1fd48cbcff08b7a92ab6f6b16434ae48047cabaf1d92a1aa3"
     },
     {
       "id": "09_mini_pwm",
@@ -1597,22 +1597,22 @@
         {
           "id": "stm32g431cb/gpio",
           "revision": "latest",
-          "sha256": "d67cf01f69e5e4125ce29b99934d129f1c9ad116b83170bbfaa90996428e6423"
+          "sha256": "011f367e5f466e63ca99219ebd89d7d0f806c074c7c03bc32193aebad831cf39"
         },
         {
           "id": "stm32g431cb/clock",
           "revision": "latest",
-          "sha256": "ae3b7d00af0b703273af3902520c1ba231ab7625cc722ea3afd7a7b0c6dbf045"
+          "sha256": "57953941a62378839b1469c49e3301a71a38c43dbc1f1351b10e99ee1d400401"
         },
         {
           "id": "stm32g431cb/pwm",
           "revision": "latest",
-          "sha256": "c414e4612b3211932f472f0df3dc033fe65f685be8fa8f5955c27308c14f92b8"
+          "sha256": "3169bcc0fe2d6da245d68e13030086cf825be6040e6b61f614a2105a74e69075"
         },
         {
           "id": "general/units",
           "revision": "latest",
-          "sha256": "126323275c23096e7cd66f58eeab62ecee92056bbb3d25a6bfa8a92679354b61"
+          "sha256": "585f735470a3adf6434b830828362f29b2f08ae7101b20511b9a29ced282d799"
         }
       ],
       "files": [
@@ -1684,7 +1684,7 @@
         {
           "target": "main.cpp",
           "path": "controllers/stm32g431cb/examples/09_mini_PWM/main.cpp",
-          "sha256": "3c9eba564b94248b27164224ca35055155b35d7613d15063aa295e7a5f412a48"
+          "sha256": "fd4b54bd58bfadadac9876ecff48baf877d81bcdd337b9dc65ff46eef8c9f7ad"
         },
         {
           "target": "README.md",
@@ -1709,12 +1709,12 @@
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DI.hpp",
           "target": "HAL_Lib/uC/DI.hpp",
-          "sha256": "c70ac76675a3d5732025f074508c85553c769b09688a804b6701281c89fb2a82"
+          "sha256": "f4dd132f4539bfab547e0bd6d419cad4b51debcb842a78bf0c247a8a718f33f6"
         },
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DIO.hpp",
           "target": "HAL_Lib/uC/DIO.hpp",
-          "sha256": "001f71ae1aa89abfba3f100a4ef12bc42e507b0c2cd19dcf061c358d1ac77625"
+          "sha256": "968e3ddd10d689bcddadf357a09baac501bd0cff0594ed83b921dd9473f71918"
         },
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DO.cpp",
@@ -1724,7 +1724,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DO.hpp",
           "target": "HAL_Lib/uC/DO.hpp",
-          "sha256": "f2d34faeb68fca12c7bfc7b3caf2b2cdc7ecf370dc8c2ce887789ebf3e0b9f98"
+          "sha256": "5a01f5e7ea3d4222c6084e7de0f58a20cc1b8e3a1efa17f70490e10112c70858"
         },
         {
           "path": "controllers/stm32g431cb/libraries/clock/Clock.cpp",
@@ -1734,17 +1734,17 @@
         {
           "path": "controllers/stm32g431cb/libraries/clock/Clock.hpp",
           "target": "HAL_Lib/uC/Clock.hpp",
-          "sha256": "df30553d81242218cd1f22b5f0680e3efd342117c97f4eac4da5322fd480f152"
+          "sha256": "ea875aa96ee2c9dd6f24b320d2beed5b68df64034d418c4c3a6e0a4e243e16ae"
         },
         {
           "path": "controllers/stm32g431cb/libraries/pwm/PWM.cpp",
           "target": "HAL_Lib/uC/PWM.cpp",
-          "sha256": "67e6351f95915b7ac774fca2acfd8cb4095ee02977ca05467c0fe264ecd5812d"
+          "sha256": "3ae15513cd864e8e7ef5cbc8dd9c78088d80cbe1eb3e2efcd721ec04528b398c"
         },
         {
           "path": "controllers/stm32g431cb/libraries/pwm/PWM.hpp",
           "target": "HAL_Lib/uC/PWM.hpp",
-          "sha256": "36a671755b78586b89fd92bc948685e72912f6f566006c4e42d2c1163b9cc688"
+          "sha256": "37c66452c6665d0d8c620d45c6790e37994c45677603743920d1c832adb9ccf0"
         },
         {
           "path": "controllers/stm32g431cb/libraries/pwm/PWM_Routes.hpp",
@@ -1754,10 +1754,10 @@
         {
           "path": "libraries/units/Units.hpp",
           "target": "libraries/units/Units.hpp",
-          "sha256": "bf5425bd76d2a76a18b253f4cf7a05e6d4538739d35483206f51ba26d2c1b9e3"
+          "sha256": "8bb1de1745b249c491ae60a763cf316aa556e9e5a35ebb8b83fcd57b2b1de7fb"
         }
       ],
-      "sha256": "63d728384a925fd2767313759b9f80f7fe17c284d393c4f57df97521627dba94"
+      "sha256": "9d7b85ca171ee367074d117721b187809a3322586f5ed95413af91cd519d5cb2"
     }
   ]
 }

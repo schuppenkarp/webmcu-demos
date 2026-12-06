@@ -113,14 +113,23 @@ uint32_t deadTicks(uint32_t code) {
   return (32u + (code & 31u)) * (code < 224u ? 8u : 16u);
 }
 
-bool deadCode(uint32_t hz, uint32_t ns, uint8_t& code) {
-  const uint64_t required = uint64_t(hz) * ns;
-  for (uint32_t candidate = 0; candidate <= UINT8_MAX; ++candidate)
-    if (uint64_t(deadTicks(candidate)) * 1000000000u >= required) {
-      code = uint8_t(candidate);
-      return true;
-    }
-  return false;
+float deadSeconds(uint32_t hz, uint32_t code) {
+  return float(double(deadTicks(code)) / hz);
+}
+
+bool deadCode(uint32_t hz, float deadTime_s, uint8_t& code) {
+  if (!(deadTime_s >= 0.0f && deadTime_s <= deadSeconds(hz, UINT8_MAX))) return false;
+
+  // Compare in the API's float representation, including exact tick boundaries
+  // such as 500 * ns at 160 MHz. DTG codes increase monotonically.
+  uint32_t low = 0, high = UINT8_MAX;
+  while (low < high) {
+    const uint32_t middle = (low + high) / 2u;
+    if (deadSeconds(hz, middle) < deadTime_s) low = middle + 1u;
+    else high = middle;
+  }
+  code = uint8_t(low);
+  return true;
 }
 
 uint64_t dutyRatio(float percent) {
@@ -286,7 +295,7 @@ void releaseOutput(uint32_t i, uint32_t ch) {
 }
 
 bool addRoute(PwmRoute route, const PwmRoute* partner, uint32_t cpuHz, uint32_t counterHz,
-              float pwmHz, uint32_t deadTimeNs, float percent, PwmDriver::PairPolarity polarity,
+              float pwmHz, const float* deadTime_s, float percent, PwmDriver::PairPolarity polarity,
               PwmStart mode, bool defineTimebase) {
   IrqGuard guard;
   if (!validRoute(route) || !(percent >= 0.0f && percent <= 100.0f)) return false;
@@ -306,7 +315,7 @@ bool addRoute(PwmRoute route, const PwmRoute* partner, uint32_t cpuHz, uint32_t 
     arr = periodValue(i, hz, psc, pwmHz);
     if (!arr || (st.hz && (st.hz != hz || st.psc != psc || st.nextArr != arr))) return false;
   }
-  if (deadTimeNs != UINT32_MAX && !deadCode(hz, deadTimeNs, dead)) return false;
+  if (deadTime_s && !deadCode(hz, *deadTime_s, dead)) return false;
   if (st.hz && dead != st.nextDead) return false;
   const bool fresh = !st.hz;
   if (fresh && !initialize(i, hz, psc, arr, dead)) return false;
@@ -360,12 +369,12 @@ bool callbackFor(uint32_t i, uint32_t flag, IRQn_Type vector, PwmDriver::Callbac
 
 bool PwmDriver::set(PwmRoute route, uint32_t cpuHz, uint32_t counterHz, float pwmHz,
                     PwmPolarity polarity, PwmStart mode) {
-  return addRoute(route, nullptr, cpuHz, counterHz, pwmHz, inheritDeadTime, 0.0f,
+  return addRoute(route, nullptr, cpuHz, counterHz, pwmHz, nullptr, 0.0f,
                   {polarity, PWM.ACTIVE_HIGH}, mode, true);
 }
 
 bool PwmDriver::set(PwmRoute route, PwmStart mode) {
-  return addRoute(route, nullptr, 0, 0, 0, inheritDeadTime, 0.0f,
+  return addRoute(route, nullptr, 0, 0, 0, nullptr, 0.0f,
                   {PWM.ACTIVE_HIGH, PWM.ACTIVE_HIGH}, mode, false);
 }
 
@@ -382,13 +391,18 @@ bool PwmDriver::set(TIM_TypeDef* timer, PwmChannel channel) {
 }
 
 bool PwmDriver::setPair(PwmPair pair, uint32_t cpuHz, uint32_t counterHz, float pwmHz,
-                        uint32_t deadTimeNs, float initialDuty, PwmStart mode, PairPolarity polarity) {
-  return validPair(pair) && addRoute(pair.main, &pair.inverse, cpuHz, counterHz, pwmHz, deadTimeNs,
+                        float deadTime_s, float initialDuty, PwmStart mode, PairPolarity polarity) {
+  return validPair(pair) && addRoute(pair.main, &pair.inverse, cpuHz, counterHz, pwmHz, &deadTime_s,
                                       initialDuty, polarity, mode, true);
 }
 
+bool PwmDriver::setPair(PwmPair pair, uint32_t cpuHz, uint32_t counterHz, float pwmHz, PwmStart mode) {
+  return validPair(pair) && addRoute(pair.main, &pair.inverse, cpuHz, counterHz, pwmHz, nullptr,
+                                      0.0f, {PWM.ACTIVE_HIGH, PWM.ACTIVE_HIGH}, mode, true);
+}
+
 bool PwmDriver::setPair(PwmPair pair, float initialDuty, PwmStart mode, PairPolarity polarity) {
-  return validPair(pair) && addRoute(pair.main, &pair.inverse, 0, 0, 0, inheritDeadTime,
+  return validPair(pair) && addRoute(pair.main, &pair.inverse, 0, 0, 0, nullptr,
                                       initialDuty, polarity, mode, false);
 }
 
@@ -460,13 +474,13 @@ bool PwmDriver::setFrequency(TIM_TypeDef* timer, float hz) {
   return true;
 }
 
-bool PwmDriver::setDeadTime(TIM_TypeDef* timer, uint32_t ns) {
+bool PwmDriver::setDeadTime(TIM_TypeDef* timer, float deadTime_s) {
   IrqGuard guard;
   const auto i = indexOf(timer);
   if (i == timerCount || !state[i].hz || !timers[i].deadTime) return false;
   auto& st = state[i];
   uint8_t code;
-  if (!deadCode(st.hz, ns, code)) return false;
+  if (!deadCode(st.hz, deadTime_s, code)) return false;
   if (code == st.nextDead) return true;
   beginTransfer(i);
   timer->BDTR = (timer->BDTR & ~uint32_t(TIM_BDTR_DTG)) | code;
@@ -484,7 +498,7 @@ PwmDriver::Status PwmDriver::actual(TIM_TypeDef* timer) const {
   const auto& st = state[i];
   const auto counter = double(st.hz) / (st.psc + 1u);
   return {st.hz, float(counter), float(counter / (st.activeArr + 1u)),
-          float(double(deadTicks(st.activeDead)) * 1e9 / st.hz), st.psc, st.activeArr,
+          deadSeconds(st.hz, st.activeDead), st.psc, st.activeArr,
           bool(timer->CR1 & TIM_CR1_CEN), st.pending};
 }
 

@@ -5,13 +5,15 @@
 
 /**
  * @brief Zeichen-Ringpuffer für einen Produzenten und einen Konsumenten.
- * @note Von TSize Plätzen sind TSize minus eins nutzbar.
+ * @tparam TSize Speicherplätze für Zeichen. Standard ist 256, davon sind 255 nutzbar.
+ * @note Ein neuer Puffer ist leer. Generell sind TSize minus eins Plätze nutzbar.
  */
 template <uint32_t TSize = 256> class StringBuffer : public RingBuffer<char, TSize> {
 public:
   /**
    * @brief Hängt nullterminierten Text ohne Abschluss-Null an.
-   * @return false bei Nullzeiger oder zu wenig Platz. Der Puffer bleibt dann unverändert.
+   * @param text Nullterminierter Text.
+   * @return true bei Erfolg. Bei Nullzeiger oder Platzmangel bleibt der Puffer unverändert.
    */
   bool print(const char* text) { return TextFormatter<StringBuffer>(*this).print(text); }
 
@@ -41,6 +43,7 @@ public:
    * @param pattern Muster mit %d, %i, %u, %x, %X, %b, %f, %s, %c oder %%.
    * %.2f schreibt zwei Nachkommastellen, %08X füllt Hex-Ziffern mit Nullen auf.
    * @param args Je ein typisiertes Argument pro Platzhalter. %% hat kein Argument.
+   * @note Ohne Angabe verwendet %f sechs Nachkommastellen. Die zulässige Präzision ist 0 bis 9.
    * @return false bei ungültigem Format, unpassendem Typ oder zu wenig Platz. Der Puffer bleibt dann unverändert.
    * @code{.cpp}
    * tx.printf("ID=%08X, Wert=%.2f\r\n", uint32_t(42), 1.25f);
@@ -55,6 +58,8 @@ public:
    * X8 schreibt mindestens acht Hex-Ziffern in Großbuchstaben. Die optionale Breite
    * richtet bei positivem Wert rechts aus, bei negativem links.
    * @param args Werte für die Felder. {0} ist das erste Argument, {} zählt automatisch weiter.
+   * @note Automatische und explizite Indizes werden in getrennten Mustern verwendet.
+   * {{ und }} erzeugen einzelne Klammern. F ohne Präzisionsangabe verwendet sechs Nachkommastellen.
    * @return false bei ungültigem Format, unpassendem Typ oder zu wenig Platz. Der Puffer bleibt dann unverändert.
    * @code{.cpp}
    * tx.format("CH{0}: {1:F2}\r\n", uint32_t(3), 1.25f);
@@ -102,7 +107,7 @@ public:
   /**
    * @brief Entnimmt rohe Zeichen, auch aus einer unvollständigen Zeile, ohne Abschluss-Null.
    * @param buffer Ausgabefeld für die gelesenen Zeichen.
-   * @param bufferSize Maximale Anzahl zu lesender Zeichen.
+   * @param bufferSize Maximale Anzahl zu lesender Zeichen. Pro Aufruf werden höchstens 65535 entnommen.
    * @return Anzahl entnommener Zeichen oder null bei leerem Puffer oder ungültigem Ziel.
    */
   int ReadAllText(char* buffer, int bufferSize) {

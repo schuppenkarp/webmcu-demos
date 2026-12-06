@@ -1,10 +1,10 @@
 #pragma once
 
-// Generic C++11 unit factors. Values use SI units unless noted.
-// All constants use float; large factors have float precision.
-// Scalar factors only: no dimensional checking or automatic offset conversion.
-// Use namespace Units explicitly or add using namespace Units;.
-
+/**
+ * @brief Skalierungsfaktoren für Einheiten, überwiegend zu SI-Basiseinheiten.
+ * @note Die Faktoren sind float-Werte ohne automatische Einheitenprüfung.
+ * Absolute Celsius- und Fahrenheitwerte werden mit den Temperaturfunktionen umgerechnet.
+ */
 namespace Units {
 
 // SI prefixes
@@ -281,18 +281,37 @@ constexpr float cd = 1.0f;
 constexpr float mol = 1.0f;
 constexpr float mmol = milli * mol;
 constexpr float kat = 1.0f;
-constexpr float degC = K;
+constexpr float degC = K; ///< Faktor für eine Temperaturdifferenz in Grad Celsius.
 
-// degC is a temperature interval only. Absolute temperatures require offsets.
+/**
+ * @brief Rechnet eine absolute Temperatur von Grad Celsius in Kelvin um.
+ * @param value Temperatur in Grad Celsius.
+ * @return Temperatur in Kelvin. 0 °C entsprechen etwa 273,15 K.
+ */
 constexpr float CelsiusToKelvin(float value) {
   return value + 273.15f;
 }
+/**
+ * @brief Rechnet eine absolute Temperatur von Kelvin in Grad Celsius um.
+ * @param value Temperatur in Kelvin.
+ * @return Temperatur in Grad Celsius.
+ */
 constexpr float KelvinToCelsius(float value) {
   return value - 273.15f;
 }
+/**
+ * @brief Rechnet eine absolute Temperatur von Grad Fahrenheit in Kelvin um.
+ * @param value Temperatur in Grad Fahrenheit.
+ * @return Temperatur in Kelvin. 32 °F entsprechen etwa 273,15 K.
+ */
 constexpr float FahrenheitToKelvin(float value) {
   return (value + 459.67f) * 5.0f / 9.0f;
 }
+/**
+ * @brief Rechnet eine absolute Temperatur von Kelvin in Grad Fahrenheit um.
+ * @param value Temperatur in Kelvin.
+ * @return Temperatur in Grad Fahrenheit.
+ */
 constexpr float KelvinToFahrenheit(float value) {
   return value * 9.0f / 5.0f - 459.67f;
 }

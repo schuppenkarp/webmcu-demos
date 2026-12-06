@@ -4,15 +4,19 @@
 /**
  * @brief Ringpuffer mit fester Kapazität für einen Produzenten und einen Konsumenten.
  * @tparam T Typ eines Pufferelements.
- * @tparam TSize Anzahl der Speicherplätze. TSize minus eins davon sind nutzbar.
- * @note Produzent und Konsument dürfen in unterschiedlichen Ausführungskontexten
- * laufen, etwa im UART-Interrupt und in der Hauptschleife.
+ * @tparam TSize Anzahl der Speicherplätze von 2 bis 65535. TSize minus eins davon sind nutzbar.
+ * @note Ein neuer Puffer ist leer. Produzent und Konsument dürfen in unterschiedlichen
+ * Ausführungskontexten laufen, etwa im UART-Interrupt und in der Hauptschleife.
  */
 template <typename T, unsigned int TSize> class RingBuffer {
   static_assert(TSize >= 2 && TSize <= 65535, "Invalid buffer size");
 
 public:
-  /** @brief Hängt als Produzent einen Wert an. Gibt bei vollem Puffer false zurück. */
+  /**
+   * @brief Hängt als Produzent einen Wert an.
+   * @param value Wert, der in den Puffer kopiert wird.
+   * @return true bei Erfolg oder false bei vollem Puffer.
+   */
   bool push(T value) {
     uint32_t w = load(&writeIndex, __ATOMIC_RELAXED);
     uint32_t next = (w + 1) % TSize;
@@ -22,7 +26,11 @@ public:
     store(&writeIndex, next, __ATOMIC_RELEASE);
     return true;
   }
-  /** @brief Liest als Konsument den ersten Wert, ohne ihn zu entfernen. */
+  /**
+   * @brief Liest als Konsument den ersten Wert, ohne ihn zu entfernen.
+   * @param value Ausgabeposition für einen Wert.
+   * @return true bei Erfolg. Bei leerem Puffer oder Nullzeiger liefert die Methode false.
+   */
   bool peek(T* value) const {
     if (!value) return false;
     uint32_t r = load(&readIndex, __ATOMIC_RELAXED);
@@ -33,7 +41,8 @@ public:
   /**
    * @brief Liest als Konsument einen Wert, ohne ihn zu entfernen.
    * @param offset Abstand zur aktuellen Leseposition in Elementen. Null liest den ersten Wert.
-   * @return false, wenn das Ziel fehlt oder der Wert noch nicht verfügbar ist.
+   * @param value Ausgabeposition für einen Wert.
+   * @return true bei Erfolg. Bei Nullzeiger oder nicht verfügbarem Offset liefert die Methode false.
    */
   bool peekAt(uint32_t offset, T* value) const {
     if (!value) return false;
@@ -44,8 +53,9 @@ public:
     return true;
   }
   /**
-   * @brief Entfernt als Konsument count Werte in einem Schritt.
-   * @return false, wenn weniger Werte verfügbar sind. Der Puffer bleibt dann erhalten.
+   * @brief Entfernt als Konsument mehrere Werte in einem Schritt.
+   * @param count Anzahl der zu entfernenden Elemente. Null ist zulässig.
+   * @return true bei Erfolg. Bei zu wenigen Elementen liefert die Methode false und erhält den Pufferinhalt.
    */
   bool discard(uint32_t count) {
     const uint32_t r = load(&readIndex, __ATOMIC_RELAXED);
@@ -54,7 +64,11 @@ public:
     store(&readIndex, (r + count) % TSize, __ATOMIC_RELEASE);
     return true;
   }
-  /** @brief Entnimmt als Konsument den nächsten Wert. Bei false bleibt das Ziel unverändert. */
+  /**
+   * @brief Entnimmt als Konsument den nächsten Wert.
+   * @param value Ausgabeposition für einen Wert.
+   * @return true bei Erfolg. Bei leerem Puffer oder Nullzeiger liefert die Methode false.
+   */
   bool pop(T* value) {
     if (!value)
       return false;
@@ -65,7 +79,13 @@ public:
     store(&readIndex, (r + 1) % TSize, __ATOMIC_RELEASE);
     return true;
   }
-  /** @brief Hängt als Produzent einen Block an, wenn der gesamte Block hineinpasst. */
+  /**
+   * @brief Hängt als Produzent einen Block an, wenn der gesamte Block hineinpasst.
+   * @param values Quelle mit mindestens length lesbaren Elementen. Null ist bei Länge 0 zulässig.
+   * @param length Anzahl der zu kopierenden Elemente.
+   * @return true bei Erfolg oder leerem Block. Bei ungültiger Quelle oder Platzmangel bleibt der Puffer unverändert und die Methode liefert false.
+   * @note Der Konsument kann die einzeln veröffentlichten Elemente bereits während des Kopierens lesen.
+   */
   bool pushBlock(const T* values, uint16_t length) {
     if ((!values && length) || GetFree() < length)
       return false;
@@ -73,7 +93,12 @@ public:
       push(values[i]);
     return true;
   }
-  /** @brief Entnimmt bis zu length Werte und liefert die tatsächlich gelesene Anzahl. */
+  /**
+   * @brief Entnimmt als Konsument bis zu length Werte.
+   * @param values Ziel mit Platz für mindestens length Elemente.
+   * @param length Obergrenze für die Anzahl der Elemente.
+   * @return Anzahl entnommener Elemente. Bei leerem Puffer, Länge 0 oder Nullzeiger ist sie 0.
+   */
   uint16_t popBlock(T* values, uint16_t length) {
     if (!values)
       return 0;
@@ -82,13 +107,19 @@ public:
       ++n;
     return n;
   }
-  /** @brief Liefert die Anzahl der derzeit belegten Plätze. */
+  /**
+   * @brief Ermittelt die Anzahl der belegten Plätze.
+   * @return Elementanzahl von 0 bis TSize minus eins. Parallele Zugriffe können den Stand ändern.
+   */
   uint32_t GetDataCount() const {
     uint32_t r = load(&readIndex, __ATOMIC_ACQUIRE);
     uint32_t w = load(&writeIndex, __ATOMIC_ACQUIRE);
     return (w + TSize - r) % TSize;
   }
-  /** @brief Liefert die Anzahl der derzeit freien Plätze. */
+  /**
+   * @brief Ermittelt die Anzahl der freien nutzbaren Plätze.
+   * @return Elementanzahl von 0 bis TSize minus eins.
+   */
   uint32_t GetFree() const {
     return TSize - 1 - GetDataCount();
   }

@@ -8,7 +8,10 @@
  */
 template <class Output> class TextFormatter {
 public:
-  /** @param output Ausgabeziel. Es muss während der Nutzung des Formatters gültig bleiben. */
+  /**
+   * @brief Bindet einen Formatter an ein bestehendes Ausgabeziel.
+   * @param output Referenz auf das Ausgabeziel. Das Objekt muss den Formatter überleben.
+   */
   explicit TextFormatter(Output& output) : output(output) {}
 
   /**
@@ -31,7 +34,7 @@ public:
   /**
    * @brief Schreibt eine vorzeichenlose Dezimalzahl.
    * @param data Zu schreibender Wert.
-   * @param size Mindestbreite. Fehlende Stellen werden mit Leerzeichen aufgefüllt.
+   * @param size Mindestbreite in Zeichen. 0 schreibt ohne Auffüllung. Fehlende Stellen werden mit Leerzeichen aufgefüllt.
    * @param rightAligned true füllt links auf, false rechts.
    * @return false, wenn die ganze Zahl mit Auffüllung keinen Platz hat.
    */
@@ -62,7 +65,7 @@ public:
   /**
    * @brief Schreibt eine endliche Fließkommazahl im Festkommaformat.
    * @param value Zu schreibender Wert.
-   * @param total_digits Mindestbreite einschließlich Vorzeichen und Dezimalpunkt.
+   * @param total_digits Mindestbreite in Zeichen einschließlich Vorzeichen und Dezimalpunkt. 0 schreibt ohne Auffüllung.
    * @param post_digits Nachkommastellen von 0 bis 9. Genau halbe Werte werden von null weg gerundet.
    * @param rightAligned true füllt links auf, false rechts.
    * @return false bei NaN, Unendlich, unzulässigen Nachkommastellen oder Platzmangel.
@@ -142,10 +145,11 @@ public:
 
   /**
    * @brief Formatiert eine Nachricht mit printf-Platzhaltern.
-   * @param pattern Muster mit %d, %i, %u, %x, %X, %b, %f, %s, %c oder %%.
+   * @param pattern Nullterminiertes Muster mit %d, %i, %u, %x, %X, %b, %f, %s, %c oder %%.
    * @param args Je ein typisiertes Argument pro Platzhalter. %% hat kein Argument.
-   * @note %08X füllt eine hexadezimale Ausgabe links mit Nullen bis zur Breite 8 auf.
-   * %.2f schreibt zwei Nachkommastellen. Muster und Textargumente müssen während des Aufrufs stabil bleiben.
+   * @note Ohne Angabe verwendet %f sechs Nachkommastellen, zulässig sind 0 bis 9.
+   * %08X füllt eine hexadezimale Ausgabe links mit Nullen bis zur Breite 8 auf.
+   * - richtet links aus. Muster und Textargumente müssen während des Aufrufs stabil bleiben.
    * @return false bei Formatfehler, unpassendem Typ oder Platzmangel. Dann wird nichts geschrieben.
    * @code{.cpp}
    * TextFormatter(output).printf("ID=%08X, Wert=%.2f", uint32_t(42), 1.25f);
@@ -162,11 +166,14 @@ public:
 
   /**
    * @brief Formatiert eine Nachricht mit Feldern in geschweiften Klammern.
-   * @param pattern Felder wie {0} oder {1,8:F2}. F2 schreibt zwei Nachkommastellen,
-   * X8 schreibt mindestens acht Hex-Ziffern in Großbuchstaben. Positive Breite
-   * richtet rechts aus, negative links. {{ und }} erzeugen einzelne Klammern.
+   * @param pattern Nullterminiertes Muster mit Feldern wie {0} oder {1,8:F2}. Die optionale
+   * Mindestbreite richtet bei positiver Angabe rechts aus, bei negativer links.
+   * {{ und }} erzeugen einzelne Klammern. Ohne Typangabe ergibt sich das Format aus dem Argument.
+   * D, X und B stehen für Dezimal-, Hex- und Binärzahlen. X8 schreibt mindestens acht
+   * Hex-Ziffern in Großbuchstaben. F2 schreibt zwei Nachkommastellen (Standard 6, zulässig 0 bis 9).
    * @param args Typisierte Werte. {0} greift auf das erste Argument zu.
    * Leere Felder {} greifen nacheinander zu. Beide Indexarten sind pro Muster getrennt zu verwenden.
+   * @note Muster und Textargumente müssen während des Aufrufs stabil bleiben.
    * @return false bei Formatfehler, unpassendem Typ oder Platzmangel. Dann wird nichts geschrieben.
    * @code{.cpp}
    * TextFormatter(output).format("ID={0:X8}, Wert={1:F2}", uint32_t(42), 1.25f);

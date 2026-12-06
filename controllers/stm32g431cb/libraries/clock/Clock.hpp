@@ -24,7 +24,8 @@ public:
    * @brief Konfiguriert CPU- und Bustakt vor dem Start der Peripherie.
    * @param source InternalOscillator (HSI16), ExternalOscillator (HSE-Bypass) oder ExternalCrystal (HSE-Quarz).
    * @param cpuHz Exakt gewünschter CPU-Takt in Hz, 8 bis 170 MHz. Die PLL muss den Wert darstellen können.
-   * @param sourceHz Takt der Quelle in Hz. Für HSI16 16000000. Für externe Quellen die tatsächliche Frequenz angeben.
+   * @param sourceHz Takt der Quelle in Hz, standardmäßig 16000000. HSI verwendet feste 16 MHz.
+   *        Für externe Quellen die tatsächliche Frequenz angeben. Ein Quarz muss bei 4 bis 48 MHz liegen.
    * @return CPU-Takt in Hz. Bei Fehler hält die Funktion mit Diagnose in `error` an.
    * @note APB und AHB verwenden den CPU-Takt ohne Teilung.
    * @code{.cpp}
@@ -33,7 +34,8 @@ public:
    */
   uint32_t set(ClockSource source, uint32_t cpuHz, uint32_t sourceHz = 16000000);
   /**
-   * @brief Liest den von der Laufzeit erfassten CPU-Takt in Hz.
+   * @brief Liest den von der Laufzeit erfassten CPU-Takt.
+   * @return Aktueller konfigurierter CPU-Takt in Hz.
    */
   uint32_t read() const;
 

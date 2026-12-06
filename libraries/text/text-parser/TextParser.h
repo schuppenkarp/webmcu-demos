@@ -19,10 +19,12 @@ public:
   /**
    * @brief Prüft den gesamten Text und liest die Werte in args ein.
    * @param text Nullterminierter Eingabetext. Abschließender Leerraum ist erlaubt.
-   * @param pattern Muster mit %d, %u, %x, %b, %f, %s, %c oder %%.
-   * @param args Ausgabereferenzen passend zum Muster. Für %s ein char-Array
-   * mit Platz für Wort und Abschluss-Null übergeben. %f liest Dezimalzahlen
-   * mit optionalem Exponenten, %c liest genau ein Zeichen einschließlich Leerzeichen.
+   * @param pattern Nullterminiertes Muster mit %d, %i, %u, %x, %X, %b, %f, %s, %c
+   * oder %% für ein Prozentzeichen. Leerraum im Muster passt auf beliebig viel Leerraum.
+   * @param args Je eine Ausgabereferenz pro Feld. Ganzzahlen verwenden intN_t/uintN_t (8 bis 64 Bit).
+   * %f schreibt float oder double und akzeptiert Dezimalpunkt und optionalen Exponenten.
+   * %c schreibt ein char einschließlich Leerzeichen. %s schreibt ein nicht leeres Wort in
+   * ein char-Array mit Platz für die Abschluss-Null.
    * @return Ok bei Erfolg. Bei Invalid, etwa bei Typfehler oder Überlauf, bleiben alle Ausgabewerte unverändert.
    * @code{.cpp}
    * uint32_t kanal;
@@ -56,11 +58,13 @@ public:
 
   /**
    * @brief Liest eine Zeile ohne Zeilenende und ergänzt die Abschluss-Null.
+   * @tparam Input Bietet GetDataCount(), peekAt(offset, &zeichen) und discard(anzahl).
    * @param input Eingabepuffer mit LF- oder CRLF-Zeilen.
    * @param output Ziel für die gelesene Zeile.
    * @param capacity Kapazität des Ausgabefelds einschließlich Abschluss-Null.
-   * @return Ok nach dem Entnehmen der Zeile. NoSpace bei zu kleinem Ziel.
+   * @return Ok nach dem Entnehmen der Zeile. NoSpace bei zu kleinem Ziel oder Nullzeiger.
    * Incomplete bei fehlendem LF. Beide Fehler lassen Eingabe und Ziel unverändert.
+   * @note Nur der Konsument ruft diese Methode auf. Der Produzent darf parallel Daten anhängen.
    */
   template <class Input>
   static Result readLine(Input& input, char* output, uint32_t capacity) {
@@ -80,6 +84,7 @@ public:
 
   /**
    * @brief Verwirft die erste vollständige Zeile einschließlich ihres LF-Zeilenendes.
+   * @tparam Input Bietet GetDataCount(), peekAt(offset, &zeichen) und discard(anzahl).
    * @param input Eingabepuffer. Nachfolgende Zeilen bleiben im Puffer.
    * @return Ok, wenn eine Zeile entfernt wurde. Ohne LF bleibt die Eingabe erhalten und die Funktion liefert Incomplete.
    * @note Nach Invalid von scanLine() kann der Konsument damit die fehlerhafte Zeile überspringen.
