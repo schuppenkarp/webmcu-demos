@@ -3,7 +3,7 @@
 STM32G431CB, etecMinimalBoard V4. Basis: 06_mini_UART.
 
 - CAN: PB9 TX, PB8 RX, **1 Mbit/s**, Abtastpunkt 80 %, STD + EXT.
-- PC13 low aktiviert MAX3051 und RX-Puffer; PF1 aktiviert den externen 8-MHz-Oszillator. CPU/PCLK1: 160 MHz.
+- `main()` setzt PF1 per GPIO auf High und schaltet danach mit `Clock.set()` auf 160 MHz (CPU und PCLK1). PC13 Low aktiviert MAX3051 und RX-Puffer.
 - SW3/PC15: Druecken erzeugt STD-ID 0x123 mit den zwei Bytes 0x12 und 0x34. Keine Entprellung, Kontaktprellen kann mehrere Frames erzeugen. Fuer Extended-Frames message.extended=true setzen und die gewuenschte ID eintragen.
 
 ## Betriebsart in main.cpp

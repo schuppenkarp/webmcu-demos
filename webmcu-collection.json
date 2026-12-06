@@ -299,8 +299,7 @@
           "standard": "c++17",
           "optimization": "g",
           "lto": "full",
-          "omitDebugInfo": false,
-          "releaseWithoutDebug": false
+          "omitDebugInfo": false
         },
         "watches": [],
         "folders": [
@@ -417,12 +416,12 @@
           "sha256": "44fd163ed2e04fe99f519f1093c2c39b21d9cc9371071de902ff0c2c8c3c57dc"
         }
       ],
-      "sha256": "8e1c3d20eca5678840d5543dd466a2cd67ea8acff9b978159c2dec558b7e09cd"
+      "sha256": "671f42a425d45ae1d2c6aa7e9600fe3ac12e7bab20566f851c640d0416ebd0df"
     },
     {
       "id": "05_mini_task",
       "name": "05_mini_Task",
-      "description": "# 05 - Minimal Timer Task\n\nThe CPU/APB/timer clock is explicitly set to 160 * MHz using the external 8 MHz oscillator and PLL.\nTIM17 uses a 1 * MHz counter and a 1 * kHz task rate (PSC=159, ARR=999).\nRelated configuration calls are aligned in columns and repeat the input clock.\n\n## Callback lifecycle\n\nTask.set calls Task1(dt, false) once while the timer is stopped, then starts it\nwith startImmediate. Every timer interrupt calls Task1(dt, true). dt is in\nseconds, calculated once from the actual configured period. Here dt = 1 * ms.\nThis avoids a division on every callback and accounts for timer rounding.\nThe return value of Task.set remains the actual task frequency in Hz.\nFuture startTrigger modes can add hardware coupling; only startImmediate exists.\n\n## Calculation and output image\n\nTask1 first calculates one state, then applies all outputs in a final block:\n\n```cpp\nFloatIntegrator t;\n\nvoid Task1(float dt, bool Reset) {\n  if      (Reset          ) t = dt / 2;\n  else if (t + dt < 1 * sec) t = t + dt;\n  else                       t = dt / 2;\n\n  if (t < 100 * ms) uC.DO.write(PB1, true);\n  else             uC.DO.write(PB1, false);\n}\n```\n\nInitialization sets t to dt/2 and switches the green LED on. Timer callbacks\nadvance the compensated time state; the LED turns off when t reaches 100 * ms.\nThe next time state t + dt is compared with 1 * sec before it is committed.\nAt 1 * kHz, pulse starts are 1000 callbacks (1 s) apart, with a 100 ms on-time.\n\nFloatIntegrator stores value and its correction rest. Assignment from float\nresets rest. operator+ returns an accumulator so `t = t + dt` copies both parts;\noperator+= is also supported. Comparisons use value only and ignore rest for speed.\nThe complete class is implemented header-only in FloatIntegrator.hpp.\nDo not enable floating-point reassociation such as -ffast-math.\nThe debugger watches t.value and t.rest.\n\nHAL_Lib contains Clock, DO, DIO, Task, the controller, STM32/CMSIS headers, and\nmicrocontroller-specific startup/linker files. HTL_Lib contains Units.hpp and the\nhardware-independent accumulator. Full startup initializes state and supplies\ntimer interrupt vectors. There are no busy waits, UART, or communication buffers.\nThe physical external oscillator tolerance affects the nominal pulse timing.\n\nTask.set accepts fractional task frequencies as float, including 0.5 * Hz.\nThe counter frequency must allow the period to fit the timer: for TIM17,\n10 * kHz and 0.5 * Hz require 20000 counts (ARR=19999).\n\nClock.set(ExternalOscillator, 160 * MHz, 8 * MHz, PF1) enables the board\noscillator through PF1 before configuring HSE bypass and PLL. The enable-pin\noverload accepts ExternalOscillator only; internal/crystal clock setup uses\nthe original overload without an enable pin.\n\nTask.set accepts uint32_t priority immediately after the callback argument.\nSmaller priority numbers preempt larger ones (Task1: 2, communication Task2: 1).\nThe HAL uses all implemented NVIC priority bits for preemption and rejects\npriorities outside 0..15 before changing the timer. Shared NVIC interrupt lines\nalso share their priority. No external NVIC setup is required.\n",
+      "description": "# 05 - Minimal Timer Task\n\nThe CPU/APB/timer clock is explicitly set to 160 * MHz using the external 8 MHz oscillator and PLL.\nTIM17 uses a 1 * MHz counter and a 1 * kHz task rate (PSC=159, ARR=999).\nRelated configuration calls are aligned in columns and repeat the input clock.\n\n## Callback lifecycle\n\nTask.set calls Task1(dt, false) once while the timer is stopped, then starts it\nwith startImmediate. Every timer interrupt calls Task1(dt, true). dt is in\nseconds, calculated once from the actual configured period. Here dt = 1 * ms.\nThis avoids a division on every callback and accounts for timer rounding.\nThe return value of Task.set remains the actual task frequency in Hz.\nFuture startTrigger modes can add hardware coupling; only startImmediate exists.\n\n## Calculation and output image\n\nTask1 first calculates one state, then applies all outputs in a final block:\n\n```cpp\nFloatIntegrator t;\n\nvoid Task1(float dt, bool Reset) {\n  if      (Reset          ) t = dt / 2;\n  else if (t + dt < 1 * sec) t = t + dt;\n  else                       t = dt / 2;\n\n  if (t < 100 * ms) uC.DO.write(PB1, true);\n  else             uC.DO.write(PB1, false);\n}\n```\n\nInitialization sets t to dt/2 and switches the green LED on. Timer callbacks\nadvance the compensated time state; the LED turns off when t reaches 100 * ms.\nThe next time state t + dt is compared with 1 * sec before it is committed.\nAt 1 * kHz, pulse starts are 1000 callbacks (1 s) apart, with a 100 ms on-time.\n\nFloatIntegrator stores value and its correction rest. Assignment from float\nresets rest. operator+ returns an accumulator so `t = t + dt` copies both parts;\noperator+= is also supported. Comparisons use value only and ignore rest for speed.\nThe complete class is implemented header-only in FloatIntegrator.hpp.\nDo not enable floating-point reassociation such as -ffast-math.\nThe debugger watches t.value and t.rest.\n\nHAL_Lib contains Clock, DO, DIO, Task, the controller, STM32/CMSIS headers, and\nmicrocontroller-specific startup/linker files. HTL_Lib contains Units.hpp and the\nhardware-independent accumulator. Full startup initializes state and supplies\ntimer interrupt vectors. There are no busy waits, UART, or communication buffers.\nThe physical external oscillator tolerance affects the nominal pulse timing.\n\nTask.set accepts fractional task frequencies as float, including 0.5 * Hz.\nThe counter frequency must allow the period to fit the timer: for TIM17,\n10 * kHz and 0.5 * Hz require 20000 counts (ARR=19999).\n\nmain() enables the board oscillator with uC.DO.write(PF1, true) and then\ncalls uC.Clock.set(ExternalOscillator, 160 * MHz, 8 * MHz).\n\nTask.set accepts uint32_t priority immediately after the callback argument.\nSmaller priority numbers preempt larger ones (Task1: 2, communication Task2: 1).\nThe HAL uses all implemented NVIC priority bits for preemption and rejects\npriorities outside 0..15 before changing the timer. Shared NVIC interrupt lines\nalso share their priority. No external NVIC setup is required.\n",
       "controller": "STM32G431CB",
       "format": "files",
       "project": {
@@ -448,8 +447,7 @@
           "standard": "c++17",
           "optimization": "z",
           "lto": "full",
-          "omitDebugInfo": false,
-          "releaseWithoutDebug": false
+          "omitDebugInfo": false
         },
         "watches": [
           "t.value",
@@ -477,7 +475,7 @@
         {
           "id": "stm32g431cb/clock",
           "revision": "latest",
-          "sha256": "b8bbaa7a16fd33f6fd9b8b92e202456dd5253b3562df016600e8c3d71f6642bd"
+          "sha256": "ae3b7d00af0b703273af3902520c1ba231ab7625cc722ea3afd7a7b0c6dbf045"
         },
         {
           "id": "stm32g431cb/task",
@@ -497,7 +495,7 @@
         {
           "id": "general/string-buffer",
           "revision": "latest",
-          "sha256": "0b619507587f3355008dc12994317fa3632aaa25e8f4583a6bf2d3c97d0641fd"
+          "sha256": "ca6a0a72aff73890fc5cc4eefe4bf03c877ff76783082487c863d65b8d226d68"
         },
         {
           "id": "general/float-integrator",
@@ -512,12 +510,12 @@
         {
           "id": "general/text-formatter",
           "revision": "latest",
-          "sha256": "2f06fd8d931df324686d48730a06157e368cce43a34abb9257d130aead0bd999"
+          "sha256": "cd3801d8737a9504787490be636184bc33e0e9279e9d295d2c8d714ac710c9c7"
         },
         {
           "id": "general/text-parser",
           "revision": "latest",
-          "sha256": "1f11afa202fe7a91f2b31a30d5a615a2f4da11e1537ee215c603c8a4e939ba54"
+          "sha256": "f4d72bdf03e2b3fc788457b1b5cf0ad99a6d9680113e7c7977b9f2bb78f91b3d"
         }
       ],
       "files": [
@@ -589,7 +587,7 @@
         {
           "target": "HAL_spec.md",
           "path": "controllers/stm32g431cb/examples/05_mini_Task/HAL_spec.md",
-          "sha256": "4987867553bad7b36cb3c0b089d44d392ae4a925fd8b01d4d79a012d2670d751"
+          "sha256": "e2a4c1d3b9f47973ed1914ee9644aaedc14c697933a391021a774896faa8e96a"
         },
         {
           "target": "libraries/README.md",
@@ -599,12 +597,12 @@
         {
           "target": "main.cpp",
           "path": "controllers/stm32g431cb/examples/05_mini_Task/main.cpp",
-          "sha256": "9bda8db35ddd1f310b74ac4aca7cc7a3ce9c5a0d75f1e2ef220ce1fabc328750"
+          "sha256": "912e65801b429aea61f45dc3cef9536563051fcc3177b6f4228d44ecc351d904"
         },
         {
           "target": "README.md",
           "path": "controllers/stm32g431cb/examples/05_mini_Task/README.md",
-          "sha256": "d1ddd7e4e93147705aa5d1beb3e98f1adcc128dc25d5a99e7415deb6607a01f1"
+          "sha256": "564ed4497c5c12db5567e065f9f4052125cff1ea9e0ce0f37ba9a31ccb72557b"
         },
         {
           "target": "Vendor/CMSIS-LICENSE.txt",
@@ -644,12 +642,12 @@
         {
           "path": "controllers/stm32g431cb/libraries/clock/Clock.cpp",
           "target": "HAL_Lib/uC/Clock.cpp",
-          "sha256": "462101102bc08bac4d42eee8a26b5d6d89013023b6a8114d02c232045ebe696e"
+          "sha256": "5923344deb778033d18483bbb03376e2e92951a42737c4da5c6edfbf79e66dd5"
         },
         {
           "path": "controllers/stm32g431cb/libraries/clock/Clock.hpp",
           "target": "HAL_Lib/uC/Clock.hpp",
-          "sha256": "7c3036b31507fb5a6c1f8c1841baa05c93ac7f001dfad4020870f236824bce6b"
+          "sha256": "df30553d81242218cd1f22b5f0680e3efd342117c97f4eac4da5322fd480f152"
         },
         {
           "path": "controllers/stm32g431cb/libraries/task/Task.cpp",
@@ -679,7 +677,7 @@
         {
           "path": "libraries/buffers/string-buffer/StringBuffer.h",
           "target": "libraries/buffers/StringBuffer.h",
-          "sha256": "752f1ca8fbe1ab6e5848034d6dca06a67b6c015ec230e89b3bc7df16c1cfa27f"
+          "sha256": "3f23ff9982538228deca1e7bb26b8f944129b24b2dd37ac244642910e3f6b575"
         },
         {
           "path": "libraries/math/float-integrator/FloatIntegrator.hpp",
@@ -694,20 +692,20 @@
         {
           "path": "libraries/text/text-formatter/TextFormatter.h",
           "target": "libraries/text/TextFormatter.h",
-          "sha256": "35375fe3a5eca3873263ab27101ec41ba430c85de1005e28b6e5b31275d1fc40"
+          "sha256": "e35116af24491573fa86f695f09d533736abdb8180ca4e9b55d9035d7b039cfb"
         },
         {
           "path": "libraries/text/text-parser/TextParser.h",
           "target": "libraries/text/TextParser.h",
-          "sha256": "a90d228c1466a6bfae36693b5c9b0d8a0999f3641a5cecf688c9a436f3ddd8bc"
+          "sha256": "fd87ee0fd8486eee494799aff2f91d940c25efc6af679fcf89556b8f4427e2e6"
         }
       ],
-      "sha256": "2749e511c3d334cb8d43469e49b1eadcf6dfc0cdc4dd434490e00dbec91550bf"
+      "sha256": "bcfc5804d1a8efffa0b5e10b832f60d654c087b19f0a284054d39561693ccf55"
     },
     {
       "id": "06_mini_uart",
       "name": "06_mini_UART",
-      "description": "# 06 - Minimal UART with a Communication Task\n\nUSART3 runs at 1 Mbit/s, 8N1, with RX/TX FIFOs enabled. Connect PB10 (TX), PB11\n(RX), and GND to a suitable UART interface. The CPU and both APB buses run at\n160 MHz from HSI16 and PLL. UART BRR=160 gives a nominal baud rate of 1000000.\n\n## Tasks\n\n| Task | Timer | Rate | Work |\n|---|---|---|---|\n| Task1 | TIM17 | 1 kHz | Accumulate dt; every second enqueue the next seconds count and toggle green LED PB1 |\n| Task2 | TIM6 | 25 kHz | Transfer UART RX FIFO to RX ring buffer and TX ring buffer to UART TX FIFO |\n\nTask2 contains only the two buffer transfer calls. It does not format, parse,\ncontrol LEDs, or wait for hardware. UART interrupts and DMA are not enabled.\nTIM6 has NVIC priority 1 and TIM17 priority 2, allowing Task2 to preempt Task1,\nincluding during string formatting. All implemented priority bits are used for\npreemption. main continuously consumes and discards received bytes; application\nparsing can replace that consumer without changing Task2.\n\nTask1 enqueues `1 s\\r\\n`, `2 s\\r\\n`, and so on. It is the only TX producer;\nTask2 is the only TX consumer. Task2 is the only RX producer; main is the only\nRX consumer. The SPSC buffers use acquire/release atomic indices. No dynamic\nallocation is used by the buffer classes. Formatting is restricted to Task1.\n\n## Timing and bounds\n\nTIM17 uses PSC=159 and ARR=999. TIM6 uses PSC=159 and ARR=39.\nBoth counters run at 1 MHz; Task2 is invoked every 40 microseconds.\nEach UART buffer call transfers at most eight bytes, even if hardware continues\nto receive/transmit during the call. STM32G431 USART RX and TX FIFOs each hold\neight bytes. At 1 Mbit/s with 8N1 framing, four bytes arrive per nominal 40-us\nperiod, leaving FIFO capacity for scheduling latency. The transfer budget is\ntherefore sufficient for the requested nominal full-duplex UART rate.\n\nThe 25 kHz schedule is also a place to add future CAN polling; CAN is not\nimplemented here. A future CAN implementation must account for actual FIFO\ncapacity, minimum frame time, polling work, and combined interrupt latency.\nThe UART task has a bounded byte budget, but its worst-case execution time and\nFIFO servicing margin still require measurement on the board under load.\nTimer and baud accuracy follow the physical HSI oscillator tolerance.\n\nUART_RXdata has 1023 usable bytes; UART_TXdata has 255. A full RX ring buffer\ncannot accept additional input, so the application consumer must keep up.\nStringBuffer.printf inserts complete messages only and returns false if full.\nThe short once-per-second messages fit comfortably at the configured baud rate.\n\n## Libraries and startup\n\nHAL_Lib contains only Clock, DO, DIO, Task, UART, the controller, and required\nSTM32/CMSIS headers. Task.cpp lists TIM6 and TIM17 only.\nHTL_Lib contains hardware-independent Ring_Buffer.h and StringBuffer.h.\nEach project keeps its own dependencies to remain self-contained.\nUART.hpp accepts buffer types as templates and does not depend on StringBuffer.\n\nstartup.s and stm32g431cb.ld remain in HAL_Lib/STM32G431CBU. Full startup is\nrequired to initialize RAM, counters, buffers, and timer state and provide timer\ninterrupt vectors. The UART has no dedicated interrupt handler.\n\nFIFO reference: ST STM32G431 datasheet, USART features table:\nhttps://www.st.com/resource/en/datasheet/stm32g431r8.pdf\n\n## Task start selection\n\nTask.set configures and starts the timer in one call. Its final argument is the\nexplicit TaskStartTrigger value startImmediate, for example:\n\n```cpp\nuC.Task.set(TIM17, 160 * MHz, 1 * MHz, 1 * kHz, Task1, 2, startImmediate);\n```\n\nThere is no separate Task.start method. Only startImmediate is implemented.\nThe typed startTrigger parameter leaves room for future hardware trigger/coupling\nmodes; sequential calls do not synchronize timers. Task.set accepts the priority after the callback and sets the NVIC priority\nbefore starting the timer; no external NVIC calls are required.\n\nFrequency and baud-rate arguments use the hardware-independent factors from\nHTL_Lib/Units.hpp, for example 160 * MHz, 1 * MHz, 25 * kHz, and 1 * MBaud.\n\n## Callback initialization and output-oriented calculation\n\nTask callbacks have the signature void(float dt, bool Reset). Task.set invokes\nits callback once with Reset=true while its timer is stopped. Cyclic calls\nreceive Reset=false; dt is the actual timer period in seconds (Task1: 1 * ms,\nTask2: 40 microseconds), calculated once during configuration.\n\nTask1 is configured first so it initializes counters and both ring buffers before\nTask2 can access them. Task1 accumulates dt using FloatIntegrator and subtracts\n1 * sec after each elapsed second, keeping the fractional remainder. State is\ncalculated first; message creation and LED output form the final output block.\nTask2 skips its initialization call and performs only RX/TX transfers cyclically.\nHTL_Lib supplies the complete header-only class in FloatIntegrator.hpp. Addition and assignment of accumulator expressions preserve the residual;\nassignment from float resets it. Do not enable floating-point reassociation.\n\nTask.set accepts fractional task frequencies as float, including 0.5 * Hz.\nThe counter frequency must allow the period to fit the timer: for TIM17,\n10 * kHz and 0.5 * Hz require 20000 counts (ARR=19999).\n\nTask.set accepts uint32_t priority immediately after the callback argument.\nSmaller priority numbers preempt larger ones (Task1: 2, communication Task2: 1).\nThe HAL uses all implemented NVIC priority bits for preemption and rejects\npriorities outside 0..15 before changing the timer. Shared NVIC interrupt lines\nalso share their priority. No external NVIC setup is required.\n\n## Output-oriented Task1 structure\n\nEach calculated variable has its own complete decision block, in dependency\norder: secondElapsed, t, seconds, led. A branch calculates only the variable\nnamed by that block. Explicit self-assignments document the retained-state case.\nNo shared event branch updates several states at once. The final output blocks\napply the RX buffer initialization, TX message, and PB1 state independently.\n",
+      "description": "# 06 - Minimal UART with a Communication Task\n\nUSART3 runs at 1 Mbit/s, 8N1, with RX/TX FIFOs enabled. Connect PB10 (TX), PB11\n(RX), and GND to a suitable UART interface. The CPU and both APB buses run at\n160 MHz from the external 8 MHz oscillator and PLL. In main(), PF1 is set\nhigh through uC.DO.write(PF1, true) before uC.Clock.set(). UART BRR=160 gives a nominal baud rate of 1000000.\n\n## Tasks\n\n| Task | Timer | Rate | Work |\n|---|---|---|---|\n| Task1 | TIM17 | 1 kHz | Accumulate dt; every second enqueue the next seconds count and toggle green LED PB1 |\n| Task2 | TIM6 | 25 kHz | Transfer UART RX FIFO to RX ring buffer and TX ring buffer to UART TX FIFO |\n\nTask2 contains only the two buffer transfer calls. It does not format, parse,\ncontrol LEDs, or wait for hardware. UART interrupts and DMA are not enabled.\nTIM6 has NVIC priority 1 and TIM17 priority 2, allowing Task2 to preempt Task1,\nincluding during string formatting. All implemented priority bits are used for\npreemption. main continuously consumes and discards received bytes; application\nparsing can replace that consumer without changing Task2.\n\nTask1 enqueues `1 s\\r\\n`, `2 s\\r\\n`, and so on. It is the only TX producer;\nTask2 is the only TX consumer. Task2 is the only RX producer; main is the only\nRX consumer. The SPSC buffers use acquire/release atomic indices. No dynamic\nallocation is used by the buffer classes. Formatting is restricted to Task1.\n\n## Timing and bounds\n\nTIM17 uses PSC=159 and ARR=999. TIM6 uses PSC=159 and ARR=39.\nBoth counters run at 1 MHz; Task2 is invoked every 40 microseconds.\nEach UART buffer call transfers at most eight bytes, even if hardware continues\nto receive/transmit during the call. STM32G431 USART RX and TX FIFOs each hold\neight bytes. At 1 Mbit/s with 8N1 framing, four bytes arrive per nominal 40-us\nperiod, leaving FIFO capacity for scheduling latency. The transfer budget is\ntherefore sufficient for the requested nominal full-duplex UART rate.\n\nThe 25 kHz schedule is also a place to add future CAN polling; CAN is not\nimplemented here. A future CAN implementation must account for actual FIFO\ncapacity, minimum frame time, polling work, and combined interrupt latency.\nThe UART task has a bounded byte budget, but its worst-case execution time and\nFIFO servicing margin still require measurement on the board under load.\nTimer and baud accuracy follow the physical HSI oscillator tolerance.\n\nUART_RXdata has 1023 usable bytes; UART_TXdata has 255. A full RX ring buffer\ncannot accept additional input, so the application consumer must keep up.\nStringBuffer.printf inserts complete messages only and returns false if full.\nThe short once-per-second messages fit comfortably at the configured baud rate.\n\n## Libraries and startup\n\nHAL_Lib contains only Clock, DO, DIO, Task, UART, the controller, and required\nSTM32/CMSIS headers. Task.cpp lists TIM6 and TIM17 only.\nHTL_Lib contains hardware-independent Ring_Buffer.h and StringBuffer.h.\nEach project keeps its own dependencies to remain self-contained.\nUART.hpp accepts buffer types as templates and does not depend on StringBuffer.\n\nstartup.s and stm32g431cb.ld remain in HAL_Lib/STM32G431CBU. Full startup is\nrequired to initialize RAM, counters, buffers, and timer state and provide timer\ninterrupt vectors. The UART has no dedicated interrupt handler.\n\nFIFO reference: ST STM32G431 datasheet, USART features table:\nhttps://www.st.com/resource/en/datasheet/stm32g431r8.pdf\n\n## Task start selection\n\nTask.set configures and starts the timer in one call. Its final argument is the\nexplicit TaskStartTrigger value startImmediate, for example:\n\n```cpp\nuC.Task.set(TIM17, 160 * MHz, 1 * MHz, 1 * kHz, Task1, 2, startImmediate);\n```\n\nThere is no separate Task.start method. Only startImmediate is implemented.\nThe typed startTrigger parameter leaves room for future hardware trigger/coupling\nmodes; sequential calls do not synchronize timers. Task.set accepts the priority after the callback and sets the NVIC priority\nbefore starting the timer; no external NVIC calls are required.\n\nFrequency and baud-rate arguments use the hardware-independent factors from\nHTL_Lib/Units.hpp, for example 160 * MHz, 1 * MHz, 25 * kHz, and 1 * MBaud.\n\n## Callback initialization and output-oriented calculation\n\nTask callbacks have the signature void(float dt, bool Reset). Task.set invokes\nits callback once with Reset=true while its timer is stopped. Cyclic calls\nreceive Reset=false; dt is the actual timer period in seconds (Task1: 1 * ms,\nTask2: 40 microseconds), calculated once during configuration.\n\nTask1 is configured first so it initializes counters and both ring buffers before\nTask2 can access them. Task1 accumulates dt using FloatIntegrator and subtracts\n1 * sec after each elapsed second, keeping the fractional remainder. State is\ncalculated first; message creation and LED output form the final output block.\nTask2 skips its initialization call and performs only RX/TX transfers cyclically.\nHTL_Lib supplies the complete header-only class in FloatIntegrator.hpp. Addition and assignment of accumulator expressions preserve the residual;\nassignment from float resets it. Do not enable floating-point reassociation.\n\nTask.set accepts fractional task frequencies as float, including 0.5 * Hz.\nThe counter frequency must allow the period to fit the timer: for TIM17,\n10 * kHz and 0.5 * Hz require 20000 counts (ARR=19999).\n\nTask.set accepts uint32_t priority immediately after the callback argument.\nSmaller priority numbers preempt larger ones (Task1: 2, communication Task2: 1).\nThe HAL uses all implemented NVIC priority bits for preemption and rejects\npriorities outside 0..15 before changing the timer. Shared NVIC interrupt lines\nalso share their priority. No external NVIC setup is required.\n\n## Output-oriented Task1 structure\n\nEach calculated variable has its own complete decision block, in dependency\norder: secondElapsed, t, seconds, led. A branch calculates only the variable\nnamed by that block. Explicit self-assignments document the retained-state case.\nNo shared event branch updates several states at once. The final output blocks\napply the RX buffer initialization, TX message, and PB1 state independently.\n",
       "controller": "STM32G431CB",
       "format": "files",
       "project": {
@@ -733,8 +731,7 @@
           "standard": "c++17",
           "optimization": "z",
           "lto": "full",
-          "omitDebugInfo": false,
-          "releaseWithoutDebug": false
+          "omitDebugInfo": false
         },
         "watches": [],
         "folders": [
@@ -758,7 +755,7 @@
         {
           "id": "stm32g431cb/clock",
           "revision": "latest",
-          "sha256": "b8bbaa7a16fd33f6fd9b8b92e202456dd5253b3562df016600e8c3d71f6642bd"
+          "sha256": "ae3b7d00af0b703273af3902520c1ba231ab7625cc722ea3afd7a7b0c6dbf045"
         },
         {
           "id": "stm32g431cb/task",
@@ -778,7 +775,7 @@
         {
           "id": "general/string-buffer",
           "revision": "latest",
-          "sha256": "0b619507587f3355008dc12994317fa3632aaa25e8f4583a6bf2d3c97d0641fd"
+          "sha256": "ca6a0a72aff73890fc5cc4eefe4bf03c877ff76783082487c863d65b8d226d68"
         },
         {
           "id": "general/float-integrator",
@@ -793,12 +790,12 @@
         {
           "id": "general/text-formatter",
           "revision": "latest",
-          "sha256": "2f06fd8d931df324686d48730a06157e368cce43a34abb9257d130aead0bd999"
+          "sha256": "cd3801d8737a9504787490be636184bc33e0e9279e9d295d2c8d714ac710c9c7"
         },
         {
           "id": "general/text-parser",
           "revision": "latest",
-          "sha256": "1f11afa202fe7a91f2b31a30d5a615a2f4da11e1537ee215c603c8a4e939ba54"
+          "sha256": "f4d72bdf03e2b3fc788457b1b5cf0ad99a6d9680113e7c7977b9f2bb78f91b3d"
         }
       ],
       "files": [
@@ -880,12 +877,12 @@
         {
           "target": "main.cpp",
           "path": "controllers/stm32g431cb/examples/06_mini_UART/main.cpp",
-          "sha256": "947b476679c929b2f02a02a0db9b72a29567ad1e664160fda52115544159940b"
+          "sha256": "c051d6efc3a0704a65b5f8bfd4bb310d6534ec34b47ed0db6787e9ee0732030b"
         },
         {
           "target": "README.md",
           "path": "controllers/stm32g431cb/examples/06_mini_UART/README.md",
-          "sha256": "7779814ed24d9bef78c17912f6bdcc1f1076c779fbb1a7622fb23c6201238f56"
+          "sha256": "98a8e7493cbe12e1e1d932269d797f3e966c135e1dfa075d17d4bf6466d5dcea"
         },
         {
           "target": "Vendor/CMSIS-LICENSE.txt",
@@ -925,12 +922,12 @@
         {
           "path": "controllers/stm32g431cb/libraries/clock/Clock.cpp",
           "target": "HAL_Lib/uC/Clock.cpp",
-          "sha256": "462101102bc08bac4d42eee8a26b5d6d89013023b6a8114d02c232045ebe696e"
+          "sha256": "5923344deb778033d18483bbb03376e2e92951a42737c4da5c6edfbf79e66dd5"
         },
         {
           "path": "controllers/stm32g431cb/libraries/clock/Clock.hpp",
           "target": "HAL_Lib/uC/Clock.hpp",
-          "sha256": "7c3036b31507fb5a6c1f8c1841baa05c93ac7f001dfad4020870f236824bce6b"
+          "sha256": "df30553d81242218cd1f22b5f0680e3efd342117c97f4eac4da5322fd480f152"
         },
         {
           "path": "controllers/stm32g431cb/libraries/task/Task.cpp",
@@ -960,7 +957,7 @@
         {
           "path": "libraries/buffers/string-buffer/StringBuffer.h",
           "target": "libraries/buffers/StringBuffer.h",
-          "sha256": "752f1ca8fbe1ab6e5848034d6dca06a67b6c015ec230e89b3bc7df16c1cfa27f"
+          "sha256": "3f23ff9982538228deca1e7bb26b8f944129b24b2dd37ac244642910e3f6b575"
         },
         {
           "path": "libraries/math/float-integrator/FloatIntegrator.hpp",
@@ -975,15 +972,15 @@
         {
           "path": "libraries/text/text-formatter/TextFormatter.h",
           "target": "libraries/text/TextFormatter.h",
-          "sha256": "35375fe3a5eca3873263ab27101ec41ba430c85de1005e28b6e5b31275d1fc40"
+          "sha256": "e35116af24491573fa86f695f09d533736abdb8180ca4e9b55d9035d7b039cfb"
         },
         {
           "path": "libraries/text/text-parser/TextParser.h",
           "target": "libraries/text/TextParser.h",
-          "sha256": "a90d228c1466a6bfae36693b5c9b0d8a0999f3641a5cecf688c9a436f3ddd8bc"
+          "sha256": "fd87ee0fd8486eee494799aff2f91d940c25efc6af679fcf89556b8f4427e2e6"
         }
       ],
-      "sha256": "69400bac7ed1a313f27d65f9684a00f75f3577631079941fd13bb9ce738acec0"
+      "sha256": "5216dbfbd15b9483aac54629bb9c546cc1ff2cad29a1c35996422dd4ebb17e82"
     },
     {
       "id": "07_mini_can",
@@ -1014,8 +1011,7 @@
           "standard": "c++17",
           "optimization": "z",
           "lto": "full",
-          "omitDebugInfo": false,
-          "releaseWithoutDebug": false
+          "omitDebugInfo": false
         },
         "watches": [
           "canReady",
@@ -1048,7 +1044,7 @@
         {
           "id": "stm32g431cb/clock",
           "revision": "latest",
-          "sha256": "b8bbaa7a16fd33f6fd9b8b92e202456dd5253b3562df016600e8c3d71f6642bd"
+          "sha256": "ae3b7d00af0b703273af3902520c1ba231ab7625cc722ea3afd7a7b0c6dbf045"
         },
         {
           "id": "stm32g431cb/task",
@@ -1073,7 +1069,7 @@
         {
           "id": "general/string-buffer",
           "revision": "latest",
-          "sha256": "0b619507587f3355008dc12994317fa3632aaa25e8f4583a6bf2d3c97d0641fd"
+          "sha256": "ca6a0a72aff73890fc5cc4eefe4bf03c877ff76783082487c863d65b8d226d68"
         },
         {
           "id": "general/float-integrator",
@@ -1088,12 +1084,12 @@
         {
           "id": "general/text-formatter",
           "revision": "latest",
-          "sha256": "2f06fd8d931df324686d48730a06157e368cce43a34abb9257d130aead0bd999"
+          "sha256": "cd3801d8737a9504787490be636184bc33e0e9279e9d295d2c8d714ac710c9c7"
         },
         {
           "id": "general/text-parser",
           "revision": "latest",
-          "sha256": "1f11afa202fe7a91f2b31a30d5a615a2f4da11e1537ee215c603c8a4e939ba54"
+          "sha256": "f4d72bdf03e2b3fc788457b1b5cf0ad99a6d9680113e7c7977b9f2bb78f91b3d"
         }
       ],
       "files": [
@@ -1185,12 +1181,12 @@
         {
           "target": "main.cpp",
           "path": "controllers/stm32g431cb/examples/07_mini_CAN/main.cpp",
-          "sha256": "ced3006b65f605ad22d693b672794be0c08b9690c74f4b1e21f2e1cf36cf4d98"
+          "sha256": "29c0ae83eb2a77193a427d19a320759f83a142067efdd2f6a82ec8088d2eaf1e"
         },
         {
           "target": "README.md",
           "path": "controllers/stm32g431cb/examples/07_mini_CAN/README.md",
-          "sha256": "38ba3c17ec65aa96037d15e71f5dad732af553d2554994b4d8d63a0a01a47299"
+          "sha256": "b22c50ceb53ca9102a89ab2be25383f29c1cca67788105b64a5a7796a5c6b989"
         },
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DI.cpp",
@@ -1220,12 +1216,12 @@
         {
           "path": "controllers/stm32g431cb/libraries/clock/Clock.cpp",
           "target": "HAL_Lib/uC/Clock.cpp",
-          "sha256": "462101102bc08bac4d42eee8a26b5d6d89013023b6a8114d02c232045ebe696e"
+          "sha256": "5923344deb778033d18483bbb03376e2e92951a42737c4da5c6edfbf79e66dd5"
         },
         {
           "path": "controllers/stm32g431cb/libraries/clock/Clock.hpp",
           "target": "HAL_Lib/uC/Clock.hpp",
-          "sha256": "7c3036b31507fb5a6c1f8c1841baa05c93ac7f001dfad4020870f236824bce6b"
+          "sha256": "df30553d81242218cd1f22b5f0680e3efd342117c97f4eac4da5322fd480f152"
         },
         {
           "path": "controllers/stm32g431cb/libraries/task/Task.cpp",
@@ -1265,7 +1261,7 @@
         {
           "path": "libraries/buffers/string-buffer/StringBuffer.h",
           "target": "libraries/buffers/StringBuffer.h",
-          "sha256": "752f1ca8fbe1ab6e5848034d6dca06a67b6c015ec230e89b3bc7df16c1cfa27f"
+          "sha256": "3f23ff9982538228deca1e7bb26b8f944129b24b2dd37ac244642910e3f6b575"
         },
         {
           "path": "libraries/math/float-integrator/FloatIntegrator.hpp",
@@ -1280,15 +1276,15 @@
         {
           "path": "libraries/text/text-formatter/TextFormatter.h",
           "target": "libraries/text/TextFormatter.h",
-          "sha256": "35375fe3a5eca3873263ab27101ec41ba430c85de1005e28b6e5b31275d1fc40"
+          "sha256": "e35116af24491573fa86f695f09d533736abdb8180ca4e9b55d9035d7b039cfb"
         },
         {
           "path": "libraries/text/text-parser/TextParser.h",
           "target": "libraries/text/TextParser.h",
-          "sha256": "a90d228c1466a6bfae36693b5c9b0d8a0999f3641a5cecf688c9a436f3ddd8bc"
+          "sha256": "fd87ee0fd8486eee494799aff2f91d940c25efc6af679fcf89556b8f4427e2e6"
         }
       ],
-      "sha256": "f968e83657786f4b9510b907cb06f4ad259634b4a757dd95ecdf52c59c160727"
+      "sha256": "be54865ec5b6c8f00ffc690ac0ae66a217febb7ab19b90cc1f1d5b54c676dc71"
     },
     {
       "id": "08_mini_uart_format_parse",
@@ -1319,8 +1315,7 @@
           "standard": "c++17",
           "optimization": "z",
           "lto": "full",
-          "omitDebugInfo": false,
-          "releaseWithoutDebug": false
+          "omitDebugInfo": false
         },
         "watches": [],
         "folders": [
@@ -1343,7 +1338,7 @@
         {
           "id": "stm32g431cb/clock",
           "revision": "latest",
-          "sha256": "b8bbaa7a16fd33f6fd9b8b92e202456dd5253b3562df016600e8c3d71f6642bd"
+          "sha256": "ae3b7d00af0b703273af3902520c1ba231ab7625cc722ea3afd7a7b0c6dbf045"
         },
         {
           "id": "stm32g431cb/task",
@@ -1363,7 +1358,7 @@
         {
           "id": "general/string-buffer",
           "revision": "latest",
-          "sha256": "0b619507587f3355008dc12994317fa3632aaa25e8f4583a6bf2d3c97d0641fd"
+          "sha256": "ca6a0a72aff73890fc5cc4eefe4bf03c877ff76783082487c863d65b8d226d68"
         },
         {
           "id": "general/units",
@@ -1373,12 +1368,12 @@
         {
           "id": "general/text-formatter",
           "revision": "latest",
-          "sha256": "2f06fd8d931df324686d48730a06157e368cce43a34abb9257d130aead0bd999"
+          "sha256": "cd3801d8737a9504787490be636184bc33e0e9279e9d295d2c8d714ac710c9c7"
         },
         {
           "id": "general/text-parser",
           "revision": "latest",
-          "sha256": "1f11afa202fe7a91f2b31a30d5a615a2f4da11e1537ee215c603c8a4e939ba54"
+          "sha256": "f4d72bdf03e2b3fc788457b1b5cf0ad99a6d9680113e7c7977b9f2bb78f91b3d"
         }
       ],
       "files": [
@@ -1455,12 +1450,12 @@
         {
           "target": "main.cpp",
           "path": "controllers/stm32g431cb/examples/08_mini_UART_FormatParse/main.cpp",
-          "sha256": "666a9c3b33b769ea16d88ba2b0c9a5c42f00f96703c5ae174b67e8d25eff54c3"
+          "sha256": "50485711b676f72a5b4f95f238d5d7b06f03d766ec76db089106a6649a768b60"
         },
         {
           "target": "README.md",
           "path": "controllers/stm32g431cb/examples/08_mini_UART_FormatParse/README.md",
-          "sha256": "99d81d437345272eecf1dc5e168db15bceacf8882a2cceb56ea7a44b36c16928"
+          "sha256": "6feb8aa11fc88b742100f7221bdf7152d7a9cfaa9cb3eadc84bf7371ab372c84"
         },
         {
           "target": "Vendor/CMSIS-LICENSE.txt",
@@ -1500,12 +1495,12 @@
         {
           "path": "controllers/stm32g431cb/libraries/clock/Clock.cpp",
           "target": "HAL_Lib/uC/Clock.cpp",
-          "sha256": "462101102bc08bac4d42eee8a26b5d6d89013023b6a8114d02c232045ebe696e"
+          "sha256": "5923344deb778033d18483bbb03376e2e92951a42737c4da5c6edfbf79e66dd5"
         },
         {
           "path": "controllers/stm32g431cb/libraries/clock/Clock.hpp",
           "target": "HAL_Lib/uC/Clock.hpp",
-          "sha256": "7c3036b31507fb5a6c1f8c1841baa05c93ac7f001dfad4020870f236824bce6b"
+          "sha256": "df30553d81242218cd1f22b5f0680e3efd342117c97f4eac4da5322fd480f152"
         },
         {
           "path": "controllers/stm32g431cb/libraries/task/Task.cpp",
@@ -1535,7 +1530,7 @@
         {
           "path": "libraries/buffers/string-buffer/StringBuffer.h",
           "target": "libraries/buffers/StringBuffer.h",
-          "sha256": "752f1ca8fbe1ab6e5848034d6dca06a67b6c015ec230e89b3bc7df16c1cfa27f"
+          "sha256": "3f23ff9982538228deca1e7bb26b8f944129b24b2dd37ac244642910e3f6b575"
         },
         {
           "path": "libraries/units/Units.hpp",
@@ -1545,15 +1540,15 @@
         {
           "path": "libraries/text/text-formatter/TextFormatter.h",
           "target": "libraries/text/TextFormatter.h",
-          "sha256": "35375fe3a5eca3873263ab27101ec41ba430c85de1005e28b6e5b31275d1fc40"
+          "sha256": "e35116af24491573fa86f695f09d533736abdb8180ca4e9b55d9035d7b039cfb"
         },
         {
           "path": "libraries/text/text-parser/TextParser.h",
           "target": "libraries/text/TextParser.h",
-          "sha256": "a90d228c1466a6bfae36693b5c9b0d8a0999f3641a5cecf688c9a436f3ddd8bc"
+          "sha256": "fd87ee0fd8486eee494799aff2f91d940c25efc6af679fcf89556b8f4427e2e6"
         }
       ],
-      "sha256": "6bc2a02a3528964e410de5d116a4ed20c655090c6374960a3959785f6fbc3ae1"
+      "sha256": "90c2e4cfd1334949e0e41d87fb10d2ff9c0d12d65402ecadb47fa6616416f25e"
     }
   ]
 }

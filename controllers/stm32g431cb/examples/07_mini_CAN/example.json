@@ -27,8 +27,7 @@
       "standard": "c++17",
       "optimization": "z",
       "lto": "full",
-      "omitDebugInfo": false,
-      "releaseWithoutDebug": false
+      "omitDebugInfo": false
     },
     "watches": [
       "canReady",
@@ -187,12 +186,12 @@
     {
       "target": "main.cpp",
       "path": "controllers/stm32g431cb/examples/07_mini_CAN/main.cpp",
-      "sha256": "ced3006b65f605ad22d693b672794be0c08b9690c74f4b1e21f2e1cf36cf4d98"
+      "sha256": "29c0ae83eb2a77193a427d19a320759f83a142067efdd2f6a82ec8088d2eaf1e"
     },
     {
       "target": "README.md",
       "path": "controllers/stm32g431cb/examples/07_mini_CAN/README.md",
-      "sha256": "38ba3c17ec65aa96037d15e71f5dad732af553d2554994b4d8d63a0a01a47299"
+      "sha256": "b22c50ceb53ca9102a89ab2be25383f29c1cca67788105b64a5a7796a5c6b989"
     }
   ]
 }

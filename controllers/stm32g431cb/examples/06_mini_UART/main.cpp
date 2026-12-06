@@ -57,7 +57,8 @@ void Task2(float dt, bool Reset) {
  * @brief Richtet den Takt, USART3 und die beiden zyklischen Aufgaben für den UART-Puffer ein.
  */
 extern "C" int main() {
-  uC.Clock.set(ExternalOscillator, 160 * MHz, 8 * MHz, PF1                                  ); // HSE bypass + PLL: CPU/APB/timers at 160 MHz.
+  uC.DO.write(PF1, true); // Enable the board's 8 MHz oscillator.
+  uC.Clock.set(ExternalOscillator, 160 * MHz,  8 * MHz                                      ); // HSE bypass + PLL: CPU/APB/timers at 160 MHz.
   uC.UART.set (USART3            , 160 * MHz, 1 * MBaud, PB10, PB11                         ); // USART3: 1 Mbit/s, 8N1, FIFO enabled.
   uC.Task.set (TIM17             , 160 * MHz, 10 * kHz,  1 * Hz , Task1, 2, startImmediate  ); // TIM17: 10 kHz counter, 1 Hz task -> PSC=15999, ARR=9999, dt=1 s.
   uC.Task.set (TIM6              , 160 * MHz,  1 * MHz, 25 * kHz, Task2, 1, startImmediate  ); // TIM6: 1 MHz counter, 25 kHz task -> PSC=159, ARR=39, dt=40 us.

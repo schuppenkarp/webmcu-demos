@@ -30,7 +30,8 @@ void Task2(float, bool Reset) {
 }
 
 extern "C" int main() {
-  uC.Clock.set(ExternalOscillator, 160 * MHz, 8 * MHz  , PF1                               ); // HSE-Bypass + PLL
+  uC.DO.write(PF1, true); // Externen 8-MHz-Oszillator des Boards einschalten.
+  uC.Clock.set(ExternalOscillator, 160 * MHz, 8 * MHz                                      ); // HSE-Bypass + PLL
   uC.UART.set (USART3            , 160 * MHz, 1 * MBaud, PB10, PB11                        ); // TX, RX, 8N1
   uC.Task.set (TIM17             , 160 * MHz, 1 * MHz  ,  1 * kHz, Task1, 2, startImmediate); // Zeile parsen und antworten
   uC.Task.set (TIM6              , 160 * MHz, 1 * MHz  , 25 * kHz, Task2, 1, startImmediate); // UART-FIFOs bedienen

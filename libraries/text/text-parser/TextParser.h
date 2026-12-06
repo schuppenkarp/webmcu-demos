@@ -18,9 +18,17 @@ public:
 
   /**
    * @brief Prüft den gesamten Text und liest die Werte in args ein.
+   * @param text Nullterminierter Eingabetext. Abschließender Leerraum ist erlaubt.
    * @param pattern Muster mit %d, %u, %x, %b, %f, %s, %c oder %%.
-   * @param args Ausgabereferenzen. Ein Textfeld %s benötigt ein festes char-Array.
-   * @return Ok bei Erfolg. Bei Invalid bleiben alle Ausgabewerte unverändert.
+   * @param args Ausgabereferenzen passend zum Muster. Für %s ein char-Array
+   * mit Platz für Wort und Abschluss-Null übergeben. %f liest Dezimalzahlen
+   * mit optionalem Exponenten, %c liest genau ein Zeichen einschließlich Leerzeichen.
+   * @return Ok bei Erfolg. Bei Invalid, etwa bei Typfehler oder Überlauf, bleiben alle Ausgabewerte unverändert.
+   * @code{.cpp}
+   * uint32_t kanal;
+   * float wert;
+   * TextParser::scan("3 1.25", "%u %f", kanal, wert);
+   * @endcode
    */
   template <class... Args>
   static Result scan(const char* text, const char* pattern, Args&... args) {
@@ -31,6 +39,10 @@ public:
   /**
    * @brief Liest Werte aus einer LF- oder CRLF-Zeile und entfernt sie bei Erfolg.
    * @tparam Input Bietet GetDataCount(), peekAt(offset, &zeichen) und discard(anzahl).
+   * @param input Eingabepuffer. Es wird jeweils die erste vollständige Zeile gelesen.
+   * @param pattern Erwartetes Muster, wie bei scan().
+   * @param args Ausgabereferenzen passend zum Muster.
+   * @return Ok bei Erfolg. Bei Incomplete oder Invalid bleiben Puffer und Ausgabewerte unverändert.
    * @note Nur der Konsument ruft diese Methode auf. Der Produzent darf parallel Daten anhängen.
    */
   template <class Input, class... Args>
@@ -44,8 +56,11 @@ public:
 
   /**
    * @brief Liest eine Zeile ohne Zeilenende und ergänzt die Abschluss-Null.
+   * @param input Eingabepuffer mit LF- oder CRLF-Zeilen.
+   * @param output Ziel für die gelesene Zeile.
    * @param capacity Kapazität des Ausgabefelds einschließlich Abschluss-Null.
-   * @return NoSpace bei zu wenig Platz. Incomplete vor Empfang des Zeilenendes.
+   * @return Ok nach dem Entnehmen der Zeile. NoSpace bei zu kleinem Ziel.
+   * Incomplete bei fehlendem LF. Beide Fehler lassen Eingabe und Ziel unverändert.
    */
   template <class Input>
   static Result readLine(Input& input, char* output, uint32_t capacity) {
@@ -63,7 +78,12 @@ public:
     return Result::Ok;
   }
 
-  /** @brief Verwirft eine vollständige Zeile, etwa nach einem Syntaxfehler. */
+  /**
+   * @brief Verwirft die erste vollständige Zeile einschließlich ihres LF-Zeilenendes.
+   * @param input Eingabepuffer. Nachfolgende Zeilen bleiben im Puffer.
+   * @return Ok, wenn eine Zeile entfernt wurde. Ohne LF bleibt die Eingabe erhalten und die Funktion liefert Incomplete.
+   * @note Nach Invalid von scanLine() kann der Konsument damit die fehlerhafte Zeile überspringen.
+   */
   template <class Input> static Result discardLine(Input& input) {
     uint32_t length;
     if (!findLine(input, length)) return Result::Incomplete;

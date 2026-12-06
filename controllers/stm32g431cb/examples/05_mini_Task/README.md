@@ -52,10 +52,9 @@ Task.set accepts fractional task frequencies as float, including 0.5 * Hz.
 The counter frequency must allow the period to fit the timer: for TIM17,
 10 * kHz and 0.5 * Hz require 20000 counts (ARR=19999).
 
-Clock.set(ExternalOscillator, 160 * MHz, 8 * MHz, PF1) enables the board
-oscillator through PF1 before configuring HSE bypass and PLL. The enable-pin
-overload accepts ExternalOscillator only; internal/crystal clock setup uses
-the original overload without an enable pin.
+`main()` enables the board oscillator with `uC.DO.write(PF1, true)` and
+then calls `uC.Clock.set(ExternalOscillator, 160 * MHz, 8 * MHz)` to
+configure HSE bypass and the PLL.
 
 Task.set accepts uint32_t priority immediately after the callback argument.
 Smaller priority numbers preempt larger ones (Task1: 2, communication Task2: 1).

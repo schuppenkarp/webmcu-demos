@@ -58,7 +58,8 @@ void Task2(float /*dt*/, bool Reset) {
  * @brief Richtet Takt, UART und CAN ein und startet Tastenverarbeitung und Kommunikation.
  */
 extern "C" int main() {
-  uint32_t clockHz = uC.Clock.set(ExternalOscillator, 160 * MHz, 8 * MHz, PF1);
+  uC.DO.write(PF1, true); // Externen 8-MHz-Oszillator des Boards einschalten.
+  uint32_t clockHz = uC.Clock.set(ExternalOscillator, 160 * MHz, 8 * MHz);
   // 1. Board und UART
   // Board V4: PC13=0 aktiviert MAX3051 UND den RX-Puffer (BOOT0-Multiplex).
   uC.DO.write(PC13, false);

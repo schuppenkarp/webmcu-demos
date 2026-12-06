@@ -11,10 +11,9 @@
 - Initialize with dt/2, compare the next state t + dt, and reset to dt/2 at rollover.
 - No UART, DI, or communication-buffer dependencies.
 
-Clock.set(ExternalOscillator, 160 * MHz, 8 * MHz, PF1) enables the board
-oscillator through PF1 before configuring HSE bypass and PLL. The enable-pin
-overload accepts ExternalOscillator only; internal/crystal clock setup uses
-the original overload without an enable pin.
+`Clock.set(source, cpuHz, sourceHz)` configures the clock tree. Before selecting
+HSE bypass, the example enables the board oscillator in `main()` with
+`uC.DO.write(PF1, true)`.
 
 Task.set accepts uint32_t priority immediately after the callback argument.
 Smaller priority numbers preempt larger ones (Task1: 2, communication Task2: 1).

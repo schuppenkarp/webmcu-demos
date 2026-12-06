@@ -1,7 +1,7 @@
 {
   "id": "05_mini_task",
   "name": "05_mini_Task",
-  "description": "# 05 - Minimal Timer Task\n\nThe CPU/APB/timer clock is explicitly set to 160 * MHz using the external 8 MHz oscillator and PLL.\nTIM17 uses a 1 * MHz counter and a 1 * kHz task rate (PSC=159, ARR=999).\nRelated configuration calls are aligned in columns and repeat the input clock.\n\n## Callback lifecycle\n\nTask.set calls Task1(dt, false) once while the timer is stopped, then starts it\nwith startImmediate. Every timer interrupt calls Task1(dt, true). dt is in\nseconds, calculated once from the actual configured period. Here dt = 1 * ms.\nThis avoids a division on every callback and accounts for timer rounding.\nThe return value of Task.set remains the actual task frequency in Hz.\nFuture startTrigger modes can add hardware coupling; only startImmediate exists.\n\n## Calculation and output image\n\nTask1 first calculates one state, then applies all outputs in a final block:\n\n```cpp\nFloatIntegrator t;\n\nvoid Task1(float dt, bool Reset) {\n  if      (Reset          ) t = dt / 2;\n  else if (t + dt < 1 * sec) t = t + dt;\n  else                       t = dt / 2;\n\n  if (t < 100 * ms) uC.DO.write(PB1, true);\n  else             uC.DO.write(PB1, false);\n}\n```\n\nInitialization sets t to dt/2 and switches the green LED on. Timer callbacks\nadvance the compensated time state; the LED turns off when t reaches 100 * ms.\nThe next time state t + dt is compared with 1 * sec before it is committed.\nAt 1 * kHz, pulse starts are 1000 callbacks (1 s) apart, with a 100 ms on-time.\n\nFloatIntegrator stores value and its correction rest. Assignment from float\nresets rest. operator+ returns an accumulator so `t = t + dt` copies both parts;\noperator+= is also supported. Comparisons use value only and ignore rest for speed.\nThe complete class is implemented header-only in FloatIntegrator.hpp.\nDo not enable floating-point reassociation such as -ffast-math.\nThe debugger watches t.value and t.rest.\n\nHAL_Lib contains Clock, DO, DIO, Task, the controller, STM32/CMSIS headers, and\nmicrocontroller-specific startup/linker files. HTL_Lib contains Units.hpp and the\nhardware-independent accumulator. Full startup initializes state and supplies\ntimer interrupt vectors. There are no busy waits, UART, or communication buffers.\nThe physical external oscillator tolerance affects the nominal pulse timing.\n\nTask.set accepts fractional task frequencies as float, including 0.5 * Hz.\nThe counter frequency must allow the period to fit the timer: for TIM17,\n10 * kHz and 0.5 * Hz require 20000 counts (ARR=19999).\n\nClock.set(ExternalOscillator, 160 * MHz, 8 * MHz, PF1) enables the board\noscillator through PF1 before configuring HSE bypass and PLL. The enable-pin\noverload accepts ExternalOscillator only; internal/crystal clock setup uses\nthe original overload without an enable pin.\n\nTask.set accepts uint32_t priority immediately after the callback argument.\nSmaller priority numbers preempt larger ones (Task1: 2, communication Task2: 1).\nThe HAL uses all implemented NVIC priority bits for preemption and rejects\npriorities outside 0..15 before changing the timer. Shared NVIC interrupt lines\nalso share their priority. No external NVIC setup is required.\n",
+  "description": "# 05 - Minimal Timer Task\n\nThe CPU/APB/timer clock is explicitly set to 160 * MHz using the external 8 MHz oscillator and PLL.\nTIM17 uses a 1 * MHz counter and a 1 * kHz task rate (PSC=159, ARR=999).\nRelated configuration calls are aligned in columns and repeat the input clock.\n\n## Callback lifecycle\n\nTask.set calls Task1(dt, false) once while the timer is stopped, then starts it\nwith startImmediate. Every timer interrupt calls Task1(dt, true). dt is in\nseconds, calculated once from the actual configured period. Here dt = 1 * ms.\nThis avoids a division on every callback and accounts for timer rounding.\nThe return value of Task.set remains the actual task frequency in Hz.\nFuture startTrigger modes can add hardware coupling; only startImmediate exists.\n\n## Calculation and output image\n\nTask1 first calculates one state, then applies all outputs in a final block:\n\n```cpp\nFloatIntegrator t;\n\nvoid Task1(float dt, bool Reset) {\n  if      (Reset          ) t = dt / 2;\n  else if (t + dt < 1 * sec) t = t + dt;\n  else                       t = dt / 2;\n\n  if (t < 100 * ms) uC.DO.write(PB1, true);\n  else             uC.DO.write(PB1, false);\n}\n```\n\nInitialization sets t to dt/2 and switches the green LED on. Timer callbacks\nadvance the compensated time state; the LED turns off when t reaches 100 * ms.\nThe next time state t + dt is compared with 1 * sec before it is committed.\nAt 1 * kHz, pulse starts are 1000 callbacks (1 s) apart, with a 100 ms on-time.\n\nFloatIntegrator stores value and its correction rest. Assignment from float\nresets rest. operator+ returns an accumulator so `t = t + dt` copies both parts;\noperator+= is also supported. Comparisons use value only and ignore rest for speed.\nThe complete class is implemented header-only in FloatIntegrator.hpp.\nDo not enable floating-point reassociation such as -ffast-math.\nThe debugger watches t.value and t.rest.\n\nHAL_Lib contains Clock, DO, DIO, Task, the controller, STM32/CMSIS headers, and\nmicrocontroller-specific startup/linker files. HTL_Lib contains Units.hpp and the\nhardware-independent accumulator. Full startup initializes state and supplies\ntimer interrupt vectors. There are no busy waits, UART, or communication buffers.\nThe physical external oscillator tolerance affects the nominal pulse timing.\n\nTask.set accepts fractional task frequencies as float, including 0.5 * Hz.\nThe counter frequency must allow the period to fit the timer: for TIM17,\n10 * kHz and 0.5 * Hz require 20000 counts (ARR=19999).\n\nmain() enables the board oscillator with uC.DO.write(PF1, true) and then\ncalls uC.Clock.set(ExternalOscillator, 160 * MHz, 8 * MHz).\n\nTask.set accepts uint32_t priority immediately after the callback argument.\nSmaller priority numbers preempt larger ones (Task1: 2, communication Task2: 1).\nThe HAL uses all implemented NVIC priority bits for preemption and rejects\npriorities outside 0..15 before changing the timer. Shared NVIC interrupt lines\nalso share their priority. No external NVIC setup is required.\n",
   "controller": "STM32G431CB",
   "format": "files",
   "project": {
@@ -27,8 +27,7 @@
       "standard": "c++17",
       "optimization": "z",
       "lto": "full",
-      "omitDebugInfo": false,
-      "releaseWithoutDebug": false
+      "omitDebugInfo": false
     },
     "watches": [
       "t.value",
@@ -158,7 +157,7 @@
     {
       "target": "HAL_spec.md",
       "path": "controllers/stm32g431cb/examples/05_mini_Task/HAL_spec.md",
-      "sha256": "4987867553bad7b36cb3c0b089d44d392ae4a925fd8b01d4d79a012d2670d751"
+      "sha256": "e2a4c1d3b9f47973ed1914ee9644aaedc14c697933a391021a774896faa8e96a"
     },
     {
       "target": "libraries/README.md",
@@ -168,12 +167,12 @@
     {
       "target": "main.cpp",
       "path": "controllers/stm32g431cb/examples/05_mini_Task/main.cpp",
-      "sha256": "9bda8db35ddd1f310b74ac4aca7cc7a3ce9c5a0d75f1e2ef220ce1fabc328750"
+      "sha256": "912e65801b429aea61f45dc3cef9536563051fcc3177b6f4228d44ecc351d904"
     },
     {
       "target": "README.md",
       "path": "controllers/stm32g431cb/examples/05_mini_Task/README.md",
-      "sha256": "d1ddd7e4e93147705aa5d1beb3e98f1adcc128dc25d5a99e7415deb6607a01f1"
+      "sha256": "564ed4497c5c12db5567e065f9f4052125cff1ea9e0ce0f37ba9a31ccb72557b"
     },
     {
       "target": "Vendor/CMSIS-LICENSE.txt",

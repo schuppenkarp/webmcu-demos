@@ -8,9 +8,14 @@
  */
 template <class Output> class TextFormatter {
 public:
+  /** @param output Ausgabeziel. Es muss während der Nutzung des Formatters gültig bleiben. */
   explicit TextFormatter(Output& output) : output(output) {}
 
-  /** @brief Hängt nullterminierten Text ohne Abschluss-Null an, wenn er vollständig hineinpasst. */
+  /**
+   * @brief Schreibt Text ohne Abschluss-Null.
+   * @param text Nullterminierter Text.
+   * @return false bei Nullzeiger oder zu wenig Platz. Das Ziel bleibt dann unverändert.
+   */
   bool print(const char* text) {
     if (!text) return false;
     const uint32_t free = output.GetFree();
@@ -25,8 +30,10 @@ public:
 
   /**
    * @brief Schreibt eine vorzeichenlose Dezimalzahl.
+   * @param data Zu schreibender Wert.
    * @param size Mindestbreite. Fehlende Stellen werden mit Leerzeichen aufgefüllt.
    * @param rightAligned true füllt links auf, false rechts.
+   * @return false, wenn die ganze Zahl mit Auffüllung keinen Platz hat.
    */
   bool printU32(uint32_t data, uint32_t size, bool rightAligned) {
     char digits[10];
@@ -54,9 +61,11 @@ public:
 
   /**
    * @brief Schreibt eine endliche Fließkommazahl im Festkommaformat.
+   * @param value Zu schreibender Wert.
    * @param total_digits Mindestbreite einschließlich Vorzeichen und Dezimalpunkt.
    * @param post_digits Nachkommastellen von 0 bis 9. Genau halbe Werte werden von null weg gerundet.
    * @param rightAligned true füllt links auf, false rechts.
+   * @return false bei NaN, Unendlich, unzulässigen Nachkommastellen oder Platzmangel.
    */
   bool printF32(float value, uint32_t total_digits, uint32_t post_digits, bool rightAligned) {
     const uint32_t bits = bitCopy<uint32_t>(value);
@@ -132,9 +141,15 @@ public:
   }
 
   /**
-   * @brief Formatiert u. a. %d, %u, %x, %b, %f, %s, %c und %%.
-   * @note Unterstützt Mindestbreite, Präzision und die passenden Flags - und 0.
-   * @return false bei Formatfehler, unpassendem Typ oder zu wenig Platz.
+   * @brief Formatiert eine Nachricht mit printf-Platzhaltern.
+   * @param pattern Muster mit %d, %i, %u, %x, %X, %b, %f, %s, %c oder %%.
+   * @param args Je ein typisiertes Argument pro Platzhalter. %% hat kein Argument.
+   * @note %08X füllt eine hexadezimale Ausgabe links mit Nullen bis zur Breite 8 auf.
+   * %.2f schreibt zwei Nachkommastellen. Muster und Textargumente müssen während des Aufrufs stabil bleiben.
+   * @return false bei Formatfehler, unpassendem Typ oder Platzmangel. Dann wird nichts geschrieben.
+   * @code{.cpp}
+   * TextFormatter(output).printf("ID=%08X, Wert=%.2f", uint32_t(42), 1.25f);
+   * @endcode
    */
   template <typename... Args> bool printf(const char* pattern, Args... args) {
     if constexpr (sizeof...(Args) == 0) {
@@ -145,7 +160,18 @@ public:
     }
   }
 
-  /** @brief Formatiert Felder wie {0}, {1,8:F2} oder {}. Doppelte Klammern ergeben eine wörtliche Klammer. */
+  /**
+   * @brief Formatiert eine Nachricht mit Feldern in geschweiften Klammern.
+   * @param pattern Felder wie {0} oder {1,8:F2}. F2 schreibt zwei Nachkommastellen,
+   * X8 schreibt mindestens acht Hex-Ziffern in Großbuchstaben. Positive Breite
+   * richtet rechts aus, negative links. {{ und }} erzeugen einzelne Klammern.
+   * @param args Typisierte Werte. {0} greift auf das erste Argument zu.
+   * Leere Felder {} greifen nacheinander zu. Beide Indexarten sind pro Muster getrennt zu verwenden.
+   * @return false bei Formatfehler, unpassendem Typ oder Platzmangel. Dann wird nichts geschrieben.
+   * @code{.cpp}
+   * TextFormatter(output).format("ID={0:X8}, Wert={1:F2}", uint32_t(42), 1.25f);
+   * @endcode
+   */
   template <typename... Args> bool format(const char* pattern, Args... args) {
     if constexpr (sizeof...(Args) == 0) {
       return formatted(pattern, nullptr, 0, true);

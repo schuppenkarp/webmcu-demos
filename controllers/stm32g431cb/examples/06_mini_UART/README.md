@@ -2,7 +2,9 @@
 
 USART3 runs at 1 Mbit/s, 8N1, with RX/TX FIFOs enabled. Connect PB10 (TX), PB11
 (RX), and GND to a suitable UART interface. The CPU and both APB buses run at
-160 MHz from HSI16 and PLL. UART BRR=160 gives a nominal baud rate of 1000000.
+160 MHz from the external 8 MHz oscillator and PLL. In `main()`,
+`uC.DO.write(PF1, true)` enables the oscillator before `uC.Clock.set()`.
+UART BRR=160 gives a nominal baud rate of 1000000.
 
 ## Tasks
 

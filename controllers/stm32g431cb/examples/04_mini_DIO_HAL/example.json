@@ -27,8 +27,7 @@
       "standard": "c++17",
       "optimization": "g",
       "lto": "full",
-      "omitDebugInfo": false,
-      "releaseWithoutDebug": false
+      "omitDebugInfo": false
     },
     "watches": [],
     "folders": [

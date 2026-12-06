@@ -10,7 +10,6 @@
     "name": "Clock",
     "description": "Systemtakt und PLL für den STM32G431CB.",
     "controller": "STM32G431CB",
-    "requires": ["stm32g431cb/gpio"],
     "path": "controllers/stm32g431cb/libraries/clock",
     "target": "HAL_Lib/uC"
   },

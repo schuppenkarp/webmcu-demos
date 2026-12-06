@@ -27,8 +27,7 @@
       "standard": "c++17",
       "optimization": "z",
       "lto": "full",
-      "omitDebugInfo": false,
-      "releaseWithoutDebug": false
+      "omitDebugInfo": false
     },
     "watches": [],
     "folders": [
@@ -154,12 +153,12 @@
     {
       "target": "main.cpp",
       "path": "controllers/stm32g431cb/examples/08_mini_UART_FormatParse/main.cpp",
-      "sha256": "666a9c3b33b769ea16d88ba2b0c9a5c42f00f96703c5ae174b67e8d25eff54c3"
+      "sha256": "50485711b676f72a5b4f95f238d5d7b06f03d766ec76db089106a6649a768b60"
     },
     {
       "target": "README.md",
       "path": "controllers/stm32g431cb/examples/08_mini_UART_FormatParse/README.md",
-      "sha256": "99d81d437345272eecf1dc5e168db15bceacf8882a2cceb56ea7a44b36c16928"
+      "sha256": "6feb8aa11fc88b742100f7221bdf7152d7a9cfaa9cb3eadc84bf7371ab372c84"
     },
     {
       "target": "Vendor/CMSIS-LICENSE.txt",

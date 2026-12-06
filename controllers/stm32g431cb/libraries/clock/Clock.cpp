@@ -1,5 +1,4 @@
 #include "Clock.hpp"
-#include "DO.hpp"
 
 extern "C" {
 uint32_t SystemCoreClock = 16000000;
@@ -143,14 +142,6 @@ uint32_t Clock::set(ClockSource source, uint32_t cpuHz, uint32_t sourceHz) {
   }
   SystemCoreClock = cpuHz;
   return SystemCoreClock;
-}
-
-uint32_t Clock::set(ClockSource source, uint32_t cpuHz, uint32_t sourceHz, DIO_Pin enablePin) {
-  if (source != ExternalOscillator)
-    halt(Error::InvalidSource);
-
-  DO{}.write(enablePin, true);
-  return set(source, cpuHz, sourceHz);
 }
 
 uint32_t Clock::read() const {

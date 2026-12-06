@@ -59,6 +59,11 @@ Git dokumentiert die Versionen. Die Pfade in `example.json` bleiben fachlich
 benannt. Die Katalog-Prüfsummen kontrollieren die heruntergeladenen Dateien.
 In den offiziellen Beispielen ist `includePaths` leer. Lokale Includes geben
 den Pfad relativ zur einbindenden Datei an.
+Alle acht Vorlagen kommen ohne benutzerdefinierte Defines oder zusätzliche
+Compiler- und Linkeroptionen aus. Die Toolchain-Flags ergeben sich aus den
+Projekteinstellungen für Ziel, FPU, Sprachstandard, Optimierung und LTO.
+In 05–08 aktiviert `main()` den externen 8-MHz-Oszillator mit
+`uC.DO.write(PF1, true)` vor dem Aufruf von `Clock.set()`.
 STM32G431CB ist das einzige Controllerprofil dieser Sammlung.
 
 `webmcu-collection.json` und `webmcu-source.json` erzeugt das
