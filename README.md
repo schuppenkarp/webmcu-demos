@@ -35,9 +35,10 @@ Im Repository sind gemeinsame Quellen nach ihrer Aufgabe organisiert.
   Hardware-unabhängigen Puffer, Rechenhilfen und Einheiten.
 - `controllers/stm32g431cb/libraries` enthält `gpio`, `clock`, `task`,
   `uart`, `can` und die Controllerobjekte unter `controller`.
-- `gpio/basic` ist die kleine Ein-/Ausgabe für das Grundlagenbeispiel.
-  `controller/gpio-only`, `controller/task-uart` und
-  `controller/task-uart-can` bündeln die jeweiligen Funktionen als `uC`.
+- `controllers/stm32g431cb/libraries/gpio` enthält die vollständige GPIO-HAL.
+  `04_mini_DIO_HAL` bringt seine Mini-GPIO unter `HAL_Lib/uC` selbst mit.
+- `controller/task-uart` und `controller/task-uart-can` bündeln die
+  jeweiligen Funktionen als `uC`.
 - Herstellerheader liegen in `includes`, Startup-Dateien in `src` und
   Linkerskripte in `linker` des Controllers.
 

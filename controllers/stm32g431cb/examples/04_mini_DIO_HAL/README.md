@@ -3,10 +3,11 @@
 This example separates digital input and output into two classes:
 `uC.DI.read(pin)` reads a digital level and `uC.DO.write(pin, value)` drives an
 output. The main program reads the active-low board button on PC15 and turns
-the green LED on PB1 off while the button is pressed and on while it is released. The button uses the board's
-external pull-up; the HAL does not configure internal pull resistors.
+the red LED on PB2 off while the button is pressed and on while it is released.
+The button uses the board's external pull-up.
 
 DIO.hpp declares only the four LED outputs PB1, PB2, PC6, and PC14, plus PC15.
+The mini GPIO implementation is part of this example in `HAL_Lib/uC`.
 
 ## Source structure
 

@@ -1,7 +1,7 @@
 {
   "id": "04_mini_dio_hal",
   "name": "04_mini_DIO_HAL",
-  "description": "# Minimal DIO HAL example\n\nThis example separates digital input and output into two classes:\n`uC.DI.read(pin)` reads a digital level and `uC.DO.write(pin, value)` drives an\noutput. The main program reads the active-low board button on PC15 and turns\nthe green LED on PB1 off while the button is pressed and on while it is released. The button uses the board's\nexternal pull-up; the HAL does not configure internal pull resistors.\n\nDIO.hpp declares only the four LED outputs PB1, PB2, PC6, and PC14, plus PC15.\n\n## Source structure\n\n| File | Purpose |\n|---|---|\n| main.cpp | Application using the public HAL interface |\n| HAL_Lib/HAL.hpp | Public include entry point |\n| HAL_Lib/STM32G431CBU/STM32G431CBU.hpp | Controller containing DI and DO; declares uC |\n| HAL_Lib/STM32G431CBU/STM32G431CBU.cpp | Defines the global controller instance uC |\n| HAL_Lib/STM32G431CBU/DIO.hpp | Port descriptors, GPIO clock activation, four LED pins, and the button pin |\n| HAL_Lib/STM32G431CBU/DI.hpp | Declares the only input method: read |\n| HAL_Lib/STM32G431CBU/DI.cpp | Enables digital input when needed and reads IDR |\n| HAL_Lib/STM32G431CBU/DO.hpp | Declares the only output method: write |\n| HAL_Lib/STM32G431CBU/DO.cpp | Writes BSRR and selects output mode directly |\n| HAL_Lib/include/ | Required STM32 device and CMSIS headers |\n| HAL_Lib/STM32G431CBU/startup.s | Microcontroller-specific firmware startup |\n| HAL_Lib/STM32G431CBU/stm32g431cb.ld | Microcontroller-specific memory layout |\n\n## Write operation\n\n1. Enable the GPIO port clock and read the clock register back.\n2. Atomically set or reset the output latch through BSRR.\n3. Select output mode in MODER, preserving other pins and OTYPER.\n\nPush-pull/open-drain selection is left unchanged. After reset, the LED outputs\nuse the hardware's default push-pull setting. No Pin class or additional\nperipheral interfaces are included.\n\n## Read operation\n\n1. Enable the GPIO port clock and read the clock register back.\n2. If the pin is in analog mode, select input mode (MODER=00).\n3. Read the pin level from IDR and return it as bool.\n\nExisting digital modes remain unchanged, allowing DI.read to read an output\nwithout reconfiguring it. DI.read returns the electrical level; main.cpp applies\nthe active-low button interpretation.\n\n## Minimal startup\n\nstartup.s is identical to the minimal startup in 03_mini_DIO__ST_Registernames:\nonly the initial stack pointer, reset vector, and branch to main are provided.\nThere is no IRQ table, RAM initialization, C++ constructor initialization, or FPU\nactivation. The project is configured without an FPU. The current DI and DO\nclasses have no runtime state and require no constructor initialization.\nThis keeps startup overhead equal when comparing direct register access with HAL\naccess. Compiler optimization and LTO settings are unchanged.\n",
+  "description": "Digitale Ein- und Ausgabe mit der projekteigenen Mini-HAL: Taster an PC15 lesen und rote LED an PB2 schalten.",
   "controller": "STM32G431CB",
   "format": "files",
   "project": {
@@ -81,27 +81,27 @@
     },
     {
       "target": "HAL_Lib/uC/DI.cpp",
-      "path": "controllers/stm32g431cb/libraries/gpio/DI.cpp",
+      "path": "controllers/stm32g431cb/examples/04_mini_DIO_HAL/HAL_Lib/uC/DI.cpp",
       "sha256": "08b5d67eb93105964c5dd96809eee61a86a6ef410b1f3aa96bf73327e49b407d"
     },
     {
       "target": "HAL_Lib/uC/DI.hpp",
-      "path": "controllers/stm32g431cb/libraries/gpio/basic/DI.hpp",
+      "path": "controllers/stm32g431cb/examples/04_mini_DIO_HAL/HAL_Lib/uC/DI.hpp",
       "sha256": "c171e5765ce1bdb33877266db88ec0c2ad5cd7c9046a7eb0d2e94744cecb6173"
     },
     {
       "target": "HAL_Lib/uC/DIO.hpp",
-      "path": "controllers/stm32g431cb/libraries/gpio/basic/DIO.hpp",
+      "path": "controllers/stm32g431cb/examples/04_mini_DIO_HAL/HAL_Lib/uC/DIO.hpp",
       "sha256": "1c12283867965be1e3c87b948483f0360349ca43d88e9ea9147a6b5989b32d8c"
     },
     {
       "target": "HAL_Lib/uC/DO.cpp",
-      "path": "controllers/stm32g431cb/libraries/gpio/basic/DO.cpp",
+      "path": "controllers/stm32g431cb/examples/04_mini_DIO_HAL/HAL_Lib/uC/DO.cpp",
       "sha256": "e57e87ec68baec9aa6e0973411fe25989b060a90eb4ae7dc2348c96210051946"
     },
     {
       "target": "HAL_Lib/uC/DO.hpp",
-      "path": "controllers/stm32g431cb/libraries/gpio/basic/DO.hpp",
+      "path": "controllers/stm32g431cb/examples/04_mini_DIO_HAL/HAL_Lib/uC/DO.hpp",
       "sha256": "f2dfff938febf338803ab4aa20636f536645dde49084640166838ac624b109a8"
     },
     {
@@ -121,7 +121,7 @@
     },
     {
       "target": "HAL_Lib/uC/STM32G431CBU.hpp",
-      "path": "controllers/stm32g431cb/libraries/controller/gpio-only/STM32G431CBU.hpp",
+      "path": "controllers/stm32g431cb/examples/04_mini_DIO_HAL/HAL_Lib/uC/STM32G431CBU.hpp",
       "sha256": "0ac8dc9ddb604360529063a2fe88f0e73a6238ef1d56c22409ab2564d3b89156"
     },
     {
@@ -132,7 +132,7 @@
     {
       "target": "README.md",
       "path": "controllers/stm32g431cb/examples/04_mini_DIO_HAL/README.md",
-      "sha256": "6dd1d0e0109eb184b1a48ca2c6c109b7da64a4ef662771cb73a32aa945b28cde"
+      "sha256": "536c0aa546afd4005ac75912dafa9cc233789a62659ec3760eff3bd6a12f44d2"
     },
     {
       "target": "Vendor/CMSIS-LICENSE.txt",
