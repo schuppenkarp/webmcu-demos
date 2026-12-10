@@ -47,8 +47,8 @@ Im Repository sind gemeinsame Quellen nach ihrer Aufgabe organisiert.
 
 - `libraries/buffers`, `libraries/math` und `libraries/units` enthalten die
   Hardware-unabhängigen Puffer, Rechenhilfen und Einheiten.
-- `controllers/stm32g431cb/libraries` enthält `gpio`, `clock`, `task`,
-  `uart`, `can`, `pwm` und die Controllerobjekte unter `controller`.
+- `controllers/stm32g431cb/libraries` enthält `gpio`, `clock`, `timer`,
+  `uart`, `can` und die Controllerobjekte unter `controller`.
 - `controllers/stm32g431cb/libraries/gpio` enthält die vollständige GPIO-HAL.
   `04_mini_DIO_HAL` bringt seine Mini-GPIO unter `HAL_Lib/uC` selbst mit.
 - `controller/task-uart` und `controller/task-uart-can` bündeln die
@@ -74,11 +74,11 @@ beide Katalogdateien neu erzeugen und zusammen veröffentlichen.
 Nach einer Veröffentlichung übernimmt webMCU den neuen Katalog beim
 Online-Aktualisieren. Bereits installierte Projekte behalten ihre Dateien.
 
+Die [Timer-Bibliothek](controllers/stm32g431cb/libraries/timer/README.md)
+bündelt einen gemeinsamen Kern und die separat nutzbaren Teile Task und PWM.
 Die PWM-Routen für das UFQFPN48-Gehäuse stehen in `PWM_Routes.hpp`.
-Der Timer gehört jeweils einer Zeitbasis. Der PWM-Startup installiert
-die Timer-IRQ-Anbindung der Library automatisch. Im Beispiel genügt der
-Aufruf von `onCompare()` oder `onUpdate()`. Bei einem geteilten Vektor
-ruft die Anbindung auch den vorhandenen Projekt- oder Task-Handler auf.
+Timer-Interrupts werden über `uC.Task.onCompare()` oder `uC.Task.onUpdate()`
+registriert, auch wenn PWM die Zeitbasis eingerichtet hat.
 
 Die Lizenz für eigene Bibliotheksdateien steht in [LICENSE](LICENSE).
 Für ST/CMSIS-Dateien gelten die mitgelieferten Hersteller-Lizenzhinweise.

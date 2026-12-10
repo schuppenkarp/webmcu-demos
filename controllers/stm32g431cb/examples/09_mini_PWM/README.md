@@ -6,5 +6,6 @@
 | PA8 | TIM1_CH1, Hauptausgang des 20-kHz-Paars |
 | PA7 | TIM1_CH1N, komplementärer Ausgang mit 500 ns Totzeit |
 
-Der Compare-Interrupt der LED erhöht `ledCompareCount`. Die Variable liegt
-bereits in der Watch-Liste. Am Oszilloskop PA8 und PA7 gegen GND messen.
+PWM richtet die LED und das Pinpaar ein. `uC.Task.onCompare()` erhöht beim
+Compare-Treffer der LED über den Callback `ledCompareCount`. Die Variable
+liegt bereits in der Watch-Liste. Am Oszilloskop PA8 und PA7 gegen GND messen.

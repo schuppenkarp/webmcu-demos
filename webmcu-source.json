@@ -199,15 +199,15 @@
     },
     {
       "path": "controllers/stm32g431cb/examples/09_mini_PWM/README.md",
-      "size": 363,
-      "sha": "6c31318901019b25050bfd050088fb5e1f416aa8",
+      "size": 444,
+      "sha": "f2d30a3f8cb8507dd89e21d045128f748dee43d6",
       "type": "blob",
       "mode": "100644"
     },
     {
       "path": "controllers/stm32g431cb/examples/09_mini_PWM/main.cpp",
-      "size": 727,
-      "sha": "c41def51023efaa4a27dde82a6b510943051fa85",
+      "size": 728,
+      "sha": "ce73907969b8d79cccb86387304882d021a29143",
       "type": "blob",
       "mode": "100644"
     },
@@ -318,8 +318,8 @@
     },
     {
       "path": "controllers/stm32g431cb/libraries/controller/pwm/STM32G431CBU.hpp",
-      "size": 175,
-      "sha": "5cc2d2709ae060b64d58d5134d7e0d4079687b50",
+      "size": 222,
+      "sha": "4dc4ed4f8fa6ee11c7dfcd2f56c60b7abde2d7f2",
       "type": "blob",
       "mode": "100644"
     },
@@ -332,8 +332,8 @@
     },
     {
       "path": "controllers/stm32g431cb/libraries/controller/task-uart-can/STM32G431CBU.hpp",
-      "size": 270,
-      "sha": "fc83a4e2efaa3c1fdb7db3d778983be08b06c852",
+      "size": 276,
+      "sha": "b87cb37375ff6237bf4ee715db9cc7bc4b1c6034",
       "type": "blob",
       "mode": "100644"
     },
@@ -346,8 +346,8 @@
     },
     {
       "path": "controllers/stm32g431cb/libraries/controller/task-uart/STM32G431CBU.hpp",
-      "size": 238,
-      "sha": "815e43cda75f59b03ef13a251aa3633c87f60426",
+      "size": 244,
+      "sha": "6822b290549ee1da57297595fa69b04e4ee08d49",
       "type": "blob",
       "mode": "100644"
     },
@@ -387,37 +387,58 @@
       "mode": "100644"
     },
     {
-      "path": "controllers/stm32g431cb/libraries/pwm/PWM.cpp",
-      "size": 20969,
-      "sha": "d1aea446e8356312cb7f2bffd900f34f6316450a",
+      "path": "controllers/stm32g431cb/libraries/timer/core/TimerChannel.hpp",
+      "size": 156,
+      "sha": "88ff86a21f3738f0214afb2d01623e9f09d85576",
       "type": "blob",
       "mode": "100644"
     },
     {
-      "path": "controllers/stm32g431cb/libraries/pwm/PWM.hpp",
-      "size": 16075,
-      "sha": "5bbfaa0706cd469273fd6600307b91e0fa79d99d",
+      "path": "controllers/stm32g431cb/libraries/timer/core/TimerCore.cpp",
+      "size": 71,
+      "sha": "25fc7fccea29519de0a01904458cdad70f0d3bb4",
       "type": "blob",
       "mode": "100644"
     },
     {
-      "path": "controllers/stm32g431cb/libraries/pwm/PWM_Routes.hpp",
-      "size": 18896,
-      "sha": "99476155428f9a201eaf6abb8c0af4ef10ffb5f2",
+      "path": "controllers/stm32g431cb/libraries/timer/core/TimerCore.hpp",
+      "size": 2286,
+      "sha": "84e35abf1b58df34b612189eaaa52b7e85e79d04",
       "type": "blob",
       "mode": "100644"
     },
     {
-      "path": "controllers/stm32g431cb/libraries/task/Task.cpp",
-      "size": 4612,
-      "sha": "4f44bf7f528345827038d18ffe82f57104684db6",
+      "path": "controllers/stm32g431cb/libraries/timer/pwm/PWM.cpp",
+      "size": 16689,
+      "sha": "7b36e204b1869e87c108035c0785304315afd8dd",
       "type": "blob",
       "mode": "100644"
     },
     {
-      "path": "controllers/stm32g431cb/libraries/task/Task.hpp",
-      "size": 2030,
-      "sha": "1dd451598962407844dfd04b6c215cd47d7b2773",
+      "path": "controllers/stm32g431cb/libraries/timer/pwm/PWM.hpp",
+      "size": 14148,
+      "sha": "dfa7778a9eac244ed4a397360767a2662d1193e1",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/libraries/timer/pwm/PWM_Routes.hpp",
+      "size": 18881,
+      "sha": "627e4fa09c6b6ca7c614cec2b0d7dcb94a66d9b6",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/libraries/timer/task/Task.cpp",
+      "size": 7191,
+      "sha": "c9dce6f203e3224f82ad41a9346686b4a9c6650c",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/libraries/timer/task/Task.hpp",
+      "size": 3729,
+      "sha": "c9f17d028089e80344e41e810face402b222112b",
       "type": "blob",
       "mode": "100644"
     },
@@ -444,15 +465,15 @@
     },
     {
       "path": "controllers/stm32g431cb/src/startup-mini-project.s",
-      "size": 12024,
-      "sha": "2646d078ea66ef2f29377967a7881dfc2595c548",
+      "size": 11967,
+      "sha": "1a8511734d3244826787957ba551306002b392f5",
       "type": "blob",
       "mode": "100644"
     },
     {
-      "path": "controllers/stm32g431cb/src/startup-pwm.s",
-      "size": 286,
-      "sha": "32d30dc0d7471e619bbf4c6f52be90ae7a089cff",
+      "path": "controllers/stm32g431cb/src/startup-timer.s",
+      "size": 281,
+      "sha": "4cce67021247060b359129bb8145f1e4226813a2",
       "type": "blob",
       "mode": "100644"
     },
@@ -486,8 +507,8 @@
     },
     {
       "path": "libraries/packages.json",
-      "size": 2931,
-      "sha": "687c60c3bb7a81c440c9f571aff80696048769b1",
+      "size": 3349,
+      "sha": "ceab90a72a4f3fa5a06dd8ba8918a593744526b6",
       "type": "blob",
       "mode": "100644"
     },
@@ -514,8 +535,8 @@
     },
     {
       "path": "webmcu-collection.json",
-      "size": 83194,
-      "sha": "adc2daad30142c6a6e4d3bbdbad2dbea6ae40d9f",
+      "size": 89466,
+      "sha": "ed01617d4f1865e3d1e534041dc376b61bfb376f",
       "type": "blob",
       "mode": "100644"
     }

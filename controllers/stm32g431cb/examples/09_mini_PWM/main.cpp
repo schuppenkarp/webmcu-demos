@@ -14,7 +14,7 @@ extern "C" int main() {
 
   uC.PWM.set      (PWM.PB1.TIM3_CH4, cpuHz,  1 * MHz,  1 * kHz);
   uC.PWM.write    (PB1, 25.0f);                    // Grüne LED.
-  uC.PWM.onCompare(TIM3, PWM.CH4, onLedCompare, 2);
+  uC.Task.onCompare(TIM3, PWM.CH4, onLedCompare, 2);
 
   uC.PWM.setPair(PWM.PAIR.TIM1_CH1.PA8_PA7, cpuHz, 20 * MHz, 20 * kHz, 500 * ns, 40.0f);
 

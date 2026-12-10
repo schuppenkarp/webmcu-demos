@@ -13,12 +13,20 @@
     "path": "controllers/stm32g431cb/libraries/clock",
     "target": "HAL_Lib/uC"
   },
+  "stm32g431cb/timer-core": {
+    "name": "Timer Core",
+    "description": "Gemeinsame Timerkanäle, Hardwarezuordnung und Ressourcen für die Timer-Bibliothek.",
+    "controller": "STM32G431CB",
+    "path": "controllers/stm32g431cb/libraries/timer/core",
+    "target": "HAL_Lib/uC/timer"
+  },
   "stm32g431cb/task": {
     "name": "Task",
-    "description": "Zyklische Aufrufe über STM32-Timer.",
+    "description": "Zyklische Tasks sowie Update- und Compare-Callbacks über STM32-Timer.",
     "controller": "STM32G431CB",
-    "path": "controllers/stm32g431cb/libraries/task",
-    "target": "HAL_Lib/uC"
+    "requires": ["stm32g431cb/timer-core"],
+    "path": "controllers/stm32g431cb/libraries/timer/task",
+    "target": "HAL_Lib/uC/timer"
   },
   "stm32g431cb/uart": {
     "name": "UART",
@@ -38,11 +46,11 @@
   },
   "stm32g431cb/pwm": {
     "name": "PWM",
-    "description": "Hardware-PWM, Pinpaare mit Totzeit und Compare-Callbacks.",
+    "description": "Hardware-PWM und komplementäre Pinpaare mit Totzeit.",
     "controller": "STM32G431CB",
-    "requires": ["stm32g431cb/gpio"],
-    "path": "controllers/stm32g431cb/libraries/pwm",
-    "target": "HAL_Lib/uC"
+    "requires": ["stm32g431cb/timer-core", "stm32g431cb/gpio"],
+    "path": "controllers/stm32g431cb/libraries/timer/pwm",
+    "target": "HAL_Lib/uC/timer"
   },
   "general/ring-buffer": {
     "name": "Ring Buffer",

@@ -9,15 +9,15 @@
 .cpu cortex-m4
 .thumb
 .macro timer_vector handler
-  .ifdef WEBMCU_PWM_VECTOR_TABLE
-    .word PWM_\handler
+  .ifdef WEBMCU_TASK_TIMER_VECTORS
+    .word Task_\handler
   .else
     .word \handler
   .endif
 .endm
 .macro timer_default handler
   .weak \handler
-  .ifndef WEBMCU_PWM_VECTOR_TABLE
+  .ifndef WEBMCU_TASK_TIMER_VECTORS
     .thumb_set \handler, Default_Handler
   .endif
 .endm
@@ -96,8 +96,8 @@ g_pfnVectors:
   .word SPI3_IRQHandler // IRQ 51
   .word UART4_IRQHandler // IRQ 52
   .word 0 // IRQ 53 (reserved)
-  .word TIM6_DAC_IRQHandler // IRQ 54
-  .word TIM7_IRQHandler // IRQ 55
+  timer_vector TIM6_DAC_IRQHandler // IRQ 54
+  timer_vector TIM7_IRQHandler // IRQ 55
   .word DMA2_Channel1_IRQHandler // IRQ 56
   .word DMA2_Channel2_IRQHandler // IRQ 57
   .word DMA2_Channel3_IRQHandler // IRQ 58
@@ -381,11 +381,9 @@ timer_default TIM8_CC_IRQHandler
 .weak UART4_IRQHandler
 .thumb_set UART4_IRQHandler, Default_Handler
 
-.weak TIM6_DAC_IRQHandler
-.thumb_set TIM6_DAC_IRQHandler, Default_Handler
+timer_default TIM6_DAC_IRQHandler
 
-.weak TIM7_IRQHandler
-.thumb_set TIM7_IRQHandler, Default_Handler
+timer_default TIM7_IRQHandler
 
 .weak DMA2_Channel1_IRQHandler
 .thumb_set DMA2_Channel1_IRQHandler, Default_Handler

@@ -478,9 +478,14 @@
           "sha256": "57953941a62378839b1469c49e3301a71a38c43dbc1f1351b10e99ee1d400401"
         },
         {
+          "id": "stm32g431cb/timer-core",
+          "revision": "latest",
+          "sha256": "3c4aeff9366c836709215219e206e9187c4dc2cc3c8fd823b5f05b95e74f8265"
+        },
+        {
           "id": "stm32g431cb/task",
           "revision": "latest",
-          "sha256": "678b30cd0d01c41fcec74fe9469fe30f3236f4f76b36a7fedef8f88ac3690c48"
+          "sha256": "ff61c2cf6b8c91954958035e757165b12429b569ad54137d45db8e79ff249a77"
         },
         {
           "id": "stm32g431cb/uart",
@@ -566,8 +571,13 @@
         },
         {
           "target": "HAL_Lib/uC/startup.s",
+          "path": "controllers/stm32g431cb/src/startup-timer.s",
+          "sha256": "536592cf4d388d1a881df98cb61cdc9b2daf06d51248d10d634e9a72f7440ee1"
+        },
+        {
+          "target": "HAL_Lib/uC/startup-mini-project.inc",
           "path": "controllers/stm32g431cb/src/startup-mini-project.s",
-          "sha256": "6e38bbe59cec272e81dcfbeeda6c3cbf6d3782f660708f35ffc446f4b0921fa6"
+          "sha256": "fd90d6d8ab4947b56b08e71fae1936af2cfd0f094479d1f54b39b17bf9cd7765"
         },
         {
           "target": "HAL_Lib/uC/stm32g431cb.ld",
@@ -582,7 +592,7 @@
         {
           "target": "HAL_Lib/uC/STM32G431CBU.hpp",
           "path": "controllers/stm32g431cb/libraries/controller/task-uart/STM32G431CBU.hpp",
-          "sha256": "81f8a429a187d927d736996207259c3437c683cc7602fa95389605823a34cd8f"
+          "sha256": "327884a56f54cfb557734fc1ff1ca72239beef6eef3b7176a7d829dc8abf1fc4"
         },
         {
           "target": "HAL_spec.md",
@@ -650,14 +660,29 @@
           "sha256": "ea875aa96ee2c9dd6f24b320d2beed5b68df64034d418c4c3a6e0a4e243e16ae"
         },
         {
-          "path": "controllers/stm32g431cb/libraries/task/Task.cpp",
-          "target": "HAL_Lib/uC/Task.cpp",
-          "sha256": "de185832e9047eb5ca32f66d3ef97565f3d58c1fe1008000233926a951890c3b"
+          "path": "controllers/stm32g431cb/libraries/timer/core/TimerChannel.hpp",
+          "target": "HAL_Lib/uC/timer/TimerChannel.hpp",
+          "sha256": "c7f42d18025688d4d5ba9791dbb0d86a05ae54a9f7ff6210c88f5ce4d8e8aa3e"
         },
         {
-          "path": "controllers/stm32g431cb/libraries/task/Task.hpp",
-          "target": "HAL_Lib/uC/Task.hpp",
-          "sha256": "1ce036942a0564592bb4b2f70e2a6aa2980bb11861b2b4a7e0993b2d90be780b"
+          "path": "controllers/stm32g431cb/libraries/timer/core/TimerCore.cpp",
+          "target": "HAL_Lib/uC/timer/TimerCore.cpp",
+          "sha256": "59800b2244dbfafd28a139768a832b007db1ee82f064f31451970447ebc3fa62"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/timer/core/TimerCore.hpp",
+          "target": "HAL_Lib/uC/timer/TimerCore.hpp",
+          "sha256": "ca1f8d6573669916a5bb9e67ec0a20905537981ac8f3981df379f786b899e083"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/timer/task/Task.cpp",
+          "target": "HAL_Lib/uC/timer/Task.cpp",
+          "sha256": "9302da1a5a32d96f95dfd165d5567892d4cea820c7f8fba19defc443c33f8e25"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/timer/task/Task.hpp",
+          "target": "HAL_Lib/uC/timer/Task.hpp",
+          "sha256": "f2a873ca8b4e6ebee1b4df97d24c531d62ec45d8b3b821ac04543cc02be08297"
         },
         {
           "path": "controllers/stm32g431cb/libraries/uart/UART.cpp",
@@ -700,7 +725,7 @@
           "sha256": "094e9c004c6483c52ad0cc7a4e8f92af36aca04c8600c99f815f368da47f9221"
         }
       ],
-      "sha256": "35bff3969bea837cc6d5cb631cac7d6db4af94755ef1bcb3b015d8ddff7dcfc3"
+      "sha256": "f14d4d191c1e59e3e07456a952a46f24a8c6fb23fb97b1a0ac50ed2b393007af"
     },
     {
       "id": "06_mini_uart",
@@ -758,9 +783,14 @@
           "sha256": "57953941a62378839b1469c49e3301a71a38c43dbc1f1351b10e99ee1d400401"
         },
         {
+          "id": "stm32g431cb/timer-core",
+          "revision": "latest",
+          "sha256": "3c4aeff9366c836709215219e206e9187c4dc2cc3c8fd823b5f05b95e74f8265"
+        },
+        {
           "id": "stm32g431cb/task",
           "revision": "latest",
-          "sha256": "678b30cd0d01c41fcec74fe9469fe30f3236f4f76b36a7fedef8f88ac3690c48"
+          "sha256": "ff61c2cf6b8c91954958035e757165b12429b569ad54137d45db8e79ff249a77"
         },
         {
           "id": "stm32g431cb/uart",
@@ -846,8 +876,13 @@
         },
         {
           "target": "HAL_Lib/uC/startup.s",
+          "path": "controllers/stm32g431cb/src/startup-timer.s",
+          "sha256": "536592cf4d388d1a881df98cb61cdc9b2daf06d51248d10d634e9a72f7440ee1"
+        },
+        {
+          "target": "HAL_Lib/uC/startup-mini-project.inc",
           "path": "controllers/stm32g431cb/src/startup-mini-project.s",
-          "sha256": "6e38bbe59cec272e81dcfbeeda6c3cbf6d3782f660708f35ffc446f4b0921fa6"
+          "sha256": "fd90d6d8ab4947b56b08e71fae1936af2cfd0f094479d1f54b39b17bf9cd7765"
         },
         {
           "target": "HAL_Lib/uC/stm32g431cb.ld",
@@ -862,7 +897,7 @@
         {
           "target": "HAL_Lib/uC/STM32G431CBU.hpp",
           "path": "controllers/stm32g431cb/libraries/controller/task-uart/STM32G431CBU.hpp",
-          "sha256": "81f8a429a187d927d736996207259c3437c683cc7602fa95389605823a34cd8f"
+          "sha256": "327884a56f54cfb557734fc1ff1ca72239beef6eef3b7176a7d829dc8abf1fc4"
         },
         {
           "target": "HAL_spec.md",
@@ -930,14 +965,29 @@
           "sha256": "ea875aa96ee2c9dd6f24b320d2beed5b68df64034d418c4c3a6e0a4e243e16ae"
         },
         {
-          "path": "controllers/stm32g431cb/libraries/task/Task.cpp",
-          "target": "HAL_Lib/uC/Task.cpp",
-          "sha256": "de185832e9047eb5ca32f66d3ef97565f3d58c1fe1008000233926a951890c3b"
+          "path": "controllers/stm32g431cb/libraries/timer/core/TimerChannel.hpp",
+          "target": "HAL_Lib/uC/timer/TimerChannel.hpp",
+          "sha256": "c7f42d18025688d4d5ba9791dbb0d86a05ae54a9f7ff6210c88f5ce4d8e8aa3e"
         },
         {
-          "path": "controllers/stm32g431cb/libraries/task/Task.hpp",
-          "target": "HAL_Lib/uC/Task.hpp",
-          "sha256": "1ce036942a0564592bb4b2f70e2a6aa2980bb11861b2b4a7e0993b2d90be780b"
+          "path": "controllers/stm32g431cb/libraries/timer/core/TimerCore.cpp",
+          "target": "HAL_Lib/uC/timer/TimerCore.cpp",
+          "sha256": "59800b2244dbfafd28a139768a832b007db1ee82f064f31451970447ebc3fa62"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/timer/core/TimerCore.hpp",
+          "target": "HAL_Lib/uC/timer/TimerCore.hpp",
+          "sha256": "ca1f8d6573669916a5bb9e67ec0a20905537981ac8f3981df379f786b899e083"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/timer/task/Task.cpp",
+          "target": "HAL_Lib/uC/timer/Task.cpp",
+          "sha256": "9302da1a5a32d96f95dfd165d5567892d4cea820c7f8fba19defc443c33f8e25"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/timer/task/Task.hpp",
+          "target": "HAL_Lib/uC/timer/Task.hpp",
+          "sha256": "f2a873ca8b4e6ebee1b4df97d24c531d62ec45d8b3b821ac04543cc02be08297"
         },
         {
           "path": "controllers/stm32g431cb/libraries/uart/UART.cpp",
@@ -980,7 +1030,7 @@
           "sha256": "094e9c004c6483c52ad0cc7a4e8f92af36aca04c8600c99f815f368da47f9221"
         }
       ],
-      "sha256": "efaa3bde62571610828a4679aaf71cac167d4960aaf964769d60938dcf138271"
+      "sha256": "644c761e6f2e3921282aa1f68324f99c7735d89ab76f787d970cca5db369e6e0"
     },
     {
       "id": "07_mini_can",
@@ -1047,9 +1097,14 @@
           "sha256": "57953941a62378839b1469c49e3301a71a38c43dbc1f1351b10e99ee1d400401"
         },
         {
+          "id": "stm32g431cb/timer-core",
+          "revision": "latest",
+          "sha256": "3c4aeff9366c836709215219e206e9187c4dc2cc3c8fd823b5f05b95e74f8265"
+        },
+        {
           "id": "stm32g431cb/task",
           "revision": "latest",
-          "sha256": "678b30cd0d01c41fcec74fe9469fe30f3236f4f76b36a7fedef8f88ac3690c48"
+          "sha256": "ff61c2cf6b8c91954958035e757165b12429b569ad54137d45db8e79ff249a77"
         },
         {
           "id": "stm32g431cb/uart",
@@ -1150,8 +1205,13 @@
         },
         {
           "target": "HAL_Lib/uC/startup.s",
+          "path": "controllers/stm32g431cb/src/startup-timer.s",
+          "sha256": "536592cf4d388d1a881df98cb61cdc9b2daf06d51248d10d634e9a72f7440ee1"
+        },
+        {
+          "target": "HAL_Lib/uC/startup-mini-project.inc",
           "path": "controllers/stm32g431cb/src/startup-mini-project.s",
-          "sha256": "6e38bbe59cec272e81dcfbeeda6c3cbf6d3782f660708f35ffc446f4b0921fa6"
+          "sha256": "fd90d6d8ab4947b56b08e71fae1936af2cfd0f094479d1f54b39b17bf9cd7765"
         },
         {
           "target": "HAL_Lib/uC/stm32g431cb.ld",
@@ -1166,7 +1226,7 @@
         {
           "target": "HAL_Lib/uC/STM32G431CBU.hpp",
           "path": "controllers/stm32g431cb/libraries/controller/task-uart-can/STM32G431CBU.hpp",
-          "sha256": "ab4fa087cc1f557e5184cbb7605b55dd4045fcc0047f35346256b04a65a558fc"
+          "sha256": "57500927b278198df87c750c575a1f34a164d6a1f27812950f066a691929d7aa"
         },
         {
           "target": "HAL_spec.md",
@@ -1224,14 +1284,29 @@
           "sha256": "ea875aa96ee2c9dd6f24b320d2beed5b68df64034d418c4c3a6e0a4e243e16ae"
         },
         {
-          "path": "controllers/stm32g431cb/libraries/task/Task.cpp",
-          "target": "HAL_Lib/uC/Task.cpp",
-          "sha256": "de185832e9047eb5ca32f66d3ef97565f3d58c1fe1008000233926a951890c3b"
+          "path": "controllers/stm32g431cb/libraries/timer/core/TimerChannel.hpp",
+          "target": "HAL_Lib/uC/timer/TimerChannel.hpp",
+          "sha256": "c7f42d18025688d4d5ba9791dbb0d86a05ae54a9f7ff6210c88f5ce4d8e8aa3e"
         },
         {
-          "path": "controllers/stm32g431cb/libraries/task/Task.hpp",
-          "target": "HAL_Lib/uC/Task.hpp",
-          "sha256": "1ce036942a0564592bb4b2f70e2a6aa2980bb11861b2b4a7e0993b2d90be780b"
+          "path": "controllers/stm32g431cb/libraries/timer/core/TimerCore.cpp",
+          "target": "HAL_Lib/uC/timer/TimerCore.cpp",
+          "sha256": "59800b2244dbfafd28a139768a832b007db1ee82f064f31451970447ebc3fa62"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/timer/core/TimerCore.hpp",
+          "target": "HAL_Lib/uC/timer/TimerCore.hpp",
+          "sha256": "ca1f8d6573669916a5bb9e67ec0a20905537981ac8f3981df379f786b899e083"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/timer/task/Task.cpp",
+          "target": "HAL_Lib/uC/timer/Task.cpp",
+          "sha256": "9302da1a5a32d96f95dfd165d5567892d4cea820c7f8fba19defc443c33f8e25"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/timer/task/Task.hpp",
+          "target": "HAL_Lib/uC/timer/Task.hpp",
+          "sha256": "f2a873ca8b4e6ebee1b4df97d24c531d62ec45d8b3b821ac04543cc02be08297"
         },
         {
           "path": "controllers/stm32g431cb/libraries/uart/UART.cpp",
@@ -1284,7 +1359,7 @@
           "sha256": "094e9c004c6483c52ad0cc7a4e8f92af36aca04c8600c99f815f368da47f9221"
         }
       ],
-      "sha256": "f07934a1130ecdc9cf6f6ca6d487966f7e974e42123c02277aad97354233025c"
+      "sha256": "652c74714ba45ffab0d3bc17034fcd2a6e89a267f722495adefcfd55769dcbd5"
     },
     {
       "id": "08_mini_uart_format_parse",
@@ -1341,9 +1416,14 @@
           "sha256": "57953941a62378839b1469c49e3301a71a38c43dbc1f1351b10e99ee1d400401"
         },
         {
+          "id": "stm32g431cb/timer-core",
+          "revision": "latest",
+          "sha256": "3c4aeff9366c836709215219e206e9187c4dc2cc3c8fd823b5f05b95e74f8265"
+        },
+        {
           "id": "stm32g431cb/task",
           "revision": "latest",
-          "sha256": "678b30cd0d01c41fcec74fe9469fe30f3236f4f76b36a7fedef8f88ac3690c48"
+          "sha256": "ff61c2cf6b8c91954958035e757165b12429b569ad54137d45db8e79ff249a77"
         },
         {
           "id": "stm32g431cb/uart",
@@ -1424,8 +1504,13 @@
         },
         {
           "target": "HAL_Lib/uC/startup.s",
+          "path": "controllers/stm32g431cb/src/startup-timer.s",
+          "sha256": "536592cf4d388d1a881df98cb61cdc9b2daf06d51248d10d634e9a72f7440ee1"
+        },
+        {
+          "target": "HAL_Lib/uC/startup-mini-project.inc",
           "path": "controllers/stm32g431cb/src/startup-mini-project.s",
-          "sha256": "6e38bbe59cec272e81dcfbeeda6c3cbf6d3782f660708f35ffc446f4b0921fa6"
+          "sha256": "fd90d6d8ab4947b56b08e71fae1936af2cfd0f094479d1f54b39b17bf9cd7765"
         },
         {
           "target": "HAL_Lib/uC/stm32g431cb.ld",
@@ -1440,7 +1525,7 @@
         {
           "target": "HAL_Lib/uC/STM32G431CBU.hpp",
           "path": "controllers/stm32g431cb/libraries/controller/task-uart/STM32G431CBU.hpp",
-          "sha256": "81f8a429a187d927d736996207259c3437c683cc7602fa95389605823a34cd8f"
+          "sha256": "327884a56f54cfb557734fc1ff1ca72239beef6eef3b7176a7d829dc8abf1fc4"
         },
         {
           "target": "libraries/README.md",
@@ -1503,14 +1588,29 @@
           "sha256": "ea875aa96ee2c9dd6f24b320d2beed5b68df64034d418c4c3a6e0a4e243e16ae"
         },
         {
-          "path": "controllers/stm32g431cb/libraries/task/Task.cpp",
-          "target": "HAL_Lib/uC/Task.cpp",
-          "sha256": "de185832e9047eb5ca32f66d3ef97565f3d58c1fe1008000233926a951890c3b"
+          "path": "controllers/stm32g431cb/libraries/timer/core/TimerChannel.hpp",
+          "target": "HAL_Lib/uC/timer/TimerChannel.hpp",
+          "sha256": "c7f42d18025688d4d5ba9791dbb0d86a05ae54a9f7ff6210c88f5ce4d8e8aa3e"
         },
         {
-          "path": "controllers/stm32g431cb/libraries/task/Task.hpp",
-          "target": "HAL_Lib/uC/Task.hpp",
-          "sha256": "1ce036942a0564592bb4b2f70e2a6aa2980bb11861b2b4a7e0993b2d90be780b"
+          "path": "controllers/stm32g431cb/libraries/timer/core/TimerCore.cpp",
+          "target": "HAL_Lib/uC/timer/TimerCore.cpp",
+          "sha256": "59800b2244dbfafd28a139768a832b007db1ee82f064f31451970447ebc3fa62"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/timer/core/TimerCore.hpp",
+          "target": "HAL_Lib/uC/timer/TimerCore.hpp",
+          "sha256": "ca1f8d6573669916a5bb9e67ec0a20905537981ac8f3981df379f786b899e083"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/timer/task/Task.cpp",
+          "target": "HAL_Lib/uC/timer/Task.cpp",
+          "sha256": "9302da1a5a32d96f95dfd165d5567892d4cea820c7f8fba19defc443c33f8e25"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/timer/task/Task.hpp",
+          "target": "HAL_Lib/uC/timer/Task.hpp",
+          "sha256": "f2a873ca8b4e6ebee1b4df97d24c531d62ec45d8b3b821ac04543cc02be08297"
         },
         {
           "path": "controllers/stm32g431cb/libraries/uart/UART.cpp",
@@ -1548,7 +1648,7 @@
           "sha256": "094e9c004c6483c52ad0cc7a4e8f92af36aca04c8600c99f815f368da47f9221"
         }
       ],
-      "sha256": "2f9ed1ec875656e1fd48cbcff08b7a92ab6f6b16434ae48047cabaf1d92a1aa3"
+      "sha256": "7c0bd57a8bbbe72902699f357db99e9f23f58cfa4251e5425b6e3aa3bb53d925"
     },
     {
       "id": "09_mini_pwm",
@@ -1605,9 +1705,19 @@
           "sha256": "57953941a62378839b1469c49e3301a71a38c43dbc1f1351b10e99ee1d400401"
         },
         {
+          "id": "stm32g431cb/timer-core",
+          "revision": "latest",
+          "sha256": "3c4aeff9366c836709215219e206e9187c4dc2cc3c8fd823b5f05b95e74f8265"
+        },
+        {
+          "id": "stm32g431cb/task",
+          "revision": "latest",
+          "sha256": "ff61c2cf6b8c91954958035e757165b12429b569ad54137d45db8e79ff249a77"
+        },
+        {
           "id": "stm32g431cb/pwm",
           "revision": "latest",
-          "sha256": "3169bcc0fe2d6da245d68e13030086cf825be6040e6b61f614a2105a74e69075"
+          "sha256": "0f1450c6dcfa5f80409c27edfc1dbd5329f0fe766327c5ea21c2109b628b473b"
         },
         {
           "id": "general/units",
@@ -1658,13 +1768,13 @@
         },
         {
           "target": "HAL_Lib/uC/startup.s",
-          "path": "controllers/stm32g431cb/src/startup-pwm.s",
-          "sha256": "677e8786974e7d6248d8cfe88078c53ef1efc4360ed75c70e819ab546480547d"
+          "path": "controllers/stm32g431cb/src/startup-timer.s",
+          "sha256": "536592cf4d388d1a881df98cb61cdc9b2daf06d51248d10d634e9a72f7440ee1"
         },
         {
           "target": "HAL_Lib/uC/startup-mini-project.inc",
           "path": "controllers/stm32g431cb/src/startup-mini-project.s",
-          "sha256": "6e38bbe59cec272e81dcfbeeda6c3cbf6d3782f660708f35ffc446f4b0921fa6"
+          "sha256": "fd90d6d8ab4947b56b08e71fae1936af2cfd0f094479d1f54b39b17bf9cd7765"
         },
         {
           "target": "HAL_Lib/uC/stm32g431cb.ld",
@@ -1679,17 +1789,17 @@
         {
           "target": "HAL_Lib/uC/STM32G431CBU.hpp",
           "path": "controllers/stm32g431cb/libraries/controller/pwm/STM32G431CBU.hpp",
-          "sha256": "20c3c9795127ea4c0fe39ba02221601d76618ea97dd5f6ee8212a4087af7a1d9"
+          "sha256": "310cb1274e3908bc4d31c9faba0f938dad2087474ec240d0a43729fe34958589"
         },
         {
           "target": "main.cpp",
           "path": "controllers/stm32g431cb/examples/09_mini_PWM/main.cpp",
-          "sha256": "fd4b54bd58bfadadac9876ecff48baf877d81bcdd337b9dc65ff46eef8c9f7ad"
+          "sha256": "fe8b224dd54e7d9e7e4e9132011717f65561bffd9d817af7127dae18b3ddc31f"
         },
         {
           "target": "README.md",
           "path": "controllers/stm32g431cb/examples/09_mini_PWM/README.md",
-          "sha256": "f838582f5e1697385036b6584fdba28efafe0be7ad6b47913aa7de6a572998bb"
+          "sha256": "470d60029b2a2ae1a11c93d5632474f6b7c5e6b7c675382b8faeb37239280c8c"
         },
         {
           "target": "Vendor/CMSIS-LICENSE.txt",
@@ -1737,19 +1847,44 @@
           "sha256": "ea875aa96ee2c9dd6f24b320d2beed5b68df64034d418c4c3a6e0a4e243e16ae"
         },
         {
-          "path": "controllers/stm32g431cb/libraries/pwm/PWM.cpp",
-          "target": "HAL_Lib/uC/PWM.cpp",
-          "sha256": "3ae15513cd864e8e7ef5cbc8dd9c78088d80cbe1eb3e2efcd721ec04528b398c"
+          "path": "controllers/stm32g431cb/libraries/timer/core/TimerChannel.hpp",
+          "target": "HAL_Lib/uC/timer/TimerChannel.hpp",
+          "sha256": "c7f42d18025688d4d5ba9791dbb0d86a05ae54a9f7ff6210c88f5ce4d8e8aa3e"
         },
         {
-          "path": "controllers/stm32g431cb/libraries/pwm/PWM.hpp",
-          "target": "HAL_Lib/uC/PWM.hpp",
-          "sha256": "37c66452c6665d0d8c620d45c6790e37994c45677603743920d1c832adb9ccf0"
+          "path": "controllers/stm32g431cb/libraries/timer/core/TimerCore.cpp",
+          "target": "HAL_Lib/uC/timer/TimerCore.cpp",
+          "sha256": "59800b2244dbfafd28a139768a832b007db1ee82f064f31451970447ebc3fa62"
         },
         {
-          "path": "controllers/stm32g431cb/libraries/pwm/PWM_Routes.hpp",
-          "target": "HAL_Lib/uC/PWM_Routes.hpp",
-          "sha256": "274bc3d43374b50a219cad6d123fbe1dc9db7adce8187799b1f6ebbcb2ff270e"
+          "path": "controllers/stm32g431cb/libraries/timer/core/TimerCore.hpp",
+          "target": "HAL_Lib/uC/timer/TimerCore.hpp",
+          "sha256": "ca1f8d6573669916a5bb9e67ec0a20905537981ac8f3981df379f786b899e083"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/timer/task/Task.cpp",
+          "target": "HAL_Lib/uC/timer/Task.cpp",
+          "sha256": "9302da1a5a32d96f95dfd165d5567892d4cea820c7f8fba19defc443c33f8e25"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/timer/task/Task.hpp",
+          "target": "HAL_Lib/uC/timer/Task.hpp",
+          "sha256": "f2a873ca8b4e6ebee1b4df97d24c531d62ec45d8b3b821ac04543cc02be08297"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/timer/pwm/PWM.cpp",
+          "target": "HAL_Lib/uC/timer/PWM.cpp",
+          "sha256": "5d8495e3e67cd0df2a010d7ba951bd34beecce22be24486626270d3c7226c7d4"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/timer/pwm/PWM.hpp",
+          "target": "HAL_Lib/uC/timer/PWM.hpp",
+          "sha256": "4c546ebb89ddcbe689ba1ac8baacb8b36d16383549e1c8e89a1dfbb9df052d35"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/timer/pwm/PWM_Routes.hpp",
+          "target": "HAL_Lib/uC/timer/PWM_Routes.hpp",
+          "sha256": "7ebac2a24fc788d1c4d35993b14284038ec572943d24aee222be0caac138930f"
         },
         {
           "path": "libraries/units/Units.hpp",
@@ -1757,7 +1892,7 @@
           "sha256": "8bb1de1745b249c491ae60a763cf316aa556e9e5a35ebb8b83fcd57b2b1de7fb"
         }
       ],
-      "sha256": "9d7b85ca171ee367074d117721b187809a3322586f5ed95413af91cd519d5cb2"
+      "sha256": "bae723593fba11a38a375597652394e1b385ee3b9f13c1cb54331a134181cf64"
     }
   ]
 }

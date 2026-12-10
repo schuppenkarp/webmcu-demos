@@ -52,6 +52,10 @@
       "revision": "latest"
     },
     {
+      "id": "stm32g431cb/timer-core",
+      "revision": "latest"
+    },
+    {
       "id": "stm32g431cb/task",
       "revision": "latest"
     },
@@ -132,6 +136,11 @@
     },
     {
       "target": "HAL_Lib/uC/startup.s",
+      "path": "controllers/stm32g431cb/src/startup-timer.s",
+      "sha256": "07fadd57f304864b5215ac0cfa816e1ac2de08e55fb175d6e8762f29fbb8bb53"
+    },
+    {
+      "target": "HAL_Lib/uC/startup-mini-project.inc",
       "path": "controllers/stm32g431cb/src/startup-mini-project.s",
       "sha256": "07fadd57f304864b5215ac0cfa816e1ac2de08e55fb175d6e8762f29fbb8bb53"
     },

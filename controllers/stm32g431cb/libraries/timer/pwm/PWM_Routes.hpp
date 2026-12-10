@@ -1,9 +1,9 @@
 #pragma once
 
-#include <stdint.h>
+#include "TimerChannel.hpp"
 
 enum class PwmTimer : uint8_t { Tim1, Tim2, Tim3, Tim4, Tim8, Tim15, Tim16, Tim17 };
-enum class PwmChannel : uint8_t { Ch1, Ch2, Ch3, Ch4 };
+using PwmChannel = TimerChannel;
 enum class PwmPolarity : uint8_t { ActiveHigh, ActiveLow };
 enum class PwmStart : uint8_t { Automatic, Manual };
 

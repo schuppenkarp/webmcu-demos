@@ -1,32 +1,12 @@
 #include "PWM.hpp"
+#include "TimerCore.hpp"
 
 namespace {
+using namespace TimerCore;
 constexpr uint8_t noPin = UINT8_MAX;
 constexpr uint64_t fullDuty = uint64_t(1) << 32;
 
-struct TimerInfo {
-  uintptr_t base;
-  uint32_t gate;
-  IRQn_Type update;
-  IRQn_Type compare;
-  uint8_t channels;
-  bool apb2;
-  bool deadTime;
-  bool slaveMode;
-};
-
-// Order follows PwmTimer. One ARR value is reserved so CCR can represent 100%.
-constexpr TimerInfo timers[] = {
-  {TIM1_BASE,  RCC_APB2ENR_TIM1EN,  TIM1_UP_TIM16_IRQn, TIM1_CC_IRQn, 4, true,  true,  true },
-  {TIM2_BASE,  RCC_APB1ENR1_TIM2EN, TIM2_IRQn,          TIM2_IRQn,    4, false, false, true },
-  {TIM3_BASE,  RCC_APB1ENR1_TIM3EN, TIM3_IRQn,          TIM3_IRQn,    4, false, false, true },
-  {TIM4_BASE,  RCC_APB1ENR1_TIM4EN, TIM4_IRQn,          TIM4_IRQn,    4, false, false, true },
-  {TIM8_BASE,  RCC_APB2ENR_TIM8EN,  TIM8_UP_IRQn,       TIM8_CC_IRQn, 4, true,  true,  true },
-  {TIM15_BASE, RCC_APB2ENR_TIM15EN, TIM1_BRK_TIM15_IRQn,TIM1_BRK_TIM15_IRQn, 2, true, true, true },
-  {TIM16_BASE, RCC_APB2ENR_TIM16EN, TIM1_UP_TIM16_IRQn, TIM1_UP_TIM16_IRQn,  1, true, true, false},
-  {TIM17_BASE, RCC_APB2ENR_TIM17EN, TIM1_TRG_COM_TIM17_IRQn, TIM1_TRG_COM_TIM17_IRQn, 1, true, true, false},
-};
-constexpr uint32_t timerCount = sizeof(timers) / sizeof(timers[0]);
+constexpr uint32_t timerCount = uint32_t(PwmTimer::Tim17) + 1u;
 
 enum class Use : uint8_t { Free, Compare, Output, Pair };
 struct Channel {
@@ -40,7 +20,6 @@ struct Channel {
   bool inverseLow;
   bool enabled;
   uint64_t duty;
-  PwmDriver::Callback callback;
 };
 struct Timer {
   uint32_t hz;
@@ -50,28 +29,17 @@ struct Timer {
   uint8_t activeDead;
   uint8_t nextDead;
   bool pending;
-  bool updateDue;
-  PwmDriver::Callback update;
   Channel channel[4];
 };
 Timer state[timerCount]{};
 
-class IrqGuard {
-  uint32_t saved = __get_PRIMASK();
-public:
-  IrqGuard() { __disable_irq(); }
-  ~IrqGuard() { __set_PRIMASK(saved); }
-};
-
 uint32_t indexOf(TIM_TypeDef* timer) {
-  const auto base = reinterpret_cast<uintptr_t>(timer);
-  for (uint32_t i = 0; i < timerCount; ++i) if (timers[i].base == base) return i;
-  return timerCount;
+  const auto index = TimerCore::indexOf(timer);
+  return index < timerCount ? index : timerCount;
 }
 
 uint32_t position(PwmChannel channel) { return static_cast<uint32_t>(channel); }
 uint32_t routedTimer(PwmRoute route) { return static_cast<uint32_t>(route.timer); }
-TIM_TypeDef* registers(uint32_t i) { return reinterpret_cast<TIM_TypeDef*>(timers[i].base); }
 uint8_t gpioNumber(DIO_Pin pin) { return uint8_t(pin.port.number * 16u + pin.pinNumber); }
 
 bool validPin(uint8_t pin) {
@@ -226,11 +194,10 @@ void synchronize(uint32_t i) {
 // already-pending update callback before clearing UIF for the new transaction.
 void beginTransfer(uint32_t i) {
   auto* tim = registers(i);
-  auto& st = state[i];
   tim->CR1 |= TIM_CR1_UDIS;
   synchronize(i);
-  if ((tim->SR & TIM_SR_UIF) && st.update) {
-    st.updateDue = true;
+  if ((tim->SR & TIM_SR_UIF) && (tim->DIER & TIM_DIER_UIE)) {
+    use[i].updateDue = true;
     NVIC_SetPendingIRQ(timers[i].update);
   }
   tim->SR = ~uint32_t(TIM_SR_UIF);
@@ -238,8 +205,9 @@ void beginTransfer(uint32_t i) {
 
 bool initialize(uint32_t i, uint32_t hz, uint32_t psc, uint32_t arr, uint8_t dead) {
   const auto& info = timers[i];
-  auto& gate = info.apb2 ? RCC->APB2ENR : RCC->APB1ENR1;
+  auto& gate = clockGate(info);
   auto* tim = registers(i);
+  if (use[i].owner != Owner::None) return false;
   if ((gate & info.gate) && ((tim->CR1 & TIM_CR1_CEN) || tim->DIER || tim->CCER)) return false;
   if ((gate & info.gate) && info.deadTime && (tim->BDTR & (TIM_BDTR_LOCK | TIM_BDTR_MOE))) return false;
   gate |= info.gate;
@@ -261,6 +229,8 @@ bool initialize(uint32_t i, uint32_t hz, uint32_t psc, uint32_t arr, uint8_t dea
   st.psc = psc;
   st.activeArr = st.nextArr = arr;
   st.activeDead = st.nextDead = dead;
+  use[i].owner = Owner::Pwm;
+  use[i].syncUpdate = synchronize;
   return true;
 }
 
@@ -325,7 +295,8 @@ bool addRoute(PwmRoute route, const PwmRoute* partner, uint32_t cpuHz, uint32_t 
   const bool inverseLow = polarity.inverse == PWM.ACTIVE_LOW;
   slot = {partner ? Use::Pair : Use::Output, route.pin, route.af,
           partner ? partner->pin : noPin, partner ? partner->af : uint8_t(0),
-          route.complementary, low, inverseLow, false, dutyRatio(percent), nullptr};
+          route.complementary, low, inverseLow, false, dutyRatio(percent)};
+  use[i].compareMask |= 1u << ch;
   auto* tim = registers(i);
   configurePin(slot.firstPin, slot.firstAf, low);
   if (partner) configurePin(slot.secondPin, slot.secondAf, inverseLow);
@@ -349,22 +320,6 @@ bool writeRaw(uint32_t i, uint32_t ch, uint64_t value) {
   return value <= arr && writeChannel(i, ch, ((value << 32) + period / 2u) / period);
 }
 
-bool callbackFor(uint32_t i, uint32_t flag, IRQn_Type vector, PwmDriver::Callback& destination,
-                 PwmDriver::Callback callback, uint32_t priority) {
-  auto* tim = registers(i);
-  if (callback && (priority >= (1u << __NVIC_PRIO_BITS) ||
-      (NVIC_GetEnableIRQ(vector) && NVIC_GetPriority(vector) != priority))) return false;
-  synchronize(i);
-  if (flag == TIM_DIER_UIE) state[i].updateDue = false;
-  tim->SR = ~flag;
-  destination = callback;
-  if (callback) {
-    NVIC_SetPriority(vector, priority);
-    tim->DIER |= flag;
-    NVIC_EnableIRQ(vector);
-  } else tim->DIER &= ~flag;
-  return true;
-}
 } // namespace
 
 bool PwmDriver::set(PwmRoute route, uint32_t cpuHz, uint32_t counterHz, float pwmHz,
@@ -385,6 +340,7 @@ bool PwmDriver::set(TIM_TypeDef* timer, PwmChannel channel) {
   auto& slot = state[i].channel[ch];
   if (slot.use != Use::Free) return false;
   slot.use = Use::Compare;
+  use[i].compareMask |= 1u << ch;
   selectCompareMode(timer, ch, false);
   compareRegister(timer, ch) = 0;
   return true;
@@ -500,68 +456,4 @@ PwmDriver::Status PwmDriver::actual(TIM_TypeDef* timer) const {
   return {st.hz, float(counter), float(counter / (st.activeArr + 1u)),
           deadSeconds(st.hz, st.activeDead), st.psc, st.activeArr,
           bool(timer->CR1 & TIM_CR1_CEN), st.pending};
-}
-
-bool PwmDriver::onUpdate(TIM_TypeDef* timer, Callback callback, uint32_t irqPriority) {
-  IrqGuard guard;
-  const auto i = indexOf(timer);
-  return i != timerCount && state[i].hz &&
-         callbackFor(i, TIM_DIER_UIE, timers[i].update, state[i].update, callback, irqPriority);
-}
-
-bool PwmDriver::onCompare(TIM_TypeDef* timer, PwmChannel channel, Callback callback, uint32_t irqPriority) {
-  IrqGuard guard;
-  const auto i = indexOf(timer), ch = position(channel);
-  return channelGood(i, ch) &&
-         callbackFor(i, TIM_DIER_CC1IE << ch, timers[i].compare, state[i].channel[ch].callback, callback, irqPriority);
-}
-
-void PwmDriver::irq(TIM_TypeDef* timer, IRQn_Type vector) {
-  const auto i = indexOf(timer);
-  if (i == timerCount || !state[i].hz) return;
-  auto& st = state[i];
-  uint32_t fired;
-  bool update;
-  {
-    IrqGuard guard;
-    const uint32_t mask = (vector == timers[i].update ? TIM_SR_UIF : 0u) |
-                          (vector == timers[i].compare ? ((1u << timers[i].channels) - 1u) << 1u : 0u);
-    fired = timer->SR & timer->DIER & mask;
-    synchronize(i);
-    update = (mask & TIM_SR_UIF) && (st.updateDue || (fired & TIM_SR_UIF));
-    if (update) st.updateDue = false;
-    if (fired) timer->SR = ~fired;
-  }
-  if (update && st.update) st.update();
-  for (uint32_t ch = 0; ch < timers[i].channels; ++ch)
-    if ((fired & (TIM_SR_CC1IF << ch)) && st.channel[ch].callback) st.channel[ch].callback();
-}
-
-namespace {
-void dispatchVector(IRQn_Type vector, PwmDriver::Callback previous) {
-  PwmDriver driver;
-  for (uint32_t i = 0; i < timerCount; ++i)
-    if (timers[i].update == vector || timers[i].compare == vector)
-      driver.irq(registers(i), vector);
-
-  // The regular startup entry can still be overridden by Task or the project.
-  if (previous) previous();
-}
-} // namespace
-
-extern "C" {
-#define PWM_VECTOR(handler, vector) \
-  void handler() __attribute__((weak)); \
-  void PWM_##handler() { dispatchVector(vector, handler); }
-
-PWM_VECTOR(TIM1_BRK_TIM15_IRQHandler, TIM1_BRK_TIM15_IRQn)
-PWM_VECTOR(TIM1_UP_TIM16_IRQHandler, TIM1_UP_TIM16_IRQn)
-PWM_VECTOR(TIM1_TRG_COM_TIM17_IRQHandler, TIM1_TRG_COM_TIM17_IRQn)
-PWM_VECTOR(TIM1_CC_IRQHandler, TIM1_CC_IRQn)
-PWM_VECTOR(TIM2_IRQHandler, TIM2_IRQn)
-PWM_VECTOR(TIM3_IRQHandler, TIM3_IRQn)
-PWM_VECTOR(TIM4_IRQHandler, TIM4_IRQn)
-PWM_VECTOR(TIM8_UP_IRQHandler, TIM8_UP_IRQn)
-PWM_VECTOR(TIM8_CC_IRQHandler, TIM8_CC_IRQn)
-#undef PWM_VECTOR
 }

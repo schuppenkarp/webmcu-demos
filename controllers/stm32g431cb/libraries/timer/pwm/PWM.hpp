@@ -1,14 +1,11 @@
 #pragma once
 
-#include "DIO.hpp"
+#include "../DIO.hpp"
 #include "PWM_Routes.hpp"
 
 /** @brief Hardware-PWM mit gemeinsamem Zähler je Timer und eigenen Vergleichswerten je Kanal. */
 class PwmDriver {
 public:
-  /** @brief Interrupt-Callback ohne Parameter und Rückgabewert. */
-  using Callback = void (*)();
-
   /** @brief Getrennte elektrische Polarität der zwei Pin-Ausgänge eines Paars. */
   struct PairPolarity {
     PwmPolarity main;     ///< Elektrische Polarität von CHx.
@@ -67,7 +64,7 @@ public:
   bool set(PwmRoute route, PwmStart mode = PWM.AUTO_START);
 
   /**
-   * @brief Reserviert einen Compare-Kanal ohne GPIO für onCompare().
+   * @brief Reserviert einen Compare-Kanal ohne GPIO für Task::onCompare().
    * @param timer Bereits eingerichteter TIMx.
    * @param channel Freier Compare-Kanal, etwa PWM.CH1.
    * @return true bei erfolgreicher Reservierung. false, wenn der Timer nicht eingerichtet oder der Kanal ungültig oder belegt ist.
@@ -253,38 +250,6 @@ public:
    * @return Status mit Zeitbasis, Totzeit und Laufzustand. Ein unbekannter oder nicht eingerichteter Timer liefert Nullwerte und false.
    */
   Status actual(TIM_TypeDef* timer) const;
-
-  /**
-   * @brief Registriert einen Callback an jeder natürlichen Periodengrenze.
-   * @param timer Bereits eingerichteter TIMx.
-   * @param callback Funktion mit Signatur void(). nullptr entfernt die Registrierung.
-   * @param irqPriority NVIC-Priorität 0 bis 15, mit 0 als höchster Priorität. Beim Entfernen ohne Wirkung.
-   * @return true bei Erfolg. false bei ungültigem Timer, ungültiger Priorität oder abweichender Priorität am selben IRQ-Vektor.
-   * @note Der PWM-Startup verbindet die Timer-Vektoren mit der Bibliothek.
-   */
-  bool onUpdate(TIM_TypeDef* timer, Callback callback, uint32_t irqPriority);
-
-  /**
-   * @brief Registriert einen IRQ-Callback beim Erreichen des Vergleichswerts.
-   * @param timer Bereits eingerichteter TIMx.
-   * @param channel Konfigurierter Kanal mit oder ohne Pin, beispielsweise PWM.CH4.
-   * @param callback Funktion mit Signatur void(). nullptr entfernt die Registrierung.
-   * @param irqPriority NVIC-Priorität 0 bis 15. Ereignisse desselben Vektors teilen die Priorität. Beim Entfernen ohne Wirkung.
-   * @return true bei Erfolg. false bei ungültigem Timer, Kanal oder Prioritätswert sowie bei IRQ-Prioritätskonflikten.
-   * @note Beim komplementären Paar bezieht sich der Treffer auf den internen Compare-Wert.
-   * @code{.cpp}
-   * uC.PWM.onCompare(TIM3, PWM.CH4, onLedCompare, 2);
-   * @endcode
-   */
-  bool onCompare(TIM_TypeDef* timer, PwmChannel channel, Callback callback, uint32_t irqPriority);
-
-  /**
-   * @brief Bedient PWM-Quellen eines Vektors. Die PWM-Startup-Anbindung ruft diese Methode auf.
-   * @param timer Dem Handler zugeordneter TIMx.
-   * @param vector Tatsächlich ausgelöster IRQ-Vektor, etwa TIM3_IRQn.
-   * @note Bei geteilten Vektoren alle beteiligten Timer aus demselben Handler bedienen.
-   */
-  void irq(TIM_TypeDef* timer, IRQn_Type vector);
 
 private:
   bool writeTicks(DIO_Pin pin, uint64_t compare);

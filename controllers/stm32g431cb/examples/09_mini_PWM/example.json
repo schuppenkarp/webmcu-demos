@@ -51,6 +51,14 @@
       "revision": "latest"
     },
     {
+      "id": "stm32g431cb/timer-core",
+      "revision": "latest"
+    },
+    {
+      "id": "stm32g431cb/task",
+      "revision": "latest"
+    },
+    {
       "id": "stm32g431cb/pwm",
       "revision": "latest"
     },
@@ -94,7 +102,7 @@
     },
     {
       "target": "HAL_Lib/uC/startup.s",
-      "path": "controllers/stm32g431cb/src/startup-pwm.s"
+      "path": "controllers/stm32g431cb/src/startup-timer.s"
     },
     {
       "target": "HAL_Lib/uC/startup-mini-project.inc",
