@@ -17,7 +17,7 @@ public:
   /** @brief PD-Sink mit der Spannungsfreigabe des Boards initialisieren.
    * @param maxMillivolts Hoechste erlaubte Anforderung in mV, 5000 bis 48000.
    * @return true bei gueltiger Freigabe. set() verwendet 21000 mV (SPR).
-   * @note EPR beginnt erst auf explizite Anforderung eines EPR-Festprofils.
+   * @note getModes() ermittelt bei EPR-Freigabe auch die EPR-Angebote.
    * @code{.cpp}
    * uC.USBPD.set(28000);
    * @endcode
@@ -30,7 +30,14 @@ public:
    * @return true bei vorgemerktem Auftrag. Erst getMode() nach PS_RDY meldet den Vertrag.
    */
   bool setMode(uint32_t millivolts, uint32_t milliamps, Mode mode = Fixed);
-  /** Neue Source_Capabilities aktiv anfordern. Antwort kommt in cyclic(). */
+  /** @brief Ein angebotenes Profil nach Position (1..13) waehlen.
+   * @param position Position aus getMode(position).
+   * @param millivolts Festspannung oder Sollwert innerhalb des PPS-/AVS-Bereichs.
+   * @param milliamps Betriebsstrom in mA. AVS: 100-mV- und 50-mA-Schritte, maximal 3 A.
+   * @return true bei vorgemerktem Auftrag. getMode() meldet den bestaetigten Vertrag.
+   */
+  bool setMode(uint32_t position, uint32_t millivolts, uint32_t milliamps);
+  /** SPR-/EPR-Angebote anfordern. EPR-Eintritt bei bestehendem Vertrag behaelt dessen Arbeitspunkt bei. */
   bool getModes();
   /** Im EPR-Beispiel alle 25 us aufrufen. dt in Sekunden aus der aufrufenden Task. Keine Timer/IRQs/Zeitmessung. */
   Event cyclic(float dt);
@@ -48,16 +55,19 @@ public:
   Contract getMode() const { return USBPD_LL::contract(); }
   Profile getMode(uint32_t position) const { return USBPD_LL::profile(position); }
   uint32_t getModeCount() const { return USBPD_LL::count(); }
+  /** Aendert sich, sobald neue Angebote vorliegen oder die Liste geloescht wurde. */
+  uint32_t getModeRevision() const;
   Error error() const;
   bool needsService() const { return USBPD_LL::transportBusy(); }
 private:
-  enum class Command { Modes, Mode };
-  bool queue(Command command, uint32_t mv, uint32_t ma, Mode mode);
+  enum class Command { Modes, Mode, Profile };
+  bool queue(Command command, uint32_t mv, uint32_t ma, Mode mode, uint32_t position = 0);
   Command requestedCommand = Command::Modes;
   uint32_t linkGeneration = 0, requestedGeneration = 0;
-  uint32_t requestedMv = 0, requestedMa = 0;
+  uint32_t requestedMv = 0, requestedMa = 0, requestedPosition = 0, requestedPdo = 0;
   Mode requestedMode = Fixed;
   uint32_t milliseconds = 0;
   float remainderMs = 0;
+  uint32_t modeRevision = 0;
   bool initialized = false;
 };

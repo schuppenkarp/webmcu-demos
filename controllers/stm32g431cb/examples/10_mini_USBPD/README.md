@@ -1,8 +1,13 @@
 # 10_mini_USBPD
 
-Serialmonitor auf 1 MBaud stellen. Das Board zeigt die wählbaren Arbeitspunkte
-mit ihrer Taste an. Die angezeigte Taste senden, um bei 500 mA umzuschalten.
-Bei PPS wählt das Demo die untere Spannung des angebotenen Bereichs.
+Serialmonitor auf 1 MBaud stellen. Das Board startet bei 5 V und fragt nach
+dem ersten Vertrag auch die EPR-Angebote einer geeigneten Quelle ab.
+Die Liste zeigt Festspannungen sowie die vollständigen PPS- und AVS-Bereiche.
 
-`E` fordert 28 V mit EPR an. `?` zeigt die Liste und die bestätigte Spannung.
+Die angezeigte Taste wählt das Profil bei 500 mA. Programmierbare Profile
+starten an ihrer unteren Spannung. Mit `+` und `-` ändert sich der Sollwert
+bei AVS um 100 mV und bei PPS um 20 mV. `?` fragt die Angebote erneut ab
+und zeigt den bestätigten Vertrag. Die Boardgrenze liegt bei 28 V.
+Profile oberhalb der Freigabe bleiben als gesperrt sichtbar.
+
 Task1 bedient die Auswahl mit 1 kHz. Task2 pollt USBPD und UART mit 40 kHz.

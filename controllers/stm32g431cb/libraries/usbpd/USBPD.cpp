@@ -27,6 +27,8 @@ bool USBPD::set(uint32_t maxMillivolts) {
 
 USBPD::Error USBPD::error() const { return loadControl(lastError); }
 
+uint32_t USBPD::getModeRevision() const { return loadControl(modeRevision); }
+
 bool USBPD::getModes() { return queue(Command::Modes, 0, 0, Fixed); }
 
 bool USBPD::setMode(uint32_t mv, uint32_t ma, Mode mode) {
@@ -35,7 +37,12 @@ bool USBPD::setMode(uint32_t mv, uint32_t ma, Mode mode) {
   return queue(Command::Mode, mv, ma, mode);
 }
 
-bool USBPD::queue(Command command, uint32_t mv, uint32_t ma, Mode mode) {
+bool USBPD::setMode(uint32_t position, uint32_t mv, uint32_t ma) {
+  if (mv > USBPD_LL::voltageLimit()) { storeControl(lastError, Error::Voltage); return false; }
+  return queue(Command::Profile, mv, ma, Fixed, position);
+}
+
+bool USBPD::queue(Command command, uint32_t mv, uint32_t ma, Mode mode, uint32_t position) {
   uint32_t generation = loadControl(linkGeneration);
   Status previous = loadControl(status);
   if (!initialized || !isConnected()) { storeControl(lastError, Error::Detached); return false; }
@@ -44,6 +51,11 @@ bool USBPD::queue(Command command, uint32_t mv, uint32_t ma, Mode mode) {
   }
 
   requestedCommand = command; requestedMv = mv; requestedMa = ma; requestedMode = mode;
+  requestedPosition = position;
+  if (command == Command::Profile) {
+    requestedPdo = getMode(position).raw;
+    if (!requestedPdo) { storeControl(lastError, Error::Position); return false; }
+  }
   requestedGeneration = generation;
   storeControl(lastError, Error::None);
   // Erst der fertige Auftrag wird sichtbar. Ein inzwischen geaenderter Portstatus hat Vorrang.
@@ -66,6 +78,7 @@ USBPD::Event USBPD::cyclic(float dt) {
   if (next == Event::Capabilities || count != modeCount) {
     modeCount = count;
     for (uint32_t i = 0; i < USBPD_LL::maxProfiles; ++i) modes[i] = getMode(i + 1);
+    storeControl(modeRevision, modeRevision + 1);
   }
   if (next != Event::None) event = next;
 
@@ -92,8 +105,14 @@ USBPD::Event USBPD::cyclic(float dt) {
       if (state == Status::Queued) state = isConnected() ? Status::Idle : Status::Detached;
     } else {
       bool query = requestedCommand == Command::Modes;
-      bool ok = query ? USBPD_LL::refresh() : requestedMode == Fixed ? USBPD_LL::setFixed(requestedMv, requestedMa) : USBPD_LL::setPPS(requestedMv, requestedMa);
-      Error result = ok ? Error::None : USBPD_LL::lastError();
+      const bool stale = requestedCommand == Command::Profile && getMode(requestedPosition).raw != requestedPdo;
+      bool ok = false;
+      if (query) ok = USBPD_LL::refresh();
+      else if (requestedCommand == Command::Profile) {
+        if (!stale) ok = USBPD_LL::requestProfile(requestedPosition, requestedMv, requestedMa);
+      } else if (requestedMode == Fixed) ok = USBPD_LL::setFixed(requestedMv, requestedMa);
+      else ok = USBPD_LL::setPPS(requestedMv, requestedMa);
+      Error result = stale ? Error::Position : ok ? Error::None : USBPD_LL::lastError();
       if (result == Error::Busy) state = Status::Queued;
       else {
         storeControl(lastError, result);

@@ -213,15 +213,15 @@
     },
     {
       "path": "controllers/stm32g431cb/examples/10_mini_USBPD/README.md",
-      "size": 400,
-      "sha": "bf0b291ded167e5b851f85e90ff299adf793a704",
+      "size": 673,
+      "sha": "9d7f2a69a9d1b19b4421d30b0a7040d044aa532d",
       "type": "blob",
       "mode": "100644"
     },
     {
       "path": "controllers/stm32g431cb/examples/10_mini_USBPD/main.cpp",
-      "size": 1841,
-      "sha": "ff6ff18689fe49ce7184adf408ae0eb21f29a08b",
+      "size": 2580,
+      "sha": "53af90e03b5435d7cab792dfce10e99ab37234c5",
       "type": "blob",
       "mode": "100644"
     },
@@ -479,29 +479,29 @@
     },
     {
       "path": "controllers/stm32g431cb/libraries/usbpd/USBPD.cpp",
-      "size": 4895,
-      "sha": "ec575a971dec0ac7afff2905266f3a740deeb9e3",
+      "size": 5831,
+      "sha": "8052eead0ec7f1243d0442ef13b0d8e9714c39af",
       "type": "blob",
       "mode": "100644"
     },
     {
       "path": "controllers/stm32g431cb/libraries/usbpd/USBPD.hpp",
-      "size": 2999,
-      "sha": "85f7124f3a45dfd2c69463389f8400037842dff0",
+      "size": 3719,
+      "sha": "7c64f1ebf861dcd4383b3f33ddacfced9d7071b2",
       "type": "blob",
       "mode": "100644"
     },
     {
       "path": "controllers/stm32g431cb/libraries/usbpd/USBPD_LL.cpp",
-      "size": 39367,
-      "sha": "ac7e8da687411ec9820dc6381093c61b77a44e58",
+      "size": 41252,
+      "sha": "58211555bb73c3239bcbc6a5231c229227d0c197",
       "type": "blob",
       "mode": "100644"
     },
     {
       "path": "controllers/stm32g431cb/libraries/usbpd/USBPD_LL.hpp",
-      "size": 4121,
-      "sha": "9b07322f8666c2f46a8660c8e0c848afb51c03b1",
+      "size": 4229,
+      "sha": "ae7beb83489fd330ef8043ff36e97d148f138da3",
       "type": "blob",
       "mode": "100644"
     },
@@ -585,7 +585,7 @@
     {
       "path": "webmcu-collection.json",
       "size": 102303,
-      "sha": "e111a3eb8b1c6a6638590a5d449f70bd95304a57",
+      "sha": "e9387f34854f7b1367f7be562b8f684e1783fbce",
       "type": "blob",
       "mode": "100644"
     }

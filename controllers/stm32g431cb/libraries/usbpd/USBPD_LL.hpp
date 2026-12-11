@@ -18,13 +18,13 @@ extern Diagnostics diagnostic;
 
 
 // Betriebsdaten
-enum class Kind { Fixed, Battery, Variable, PPS, Other };
+enum class Kind { Fixed, Battery, Variable, PPS, Other, AVS };
 
 struct Profile {
     Kind kind;
     uint32_t minMv; ///< Untere Spannungsgrenze; bei Festspannung gleich maxMv.
     uint32_t maxMv;
-    uint32_t maxMa; ///< Bei Battery-PDOs steht die Leistung im Rohwert.
+    uint32_t maxMa; ///< Bei AVS maximaler Strom an minMv. Das PDP in Watt steht in raw[7:0].
     uint32_t raw;   ///< Unverändertes 32-Bit-PDO der Quelle.
 };
 
@@ -33,6 +33,7 @@ struct Contract {
     uint32_t mv;
     uint32_t ma;
     bool pps;
+    bool avs;
 };
 
 enum class Event {
@@ -68,6 +69,7 @@ uint32_t activeCC();                ///< 0 getrennt, 1 für CC1, 2 für CC2.
 uint32_t count();                   ///< Anzahl empfangener PDOs, 0..13.
 Profile profile(uint32_t position); ///< Ungültige Position ergibt Other und Nullwerte.
 bool refresh();                     ///< Neue Liste anfordern und gültigen Sollwert übernehmen.
+bool requestProfile(uint32_t position, uint32_t mv, uint32_t ma);
 bool requestFixed(uint32_t position, uint32_t ma);
 bool requestPPS(uint32_t position, uint32_t mv, uint32_t ma);
 

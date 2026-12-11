@@ -247,6 +247,7 @@ enum class EprStep { Spr, EnterAck, EnterResult, SourceCaps, Active, Exit };
 struct EprSession {
     EprStep step;
     uint32_t targetMv, targetMa, since, keepAliveSince;
+    bool keepModeList;
     uint32_t received, length;
     uint8_t bytes[4 * maxProfiles];
 };
@@ -390,6 +391,13 @@ void start(uint32_t msg, uint32_t n, uint32_t data, uint32_t second = 0) {
     transmit();
 }
 
+void enterEpr(uint32_t mv, uint32_t ma) {
+    epr.step = EprStep::EnterAck;
+    epr.since = nowMs;
+    const uint32_t watts = (mv * ma + 999999) / 1000000;
+    start(eprMode, 1, (1u << 24) | (watts << 16));
+}
+
 void hardReset() {
     UCPD::hardReset();
     clearLink();
@@ -524,6 +532,7 @@ Event receiveEprCaps(uint32_t words) {
     negotiation.enter(States::Idle, nowMs);
     const bool requested = epr.targetMv != 0;
     bool ok = requested ? setFixed(epr.targetMv, epr.targetMa) :
+              active.avs ? requestProfile(active.position, active.mv, active.ma) :
               active.pps ? setPPS(active.mv, active.ma) : setFixed(active.mv, active.ma);
     epr.targetMv = 0;
     if (!ok) {
@@ -632,13 +641,14 @@ Event handleAcknowledgedFrame() {
         } else negotiation.enter(States::AwaitPowerReady, nowMs);
     } else if (!n && msg == ready && negotiation.S == States::AwaitPowerReady) {
         active           = pending;
-        const uint32_t word = active.mv | ((active.ma / 10) << 16) | (active.position << 26) | (uint32_t(active.pps) << 31);
+        const uint32_t word = active.mv | ((active.ma / 10) << 16) | (active.position << 26) |
+                              (uint32_t(active.avs) << 30) | (uint32_t(active.pps) << 31);
         epr.keepAliveSince = nowMs;
         __atomic_store_n(&confirmedMode, word, __ATOMIC_RELAXED);
         pending          = {};
         ppsRefreshBaseMs = nowMs;
         negotiation.enter(States::Idle, nowMs);
-        if (inEpr() && !active.pps && active.mv <= 20000) {
+        if (inEpr() && !epr.keepModeList && !active.pps && !active.avs && active.mv <= 20000) {
             epr.step = EprStep::Exit;
             start(eprMode, 1, 5u << 24);
         }
@@ -788,7 +798,7 @@ uint32_t count() {
 
 Contract contract() {
     const uint32_t word = __atomic_load_n(&confirmedMode, __ATOMIC_RELAXED);
-    return {(word >> 26) & 15u, word & 0xffffu, ((word >> 16) & 0x3ffu) * 10u, (word >> 31) != 0};
+    return {(word >> 26) & 15u, word & 0xffffu, ((word >> 16) & 0x3ffu) * 10u, (word >> 31) != 0, (word & (1u << 30)) != 0};
 }
 
 EprSupport sourceEprSupport() {
@@ -818,6 +828,15 @@ Profile profile(uint32_t position) {
         default:
             if (((p >> 28) & 3) == 0)
                 return {Kind::PPS, ((p >> 8) & 255) * 100, ((p >> 17) & 255) * 100, (p & 127) * 50, p};
+            if (position > 7 && (p >> 28) == 13) {
+                const uint32_t minMv = ((p >> 8) & 255) * 100;
+                const uint32_t maxMv = ((p >> 17) & 511) * 100;
+                const uint32_t microwatts = (p & 255) * 1000000;
+                if (minMv >= 15000 && minMv <= maxMv && maxMv <= 48000 && microwatts) {
+                    const uint32_t ma = (microwatts / minMv / 50) * 50;
+                    return {Kind::AVS, minMv, maxMv, ma < 5000 ? ma : 5000, p};
+                }
+            }
             return {Kind::Other, 0, 0, 0, p};
     }
 }
@@ -834,7 +853,7 @@ bool requestFixed(uint32_t position, uint32_t ma) {
     if (!ma || ma % 10 || ma > p.maxMa || ma > sinkLimitMa)
         return fail(Error::Current);
     // Festspannungs-RDO: Betriebsstrom und Maximalstrom in Einheiten von 10 mA.
-    pending = {position, p.maxMv, ma, false};
+    pending = {position, p.maxMv, ma, false, false};
     uint32_t rdo = (position << 28) | noUsbSuspend | ((ma / 10) << 10) | (ma / 10);
     if (maxMv >= 28000 && pdRevision >= 2) rdo |= eprCapable;
     if (inEpr()) start(eprRequest, 2, rdo, p.raw);
@@ -853,11 +872,27 @@ bool requestPPS(uint32_t position, uint32_t mv, uint32_t ma) {
     if (!ma || ma % 50 || ma > p.maxMa || ma > sinkLimitMa)
         return fail(Error::Current);
     // PPS-RDO: Spannung in Einheiten von 20 mV, Strom in Einheiten von 50 mA.
-    pending = {position, mv, ma, true};
+    pending = {position, mv, ma, true, false};
     uint32_t rdo = (position << 28) | noUsbSuspend | ((mv / 20) << 9) | (ma / 50);
     if (maxMv >= 28000) rdo |= eprCapable;
     if (inEpr()) start(eprRequest, 2, rdo, p.raw);
     else start(request, 1, rdo);
+    return true;
+}
+
+bool requestProfile(uint32_t position, uint32_t mv, uint32_t ma) {
+    if (!validPosition(position)) return false;
+    const Profile p = profile(position);
+    if (p.kind == Kind::Fixed)
+        return mv == p.minMv ? requestFixed(position, ma) : fail(Error::Voltage);
+    if (p.kind == Kind::PPS) return requestPPS(position, mv, ma);
+    if (p.kind != Kind::AVS || !inEpr()) return fail(Error::ProfileType);
+    if (mv < p.minMv || mv > p.maxMv || mv > maxMv || mv % 100) return fail(Error::Voltage);
+    if (!ma || ma % 50 || ma > sinkLimitMa || mv * ma > (p.raw & 255) * 1000000u)
+        return fail(Error::Current);
+    pending = {position, mv, ma, false, true};
+    const uint32_t rdo = (position << 28) | noUsbSuspend | eprCapable | ((mv / 25) << 9) | (ma / 50);
+    start(eprRequest, 2, rdo, p.raw);
     return true;
 }
 
@@ -874,9 +909,8 @@ bool selectVoltage(Kind kind, uint32_t mv, uint32_t ma) {
     if (kind == Kind::Fixed && mv > 20000 && epr.step == EprStep::Spr) {
         if (!active.position || pdRevision < 2 || sourceEprSupport() != EprSupport::Supported)
             return fail(Error::ProfileType);
-        epr.step = EprStep::EnterAck; epr.targetMv = mv; epr.targetMa = ma; epr.since = nowMs;
-        const uint32_t watts = (mv * ma + 999999) / 1000000;
-        start(eprMode, 1, (1u << 24) | (watts << 16));
+        epr.targetMv = mv; epr.targetMa = ma;
+        enterEpr(mv, ma);
         return true;
     }
     Error reason = Error::ProfileType;
@@ -913,7 +947,10 @@ bool refresh() {
         return false;
     lastQueryMs = nowMs;
     if (inEpr()) start(extControl, 1, 0x00018002u); // EPR_Get_Source_Cap
-    else start(getCaps, 0, 0);
+    else if (active.position && maxMv >= 28000 && pdRevision >= 2 && sourceEprSupport() == EprSupport::Supported) {
+        epr.keepModeList = true;
+        enterEpr(active.mv, active.ma);
+    } else start(getCaps, 0, 0);
     return true;
 }
 
