@@ -166,7 +166,7 @@
     {
       "target": "main.cpp",
       "path": "controllers/stm32g431cb/examples/10_mini_USBPD/main.cpp",
-      "sha256": "3db5fdaae275d6ca8c4b330d704fe12f57279abf53c85353f1f7ca9961128a6d"
+      "sha256": "b00472980b9dd4c7f7eb3dd3fcc8d8365f379dd1d519991b018a5853f5a40142"
     },
     {
       "target": "README.md",

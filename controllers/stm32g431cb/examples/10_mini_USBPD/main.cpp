@@ -35,7 +35,6 @@ void Task1(float, bool Reset) {
 void Task2(float dt, bool Reset) {
   if (Reset) return;
   uC.USBPD.cyclic(dt);
-  if (uC.USBPD.needsService()) return;
   uC.UART.read (USART3, UART_RXdata);
   uC.UART.write(USART3, UART_TXdata);
 }
