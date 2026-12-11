@@ -2073,12 +2073,12 @@
         {
           "target": "main.cpp",
           "path": "controllers/stm32g431cb/examples/10_mini_USBPD/main.cpp",
-          "sha256": "66f8e7e6a129457b558de2b81fc096990423dc9f1671379928b06b7c1c247956"
+          "sha256": "182e1318310188f52c0a65c1d8df056fe66ab1291ae4d59bc08c72a1571ac417"
         },
         {
           "target": "README.md",
           "path": "controllers/stm32g431cb/examples/10_mini_USBPD/README.md",
-          "sha256": "f41368f2e12ed6e26be3758e18521c3253fb4413e18c307c584673cddb9ecce4"
+          "sha256": "3a2a2a5e4d3b29d3f4305ba7176727b7bc979468928df9df66097102658f8374"
         },
         {
           "target": "Vendor/CMSIS-LICENSE.txt",
@@ -2206,7 +2206,7 @@
           "sha256": "094e9c004c6483c52ad0cc7a4e8f92af36aca04c8600c99f815f368da47f9221"
         }
       ],
-      "sha256": "ce51c2887dd46f2116c7bbc42499c705db769b9e62363ca54d5790976772358f"
+      "sha256": "f01dd35f189078ed4020f6014cada0b958e8659420d8b28e14824364bf1d2fd7"
     }
   ]
 }

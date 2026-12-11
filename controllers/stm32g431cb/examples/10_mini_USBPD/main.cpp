@@ -12,6 +12,7 @@ constexpr uint32_t boardLimitMv = 28000;
 void Task1(float, bool Reset) {
   static bool abgefragt;
   static uint32_t letzteListe;
+  static USBPD::Contract zuletztGemeldet;
   if (Reset || UART_TXdata.GetDataCount()) return;
 
   char taste = 0;
@@ -22,6 +23,10 @@ void Task1(float, bool Reset) {
 
   const auto revision = uC.USBPD.getModeRevision();
   const bool liste = revision != letzteListe || taste == '?';
+  if (aktiv.position != zuletztGemeldet.position || aktiv.mv != zuletztGemeldet.mv) {
+    if (aktiv.position && !liste) UART_TXdata.format("Aktiv: Profil {0}, {1} mV\r\n", aktiv.position, aktiv.mv);
+    zuletztGemeldet = aktiv;
+  }
   if (!liste && !taste) return;
   letzteListe = revision;
 

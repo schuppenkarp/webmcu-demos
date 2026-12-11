@@ -213,15 +213,15 @@
     },
     {
       "path": "controllers/stm32g431cb/examples/10_mini_USBPD/README.md",
-      "size": 673,
-      "sha": "9d7f2a69a9d1b19b4421d30b0a7040d044aa532d",
+      "size": 799,
+      "sha": "0e3fe85605baf259b8119839601a407b2e323d40",
       "type": "blob",
       "mode": "100644"
     },
     {
       "path": "controllers/stm32g431cb/examples/10_mini_USBPD/main.cpp",
-      "size": 2580,
-      "sha": "53af90e03b5435d7cab792dfce10e99ab37234c5",
+      "size": 2854,
+      "sha": "5dfeeac169dd2506e46df383ac7da379fc3adfcd",
       "type": "blob",
       "mode": "100644"
     },
@@ -585,7 +585,7 @@
     {
       "path": "webmcu-collection.json",
       "size": 102303,
-      "sha": "e9387f34854f7b1367f7be562b8f684e1783fbce",
+      "sha": "a6d82a170b69dc2bef81373dd4f90c1fd7277db5",
       "type": "blob",
       "mode": "100644"
     }
