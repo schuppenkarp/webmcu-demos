@@ -4,64 +4,32 @@
 
 using namespace Units;
 
-StringBuffer<128>  UART_RXdata;
-StringBuffer<1024> UART_TXdata;
-
-void printModes() {
-  const uint32_t count = uC.USBPD.getModeCount();
-  if (!count) {
-    UART_TXdata.print("Keine PD-Angebote.\r\n");
-    return;
-  }
-  UART_TXdata.print("Angebote (mV / mA):\r\n");
-  for (uint32_t n = 1; n <= count; ++n) {
-    const auto p = uC.USBPD.getMode(n);
-    if (!p.raw) continue;
-    if (p.kind == USBPD::Kind::Fixed) UART_TXdata.format("  Fixed {0} / {1}\r\n", p.minMv, p.maxMa);
-    else if (p.kind == USBPD::Kind::PPS) UART_TXdata.format("  PPS {0}..{1} / {2}\r\n", p.minMv, p.maxMv, p.maxMa);
-    else UART_TXdata.format("  Profil {0}: nicht waehlbar\r\n", n);
-  }
-  if (count <= 7 && (uC.USBPD.getMode(1).raw & (1u << 23)))
-    UART_TXdata.print("  EPR: 28000 eingeben, um 28 V anzufragen.\r\n");
-  UART_TXdata.print("Wahl bei 500 mA: mV fuer Fixed, P mV fuer PPS, ? fuer Liste.\r\n");
-}
+RingBuffer<char, 32> UART_RXdata;
+StringBuffer<512>    UART_TXdata;
 
 void Task1(float, bool Reset) {
-  static uint32_t      shownCount;
-  static USBPD::Status lastStatus;
+  static uint32_t letzteAnzahl;
+  const uint32_t anzahl = uC.USBPD.getModeCount();
+  char taste = 0;
   if (Reset || UART_TXdata.GetDataCount()) return;
+  if (!UART_RXdata.pop(&taste) && anzahl == letzteAnzahl) return;
+  const bool liste = anzahl != letzteAnzahl || taste == '?';
+  letzteAnzahl = anzahl;
 
-  const auto count = uC.USBPD.getModeCount();
-  if (count != shownCount) {
-    shownCount = count;
-    printModes();
-  }
-  const auto status = uC.USBPD.status;
-  if (status != lastStatus) {
-    lastStatus = status;
-    if (status == USBPD::Status::Ready) {
-      const auto mode = uC.USBPD.getMode();
-      UART_TXdata.format("Aktiv: Profil {0}, {1} mV / {2} mA\r\n", mode.position, mode.mv, mode.ma);
-    } else if (status == USBPD::Status::Rejected || status == USBPD::Status::Timeout)
-      UART_TXdata.print("Anforderung fehlgeschlagen.\r\n");
-  }
+  for (uint32_t nr = 1; nr <= anzahl; ++nr) {
+    const auto p = uC.USBPD.getMode(nr);
+    const bool pps = p.kind == USBPD::Kind::PPS;
+    if ((!pps && p.kind != USBPD::Kind::Fixed) || p.minMv > 28000 || p.maxMa < 500) continue;
 
-  char line[32];
-  const auto result = UART_RXdata.readLine(line);
-  if (result == TextParser::Result::Incomplete) return;
-  if (result == TextParser::Result::NoSpace) {
-    UART_RXdata.discardLine();
-    UART_TXdata.print("Eingabe zu lang.\r\n");
-    return;
+    const char wahl = "0123456789ABCD"[nr];
+    if (liste) UART_TXdata.format("{0} = {1} {2} mV\r\n", wahl, pps ? "PPS" : "Fixed", p.minMv);
+    if (taste == wahl) uC.USBPD.setMode(p.minMv, 500, pps ? USBPD::PPS : USBPD::Fixed);
   }
-  if (line[0] == '?' && !line[1]) { printModes(); return; }
-
-  uint32_t mv;
-  const bool pps = line[0] == 'P' || line[0] == 'p';
-  if (TextParser::scan(line + (pps ? 1 : 0), " %u", mv) != TextParser::Result::Ok)
-    UART_TXdata.print("Beispiel: 5000 oder P 8400.\r\n");
-  else if (!uC.USBPD.setMode(mv, 500, pps ? USBPD::PPS : USBPD::Fixed))
-    UART_TXdata.print("Auftrag abgelehnt. Boardgrenze 28000 mV.\r\n");
+  if (taste == 'E') uC.USBPD.setMode(28000, 500);
+  if (liste) {
+    UART_TXdata.print("E = 28 V EPR anfragen, ? = Liste\r\n");
+    UART_TXdata.format("Aktiv: {0} mV\r\n", uC.USBPD.getMode().mv);
+  }
 }
 
 void Task2(float dt, bool Reset) {
