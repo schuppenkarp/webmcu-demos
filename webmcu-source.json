@@ -212,6 +212,20 @@
       "mode": "100644"
     },
     {
+      "path": "controllers/stm32g431cb/examples/10_mini_USBPD/README.md",
+      "size": 885,
+      "sha": "06929878945ccc1cd9baba7d1553db15e90c1c06",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/examples/10_mini_USBPD/main.cpp",
+      "size": 3080,
+      "sha": "fc68acb98728573d8b690a44979e6068f9e10f52",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
       "path": "controllers/stm32g431cb/includes/CMSIS-LICENSE.txt",
       "size": 11357,
       "sha": "8dada3edaf50dbc082c9a125058f25def75e625a",
@@ -338,6 +352,13 @@
       "mode": "100644"
     },
     {
+      "path": "controllers/stm32g431cb/libraries/controller/task-uart-usbpd/STM32G431CBU.hpp",
+      "size": 282,
+      "sha": "4cf48f5dac4c53713e0cca830a81e569f818dc00",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
       "path": "controllers/stm32g431cb/libraries/controller/task-uart/README.md",
       "size": 338,
       "sha": "f491ecdad32708e4ebd0437330e1a8c6a9741b43",
@@ -457,6 +478,34 @@
       "mode": "100644"
     },
     {
+      "path": "controllers/stm32g431cb/libraries/usbpd/USBPD.cpp",
+      "size": 4895,
+      "sha": "ec575a971dec0ac7afff2905266f3a740deeb9e3",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/libraries/usbpd/USBPD.hpp",
+      "size": 2999,
+      "sha": "85f7124f3a45dfd2c69463389f8400037842dff0",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/libraries/usbpd/USBPD_LL.cpp",
+      "size": 39367,
+      "sha": "ac7e8da687411ec9820dc6381093c61b77a44e58",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "controllers/stm32g431cb/libraries/usbpd/USBPD_LL.hpp",
+      "size": 4121,
+      "sha": "9b07322f8666c2f46a8660c8e0c848afb51c03b1",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
       "path": "controllers/stm32g431cb/linker/stm32g431cb-mini-project.ld",
       "size": 1236,
       "sha": "f03d2ef22f498ff4502366122d12afeb1253e131",
@@ -507,8 +556,8 @@
     },
     {
       "path": "libraries/packages.json",
-      "size": 3349,
-      "sha": "ceab90a72a4f3fa5a06dd8ba8918a593744526b6",
+      "size": 3669,
+      "sha": "0e1244d9a1eb979b049554daec00daaccac44675",
       "type": "blob",
       "mode": "100644"
     },
@@ -535,8 +584,8 @@
     },
     {
       "path": "webmcu-collection.json",
-      "size": 89466,
-      "sha": "ed01617d4f1865e3d1e534041dc376b61bfb376f",
+      "size": 102303,
+      "sha": "7f8905069ab5ccbf0e0a68246ec26896f62da5d2",
       "type": "blob",
       "mode": "100644"
     }

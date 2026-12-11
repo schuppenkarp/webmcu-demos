@@ -1893,6 +1893,320 @@
         }
       ],
       "sha256": "bae723593fba11a38a375597652394e1b385ee3b9f13c1cb54331a134181cf64"
+    },
+    {
+      "id": "10_mini_usbpd",
+      "name": "10_mini_USBPD",
+      "description": "Power-Delivery-Angebote anzeigen und den Arbeitspunkt per UART wählen. Task1 mit 1 kHz, USBPD- und UART-Polling mit 40 kHz.",
+      "controller": "STM32G431CB",
+      "format": "files",
+      "project": {
+        "name": "10_mini_USBPD",
+        "active": "main.cpp",
+        "config": {
+          "programmer": "stlink",
+          "controller": "STM32G431CB",
+          "cpu": "cortex-m4",
+          "fpu": "fpv4-sp-d16",
+          "flashBase": 134217728,
+          "flashKiB": 128,
+          "ramBase": 536870912,
+          "ramKiB": 22,
+          "linkerScript": "HAL_Lib/uC/stm32g431cb.ld",
+          "compilerOptions": [],
+          "cOptions": [],
+          "cppOptions": [],
+          "linkerOptions": [],
+          "defines": [],
+          "includePaths": [],
+          "cStandard": "c17",
+          "standard": "c++17",
+          "optimization": "z",
+          "lto": "full",
+          "omitDebugInfo": false
+        },
+        "watches": [],
+        "folders": [
+          "HAL_Lib",
+          "HAL_Lib/board",
+          "HAL_Lib/uC",
+          "Vendor",
+          "libraries",
+          "libraries/buffers",
+          "libraries/text",
+          "libraries/units"
+        ]
+      },
+      "libraries": [
+        {
+          "id": "stm32g431cb/gpio",
+          "revision": "latest",
+          "sha256": "011f367e5f466e63ca99219ebd89d7d0f806c074c7c03bc32193aebad831cf39"
+        },
+        {
+          "id": "stm32g431cb/clock",
+          "revision": "latest",
+          "sha256": "57953941a62378839b1469c49e3301a71a38c43dbc1f1351b10e99ee1d400401"
+        },
+        {
+          "id": "stm32g431cb/timer-core",
+          "revision": "latest",
+          "sha256": "3c4aeff9366c836709215219e206e9187c4dc2cc3c8fd823b5f05b95e74f8265"
+        },
+        {
+          "id": "stm32g431cb/task",
+          "revision": "latest",
+          "sha256": "ff61c2cf6b8c91954958035e757165b12429b569ad54137d45db8e79ff249a77"
+        },
+        {
+          "id": "stm32g431cb/uart",
+          "revision": "latest",
+          "sha256": "d7bfcf0ba9412f99e201c02711ef97a278b46c4a6bc1ebaa3fef2ff20486978f"
+        },
+        {
+          "id": "stm32g431cb/usbpd",
+          "revision": "latest",
+          "sha256": "0c3c9ed1ac205ea3a5344814b3cc425613a16fe13c4ce2a9a5a20bec6e5fc0dd"
+        },
+        {
+          "id": "general/ring-buffer",
+          "revision": "latest",
+          "sha256": "96d60af26a390e1bec498bacee807be4c8844fc15f8e376180bc6f296b1eb91f"
+        },
+        {
+          "id": "general/string-buffer",
+          "revision": "latest",
+          "sha256": "0bd514c41c1a1f9994e079162eb125eb31da110726da846a124ba335b95c310f"
+        },
+        {
+          "id": "general/units",
+          "revision": "latest",
+          "sha256": "585f735470a3adf6434b830828362f29b2f08ae7101b20511b9a29ced282d799"
+        },
+        {
+          "id": "general/text-formatter",
+          "revision": "latest",
+          "sha256": "53583faaf1855a4fdeb6039fdedbdd8ce96f298da479551bbb0f550f20e8375f"
+        },
+        {
+          "id": "general/text-parser",
+          "revision": "latest",
+          "sha256": "3e40f7b15b06b151104f366b5ac021fe8bd65776b5f845c4f64aa52c4754157a"
+        }
+      ],
+      "files": [
+        {
+          "target": "HAL_Lib/HAL.hpp",
+          "path": "controllers/stm32g431cb/libraries/controller/HAL.hpp",
+          "sha256": "1bf16accbb0f1cf36a687e5f336aa0900ade864a15dfa5ffe7a5735ee50c13f2"
+        },
+        {
+          "target": "Vendor/cmsis_compiler.h",
+          "path": "controllers/stm32g431cb/includes/cmsis_compiler.h",
+          "sha256": "b51963d271c1571ca3463654c76aa7ea50c4eac5d0a2710df10414ac64d9e0f8"
+        },
+        {
+          "target": "Vendor/cmsis_gcc.h",
+          "path": "controllers/stm32g431cb/includes/cmsis_gcc.h",
+          "sha256": "43bfd1fe69fbbc2ca70aaf7d43cc3e20f16e0c7f66e1bdef9b51af6dc14b2617"
+        },
+        {
+          "target": "Vendor/cmsis_version.h",
+          "path": "controllers/stm32g431cb/includes/cmsis_version.h",
+          "sha256": "184c19fd3ee73632edf35a0b4d49cd48be75fbf49e6ccb19d9db05fa83bea4b3"
+        },
+        {
+          "target": "Vendor/core_cm4.h",
+          "path": "controllers/stm32g431cb/includes/core_cm4.h",
+          "sha256": "f5b63d52dd1557b15ca414cb59c264f595a7b5669db2a5878dffe22f4caedc8c"
+        },
+        {
+          "target": "Vendor/mpu_armv7.h",
+          "path": "controllers/stm32g431cb/includes/mpu_armv7.h",
+          "sha256": "29206b52ee02290ed6f5a5415ebd4187de802cf176d9b3cb844390d8e5571372"
+        },
+        {
+          "target": "Vendor/stm32g431xx.h",
+          "path": "controllers/stm32g431cb/includes/stm32g431xx.h",
+          "sha256": "24e2bc3be8a04bb5f2f46e43f52ea9ceeeb003cd8d7b7f38c0f62905d43f1411"
+        },
+        {
+          "target": "Vendor/system_stm32g4xx.h",
+          "path": "controllers/stm32g431cb/includes/system_stm32g4xx.h",
+          "sha256": "36304c07e9cee84064015ebd7ae517af6f466c466c1bbf5e342c57a296601db2"
+        },
+        {
+          "target": "HAL_Lib/README.md",
+          "path": "controllers/stm32g431cb/libraries/controller/task-uart/README.md",
+          "sha256": "ca7543f1cec90b18140b4a333d043c0ef571cc8d01bc6013a3eb1fb158c9f735"
+        },
+        {
+          "target": "HAL_Lib/uC/startup.s",
+          "path": "controllers/stm32g431cb/src/startup-timer.s",
+          "sha256": "536592cf4d388d1a881df98cb61cdc9b2daf06d51248d10d634e9a72f7440ee1"
+        },
+        {
+          "target": "HAL_Lib/uC/startup-mini-project.inc",
+          "path": "controllers/stm32g431cb/src/startup-mini-project.s",
+          "sha256": "fd90d6d8ab4947b56b08e71fae1936af2cfd0f094479d1f54b39b17bf9cd7765"
+        },
+        {
+          "target": "HAL_Lib/uC/stm32g431cb.ld",
+          "path": "controllers/stm32g431cb/linker/stm32g431cb-mini-project.ld",
+          "sha256": "ed9cb59ab0a8795af570f8ee2a8b47e700e89fb498c6bcf306a83c167649ac2f"
+        },
+        {
+          "target": "HAL_Lib/uC/STM32G431CBU.cpp",
+          "path": "controllers/stm32g431cb/libraries/controller/STM32G431CBU.cpp",
+          "sha256": "336e3e66ab99a3a8b06dfbad1cbd06e59f20a1823a7c236ac8bf5cc1d8ebffb9"
+        },
+        {
+          "target": "HAL_Lib/uC/STM32G431CBU.hpp",
+          "path": "controllers/stm32g431cb/libraries/controller/task-uart-usbpd/STM32G431CBU.hpp",
+          "sha256": "926776af79746f02f5b704bb46665813fdf7232f827d9e9465f834e4a49dbd9c"
+        },
+        {
+          "target": "libraries/README.md",
+          "path": "libraries/README.md",
+          "sha256": "96cbad75c7342d1b6d153526d1118858f5e4bcd64a7ed07242787f39afcd0b2d"
+        },
+        {
+          "target": "main.cpp",
+          "path": "controllers/stm32g431cb/examples/10_mini_USBPD/main.cpp",
+          "sha256": "84511ffecdc48dcc516af9386501e779a54cd6eaf06fb422817d53c275f1cf5e"
+        },
+        {
+          "target": "README.md",
+          "path": "controllers/stm32g431cb/examples/10_mini_USBPD/README.md",
+          "sha256": "6a5575e8cf2b48039da53c933c507a7fc33ab8e53b2218c45a52597f77aabc8f"
+        },
+        {
+          "target": "Vendor/CMSIS-LICENSE.txt",
+          "path": "controllers/stm32g431cb/includes/CMSIS-LICENSE.txt",
+          "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+        },
+        {
+          "target": "Vendor/ST-LICENSE.md",
+          "path": "controllers/stm32g431cb/includes/ST-LICENSE.md",
+          "sha256": "44fd163ed2e04fe99f519f1093c2c39b21d9cc9371071de902ff0c2c8c3c57dc"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/gpio/DI.cpp",
+          "target": "HAL_Lib/uC/DI.cpp",
+          "sha256": "08b5d67eb93105964c5dd96809eee61a86a6ef410b1f3aa96bf73327e49b407d"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/gpio/DI.hpp",
+          "target": "HAL_Lib/uC/DI.hpp",
+          "sha256": "f4dd132f4539bfab547e0bd6d419cad4b51debcb842a78bf0c247a8a718f33f6"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/gpio/DIO.hpp",
+          "target": "HAL_Lib/uC/DIO.hpp",
+          "sha256": "968e3ddd10d689bcddadf357a09baac501bd0cff0594ed83b921dd9473f71918"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/gpio/DO.cpp",
+          "target": "HAL_Lib/uC/DO.cpp",
+          "sha256": "3208312c1c8b0fe43b3e3786ec2325ff913bb309bc228e9d06fa1551fef21886"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/gpio/DO.hpp",
+          "target": "HAL_Lib/uC/DO.hpp",
+          "sha256": "5a01f5e7ea3d4222c6084e7de0f58a20cc1b8e3a1efa17f70490e10112c70858"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/clock/Clock.cpp",
+          "target": "HAL_Lib/uC/Clock.cpp",
+          "sha256": "5923344deb778033d18483bbb03376e2e92951a42737c4da5c6edfbf79e66dd5"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/clock/Clock.hpp",
+          "target": "HAL_Lib/uC/Clock.hpp",
+          "sha256": "ea875aa96ee2c9dd6f24b320d2beed5b68df64034d418c4c3a6e0a4e243e16ae"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/timer/core/TimerChannel.hpp",
+          "target": "HAL_Lib/uC/timer/TimerChannel.hpp",
+          "sha256": "c7f42d18025688d4d5ba9791dbb0d86a05ae54a9f7ff6210c88f5ce4d8e8aa3e"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/timer/core/TimerCore.cpp",
+          "target": "HAL_Lib/uC/timer/TimerCore.cpp",
+          "sha256": "59800b2244dbfafd28a139768a832b007db1ee82f064f31451970447ebc3fa62"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/timer/core/TimerCore.hpp",
+          "target": "HAL_Lib/uC/timer/TimerCore.hpp",
+          "sha256": "ca1f8d6573669916a5bb9e67ec0a20905537981ac8f3981df379f786b899e083"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/timer/task/Task.cpp",
+          "target": "HAL_Lib/uC/timer/Task.cpp",
+          "sha256": "9302da1a5a32d96f95dfd165d5567892d4cea820c7f8fba19defc443c33f8e25"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/timer/task/Task.hpp",
+          "target": "HAL_Lib/uC/timer/Task.hpp",
+          "sha256": "f2a873ca8b4e6ebee1b4df97d24c531d62ec45d8b3b821ac04543cc02be08297"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/uart/UART.cpp",
+          "target": "HAL_Lib/uC/UART.cpp",
+          "sha256": "1d79ea04ce79fd43bf8da066a08ec3dbd3429b6a1bd30825e8b09e0c4ea7ca5b"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/uart/UART.hpp",
+          "target": "HAL_Lib/uC/UART.hpp",
+          "sha256": "e124b148d950df528312032079214f838b0d76d487820b4fbfa127f6fa2baa84"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/usbpd/USBPD.cpp",
+          "target": "HAL_Lib/uC/USBPD.cpp",
+          "sha256": "ff228868635886417641da264e5b5b34a42b8e54aae167339fd9d4ce4d41031c"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/usbpd/USBPD.hpp",
+          "target": "HAL_Lib/uC/USBPD.hpp",
+          "sha256": "4b411f1ae2fffee7b0b7e7041d0f9d620b0a5854f031bcd6022329272cfc0c47"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/usbpd/USBPD_LL.cpp",
+          "target": "HAL_Lib/uC/USBPD_LL.cpp",
+          "sha256": "13cd0e49facddd6bc74070a342fbc56f984261c65d169a0bfbbe9c4d74283803"
+        },
+        {
+          "path": "controllers/stm32g431cb/libraries/usbpd/USBPD_LL.hpp",
+          "target": "HAL_Lib/uC/USBPD_LL.hpp",
+          "sha256": "f9f585ad9b698877f9d4fd2e1b58c0429502dc390006ce95533f4e106915b686"
+        },
+        {
+          "path": "libraries/buffers/ring-buffer/Ring_Buffer.h",
+          "target": "libraries/buffers/Ring_Buffer.h",
+          "sha256": "cadff94c50c9ad8c5d86ad7acd83ced64ab6e08f4e2605a7fa97d1d67a7bca6d"
+        },
+        {
+          "path": "libraries/buffers/string-buffer/StringBuffer.h",
+          "target": "libraries/buffers/StringBuffer.h",
+          "sha256": "acb13044c0f97c0d767d3c716e778642b26eb2e58be7194fc0f411693a073d9f"
+        },
+        {
+          "path": "libraries/units/Units.hpp",
+          "target": "libraries/units/Units.hpp",
+          "sha256": "8bb1de1745b249c491ae60a763cf316aa556e9e5a35ebb8b83fcd57b2b1de7fb"
+        },
+        {
+          "path": "libraries/text/text-formatter/TextFormatter.h",
+          "target": "libraries/text/TextFormatter.h",
+          "sha256": "c27b4cd0a88b4aed2ac4c1a0e982783531b1462f1a2888fef3e842697a7dac1b"
+        },
+        {
+          "path": "libraries/text/text-parser/TextParser.h",
+          "target": "libraries/text/TextParser.h",
+          "sha256": "094e9c004c6483c52ad0cc7a4e8f92af36aca04c8600c99f815f368da47f9221"
+        }
+      ],
+      "sha256": "06a03ac92ab1997108683689d8beeebbf981a8ed1353c33e6e46280f74a7de73"
     }
   ]
 }

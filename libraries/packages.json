@@ -36,6 +36,14 @@
     "path": "controllers/stm32g431cb/libraries/uart",
     "target": "HAL_Lib/uC"
   },
+  "stm32g431cb/usbpd": {
+    "name": "USB Power Delivery",
+    "description": "USB-PD-Sink mit SPR Fixed, PPS und EPR Fixed bis zur konfigurierten Boardgrenze.",
+    "controller": "STM32G431CB",
+    "requires": ["stm32g431cb/gpio"],
+    "path": "controllers/stm32g431cb/libraries/usbpd",
+    "target": "HAL_Lib/uC"
+  },
   "stm32g431cb/can": {
     "name": "CAN",
     "description": "Classic CAN über FDCAN1 mit Polling.",
