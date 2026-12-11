@@ -128,6 +128,7 @@ bool UART::set(USART_TypeDef* uart,
     gpio->OTYPER &= ~(1u << pin.pinNumber); // UART uses push-pull.
     gpio->OSPEEDR = (gpio->OSPEEDR & ~(3u << shift)) | (3u << shift);
     gpio->MODER = (gpio->MODER & ~(3u << shift)) | (2u << shift);
+    (void)gpio->MODER;
   }
   uart->ICR = USART_ICR_PECF | USART_ICR_FECF | USART_ICR_NECF | USART_ICR_ORECF | USART_ICR_IDLECF;
   uart->CR1 = USART_CR1_FIFOEN | USART_CR1_UE | USART_CR1_TE | USART_CR1_RE;

@@ -9,4 +9,5 @@ void DO::write(DIO_Pin pin, bool value) {
   gpio->BSRR = 1u << (pin.pinNumber + (value ? 0u : 16u));
   // Select output mode; preserve the push-pull/open-drain setting.
   gpio->MODER = (gpio->MODER & ~(3u << shift)) | (1u << shift);
+  (void)gpio->MODER;
 }

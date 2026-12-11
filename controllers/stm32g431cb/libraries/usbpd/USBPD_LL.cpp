@@ -87,6 +87,7 @@ bool clockReady() {
 void configure() {
     PB.enableClock();
     GPIOB->MODER |= (3u << 12) | (3u << 8);
+    (void)GPIOB->MODER;
     GPIOB->PUPDR &= ~((3u << 12) | (3u << 8));
     RCC->APB1ENR1 |= RCC_APB1ENR1_PWREN;
     RCC->APB1ENR2 |= RCC_APB1ENR2_UCPD1EN;

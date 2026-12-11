@@ -66,8 +66,8 @@
     },
     {
       "path": "controllers/stm32g431cb/examples/04_mini_DIO_HAL/HAL_Lib/uC/DI.cpp",
-      "size": 371,
-      "sha": "2b39e0b70ff3b33f8d0ab41488cb6ccba99168cf",
+      "size": 400,
+      "sha": "1bea0fb09dfd7b8f319625a342fff4bc518c6bf4",
       "type": "blob",
       "mode": "100644"
     },
@@ -87,8 +87,8 @@
     },
     {
       "path": "controllers/stm32g431cb/examples/04_mini_DIO_HAL/HAL_Lib/uC/DO.cpp",
-      "size": 433,
-      "sha": "a4a3fd665a707c945391732c4f328d03b8ad5337",
+      "size": 454,
+      "sha": "75b52445af3cdcb04e5ffafb28c516ac8a7b1eb7",
       "type": "blob",
       "mode": "100644"
     },
@@ -290,8 +290,8 @@
     },
     {
       "path": "controllers/stm32g431cb/libraries/can/CAN.cpp",
-      "size": 11788,
-      "sha": "6fcb4867d9d752c3b5d189943314d99752a6ca4e",
+      "size": 11810,
+      "sha": "6f39a9998791eead2d056f76da317efe39777741",
       "type": "blob",
       "mode": "100644"
     },
@@ -374,8 +374,8 @@
     },
     {
       "path": "controllers/stm32g431cb/libraries/gpio/DI.cpp",
-      "size": 371,
-      "sha": "2b39e0b70ff3b33f8d0ab41488cb6ccba99168cf",
+      "size": 400,
+      "sha": "1bea0fb09dfd7b8f319625a342fff4bc518c6bf4",
       "type": "blob",
       "mode": "100644"
     },
@@ -395,8 +395,8 @@
     },
     {
       "path": "controllers/stm32g431cb/libraries/gpio/DO.cpp",
-      "size": 1106,
-      "sha": "47c465f3dccc1e87d348307a35217b6f92feb9de",
+      "size": 1169,
+      "sha": "5f08fe7c93f5fcaa72723bb33646a8a2513c5ed8",
       "type": "blob",
       "mode": "100644"
     },
@@ -430,8 +430,8 @@
     },
     {
       "path": "controllers/stm32g431cb/libraries/timer/pwm/PWM.cpp",
-      "size": 16689,
-      "sha": "7b36e204b1869e87c108035c0785304315afd8dd",
+      "size": 16731,
+      "sha": "d80f3a208fd45be32a86c6f167d53d3e17222557",
       "type": "blob",
       "mode": "100644"
     },
@@ -465,8 +465,8 @@
     },
     {
       "path": "controllers/stm32g431cb/libraries/uart/UART.cpp",
-      "size": 5695,
-      "sha": "e75c326ab565df217fb89ea7d45d9a28ed48f152",
+      "size": 5718,
+      "sha": "c4780ac8c3bdcd27607985da5e459747a80edc91",
       "type": "blob",
       "mode": "100644"
     },
@@ -493,8 +493,8 @@
     },
     {
       "path": "controllers/stm32g431cb/libraries/usbpd/USBPD_LL.cpp",
-      "size": 41252,
-      "sha": "58211555bb73c3239bcbc6a5231c229227d0c197",
+      "size": 41277,
+      "sha": "2ad983bbfaaef8bd13480b5120b41e769c8fd858",
       "type": "blob",
       "mode": "100644"
     },
@@ -585,7 +585,7 @@
     {
       "path": "webmcu-collection.json",
       "size": 102303,
-      "sha": "a6d82a170b69dc2bef81373dd4f90c1fd7277db5",
+      "sha": "48e137d2679d494a7c52aa290dea5cad64a16c9f",
       "type": "blob",
       "mode": "100644"
     }

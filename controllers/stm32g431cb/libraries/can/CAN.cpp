@@ -20,6 +20,7 @@ void configurePin(DIO_Pin pin) {
   gpio->PUPDR   &= ~(3u << shift);
   gpio->OSPEEDR  = (gpio->OSPEEDR & ~(3u << shift)) | (3u << shift);
   gpio->MODER    = (gpio->MODER & ~(3u << shift)) | (2u << shift);
+  (void)gpio->MODER;
 }
 bool timing(uint32_t hz, uint32_t baud, uint32_t sample, CAN::Settings& result) {
   if (!hz || hz > 170000000 || !baud || baud > 1000000 || hz % baud || sample < 500 || sample > 950) return false;

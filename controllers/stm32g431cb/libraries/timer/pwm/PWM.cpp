@@ -146,12 +146,14 @@ void configurePin(uint8_t pin, uint8_t af, bool activeLow) {
   port->PUPDR &= ~(3u << shift);
   port->AFR[bit / 8u] = (port->AFR[bit / 8u] & ~(15u << afShift)) | (uint32_t(af) << afShift);
   port->MODER = (port->MODER & ~(3u << shift)) | (1u << shift); // Inactive GPIO until released.
+  (void)port->MODER;
 }
 
 void pinMode(uint8_t pin, bool alternate) {
   const uint32_t shift = 2u * (pin % 16u);
   auto* port = portFor(pin).regs();
   port->MODER = (port->MODER & ~(3u << shift)) | ((alternate ? 2u : 1u) << shift);
+  (void)port->MODER;
 }
 
 bool pinUsed(uint8_t pin) {

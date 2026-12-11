@@ -353,7 +353,7 @@
         {
           "target": "HAL_Lib/uC/DI.cpp",
           "path": "controllers/stm32g431cb/examples/04_mini_DIO_HAL/HAL_Lib/uC/DI.cpp",
-          "sha256": "08b5d67eb93105964c5dd96809eee61a86a6ef410b1f3aa96bf73327e49b407d"
+          "sha256": "3f3cedfb5b3021f1d98512e425bc70b960bc5d77f43cedc73cb5c8f1e7f53947"
         },
         {
           "target": "HAL_Lib/uC/DI.hpp",
@@ -368,7 +368,7 @@
         {
           "target": "HAL_Lib/uC/DO.cpp",
           "path": "controllers/stm32g431cb/examples/04_mini_DIO_HAL/HAL_Lib/uC/DO.cpp",
-          "sha256": "e57e87ec68baec9aa6e0973411fe25989b060a90eb4ae7dc2348c96210051946"
+          "sha256": "97020f5309e767067f3c2a7caeeae23091b823bb5e651f267a10ece59f33b67f"
         },
         {
           "target": "HAL_Lib/uC/DO.hpp",
@@ -416,7 +416,7 @@
           "sha256": "44fd163ed2e04fe99f519f1093c2c39b21d9cc9371071de902ff0c2c8c3c57dc"
         }
       ],
-      "sha256": "671f42a425d45ae1d2c6aa7e9600fe3ac12e7bab20566f851c640d0416ebd0df"
+      "sha256": "196dbec3c20003f903b0f2c6af4f48f46dc1aa65c3ea63d59cb4cbc32aac2de3"
     },
     {
       "id": "05_mini_task",
@@ -470,7 +470,7 @@
         {
           "id": "stm32g431cb/gpio",
           "revision": "latest",
-          "sha256": "011f367e5f466e63ca99219ebd89d7d0f806c074c7c03bc32193aebad831cf39"
+          "sha256": "e721655f1c3de791d417a91302bdd482a054c83f9c54b472c516a06bf6eea97f"
         },
         {
           "id": "stm32g431cb/clock",
@@ -490,7 +490,7 @@
         {
           "id": "stm32g431cb/uart",
           "revision": "latest",
-          "sha256": "d7bfcf0ba9412f99e201c02711ef97a278b46c4a6bc1ebaa3fef2ff20486978f"
+          "sha256": "5f17b83fb94ecde97a139c49ddf34f167cdd761912f79d539808380372c46a7c"
         },
         {
           "id": "general/ring-buffer",
@@ -627,7 +627,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DI.cpp",
           "target": "HAL_Lib/uC/DI.cpp",
-          "sha256": "08b5d67eb93105964c5dd96809eee61a86a6ef410b1f3aa96bf73327e49b407d"
+          "sha256": "3f3cedfb5b3021f1d98512e425bc70b960bc5d77f43cedc73cb5c8f1e7f53947"
         },
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DI.hpp",
@@ -642,7 +642,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DO.cpp",
           "target": "HAL_Lib/uC/DO.cpp",
-          "sha256": "3208312c1c8b0fe43b3e3786ec2325ff913bb309bc228e9d06fa1551fef21886"
+          "sha256": "fa7b73ee6aa094f8d20e52f62504fcf960e8511f16aaf1fccabb4b1506fa08cb"
         },
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DO.hpp",
@@ -687,7 +687,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/uart/UART.cpp",
           "target": "HAL_Lib/uC/UART.cpp",
-          "sha256": "1d79ea04ce79fd43bf8da066a08ec3dbd3429b6a1bd30825e8b09e0c4ea7ca5b"
+          "sha256": "f2c74091e77571b5b14f6af981b748fcbd6820525718eda10118fd0fc0b36414"
         },
         {
           "path": "controllers/stm32g431cb/libraries/uart/UART.hpp",
@@ -725,7 +725,7 @@
           "sha256": "094e9c004c6483c52ad0cc7a4e8f92af36aca04c8600c99f815f368da47f9221"
         }
       ],
-      "sha256": "f14d4d191c1e59e3e07456a952a46f24a8c6fb23fb97b1a0ac50ed2b393007af"
+      "sha256": "480890ea5c2f8d36e15ed363817c1c2de4d6cf3ad74c2d4b296ee54c9639ffa9"
     },
     {
       "id": "06_mini_uart",
@@ -775,7 +775,7 @@
         {
           "id": "stm32g431cb/gpio",
           "revision": "latest",
-          "sha256": "011f367e5f466e63ca99219ebd89d7d0f806c074c7c03bc32193aebad831cf39"
+          "sha256": "e721655f1c3de791d417a91302bdd482a054c83f9c54b472c516a06bf6eea97f"
         },
         {
           "id": "stm32g431cb/clock",
@@ -795,7 +795,7 @@
         {
           "id": "stm32g431cb/uart",
           "revision": "latest",
-          "sha256": "d7bfcf0ba9412f99e201c02711ef97a278b46c4a6bc1ebaa3fef2ff20486978f"
+          "sha256": "5f17b83fb94ecde97a139c49ddf34f167cdd761912f79d539808380372c46a7c"
         },
         {
           "id": "general/ring-buffer",
@@ -932,7 +932,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DI.cpp",
           "target": "HAL_Lib/uC/DI.cpp",
-          "sha256": "08b5d67eb93105964c5dd96809eee61a86a6ef410b1f3aa96bf73327e49b407d"
+          "sha256": "3f3cedfb5b3021f1d98512e425bc70b960bc5d77f43cedc73cb5c8f1e7f53947"
         },
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DI.hpp",
@@ -947,7 +947,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DO.cpp",
           "target": "HAL_Lib/uC/DO.cpp",
-          "sha256": "3208312c1c8b0fe43b3e3786ec2325ff913bb309bc228e9d06fa1551fef21886"
+          "sha256": "fa7b73ee6aa094f8d20e52f62504fcf960e8511f16aaf1fccabb4b1506fa08cb"
         },
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DO.hpp",
@@ -992,7 +992,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/uart/UART.cpp",
           "target": "HAL_Lib/uC/UART.cpp",
-          "sha256": "1d79ea04ce79fd43bf8da066a08ec3dbd3429b6a1bd30825e8b09e0c4ea7ca5b"
+          "sha256": "f2c74091e77571b5b14f6af981b748fcbd6820525718eda10118fd0fc0b36414"
         },
         {
           "path": "controllers/stm32g431cb/libraries/uart/UART.hpp",
@@ -1030,7 +1030,7 @@
           "sha256": "094e9c004c6483c52ad0cc7a4e8f92af36aca04c8600c99f815f368da47f9221"
         }
       ],
-      "sha256": "644c761e6f2e3921282aa1f68324f99c7735d89ab76f787d970cca5db369e6e0"
+      "sha256": "f96edbed05ad02ada1f0a555622cee3290d6eee12bccb86d27c6eeaa772408b5"
     },
     {
       "id": "07_mini_can",
@@ -1089,7 +1089,7 @@
         {
           "id": "stm32g431cb/gpio",
           "revision": "latest",
-          "sha256": "011f367e5f466e63ca99219ebd89d7d0f806c074c7c03bc32193aebad831cf39"
+          "sha256": "e721655f1c3de791d417a91302bdd482a054c83f9c54b472c516a06bf6eea97f"
         },
         {
           "id": "stm32g431cb/clock",
@@ -1109,12 +1109,12 @@
         {
           "id": "stm32g431cb/uart",
           "revision": "latest",
-          "sha256": "d7bfcf0ba9412f99e201c02711ef97a278b46c4a6bc1ebaa3fef2ff20486978f"
+          "sha256": "5f17b83fb94ecde97a139c49ddf34f167cdd761912f79d539808380372c46a7c"
         },
         {
           "id": "stm32g431cb/can",
           "revision": "latest",
-          "sha256": "e50aa1fb7ab6dc7cd34e6c789b39bc42320de1d29d96a054801bdc1d34bc9be5"
+          "sha256": "930ab1b000c1cc04bac72fa283f3b03e7dc6277368a801b78a2c49856725e056"
         },
         {
           "id": "general/ring-buffer",
@@ -1251,7 +1251,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DI.cpp",
           "target": "HAL_Lib/uC/DI.cpp",
-          "sha256": "08b5d67eb93105964c5dd96809eee61a86a6ef410b1f3aa96bf73327e49b407d"
+          "sha256": "3f3cedfb5b3021f1d98512e425bc70b960bc5d77f43cedc73cb5c8f1e7f53947"
         },
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DI.hpp",
@@ -1266,7 +1266,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DO.cpp",
           "target": "HAL_Lib/uC/DO.cpp",
-          "sha256": "3208312c1c8b0fe43b3e3786ec2325ff913bb309bc228e9d06fa1551fef21886"
+          "sha256": "fa7b73ee6aa094f8d20e52f62504fcf960e8511f16aaf1fccabb4b1506fa08cb"
         },
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DO.hpp",
@@ -1311,7 +1311,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/uart/UART.cpp",
           "target": "HAL_Lib/uC/UART.cpp",
-          "sha256": "1d79ea04ce79fd43bf8da066a08ec3dbd3429b6a1bd30825e8b09e0c4ea7ca5b"
+          "sha256": "f2c74091e77571b5b14f6af981b748fcbd6820525718eda10118fd0fc0b36414"
         },
         {
           "path": "controllers/stm32g431cb/libraries/uart/UART.hpp",
@@ -1321,7 +1321,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/can/CAN.cpp",
           "target": "HAL_Lib/uC/CAN.cpp",
-          "sha256": "206c2d3e53be8d969b22aacbd8b16cbd0e102e36e103bd80b16f47140d032f3f"
+          "sha256": "35f4841f0baecc0d766fdced81c88737c0ccea4ab9ace3500b234d45e805cd31"
         },
         {
           "path": "controllers/stm32g431cb/libraries/can/CAN.hpp",
@@ -1359,7 +1359,7 @@
           "sha256": "094e9c004c6483c52ad0cc7a4e8f92af36aca04c8600c99f815f368da47f9221"
         }
       ],
-      "sha256": "652c74714ba45ffab0d3bc17034fcd2a6e89a267f722495adefcfd55769dcbd5"
+      "sha256": "374f1f7c0f7316db278426d5ba73baad6bc1e2e196b12d60df27da1247f2c419"
     },
     {
       "id": "08_mini_uart_format_parse",
@@ -1408,7 +1408,7 @@
         {
           "id": "stm32g431cb/gpio",
           "revision": "latest",
-          "sha256": "011f367e5f466e63ca99219ebd89d7d0f806c074c7c03bc32193aebad831cf39"
+          "sha256": "e721655f1c3de791d417a91302bdd482a054c83f9c54b472c516a06bf6eea97f"
         },
         {
           "id": "stm32g431cb/clock",
@@ -1428,7 +1428,7 @@
         {
           "id": "stm32g431cb/uart",
           "revision": "latest",
-          "sha256": "d7bfcf0ba9412f99e201c02711ef97a278b46c4a6bc1ebaa3fef2ff20486978f"
+          "sha256": "5f17b83fb94ecde97a139c49ddf34f167cdd761912f79d539808380372c46a7c"
         },
         {
           "id": "general/ring-buffer",
@@ -1555,7 +1555,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DI.cpp",
           "target": "HAL_Lib/uC/DI.cpp",
-          "sha256": "08b5d67eb93105964c5dd96809eee61a86a6ef410b1f3aa96bf73327e49b407d"
+          "sha256": "3f3cedfb5b3021f1d98512e425bc70b960bc5d77f43cedc73cb5c8f1e7f53947"
         },
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DI.hpp",
@@ -1570,7 +1570,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DO.cpp",
           "target": "HAL_Lib/uC/DO.cpp",
-          "sha256": "3208312c1c8b0fe43b3e3786ec2325ff913bb309bc228e9d06fa1551fef21886"
+          "sha256": "fa7b73ee6aa094f8d20e52f62504fcf960e8511f16aaf1fccabb4b1506fa08cb"
         },
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DO.hpp",
@@ -1615,7 +1615,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/uart/UART.cpp",
           "target": "HAL_Lib/uC/UART.cpp",
-          "sha256": "1d79ea04ce79fd43bf8da066a08ec3dbd3429b6a1bd30825e8b09e0c4ea7ca5b"
+          "sha256": "f2c74091e77571b5b14f6af981b748fcbd6820525718eda10118fd0fc0b36414"
         },
         {
           "path": "controllers/stm32g431cb/libraries/uart/UART.hpp",
@@ -1648,7 +1648,7 @@
           "sha256": "094e9c004c6483c52ad0cc7a4e8f92af36aca04c8600c99f815f368da47f9221"
         }
       ],
-      "sha256": "7c0bd57a8bbbe72902699f357db99e9f23f58cfa4251e5425b6e3aa3bb53d925"
+      "sha256": "c809a8615534435e09fba7102343a49532cc5c3a8f8891b5f81c2ccbe5b1d394"
     },
     {
       "id": "09_mini_pwm",
@@ -1697,7 +1697,7 @@
         {
           "id": "stm32g431cb/gpio",
           "revision": "latest",
-          "sha256": "011f367e5f466e63ca99219ebd89d7d0f806c074c7c03bc32193aebad831cf39"
+          "sha256": "e721655f1c3de791d417a91302bdd482a054c83f9c54b472c516a06bf6eea97f"
         },
         {
           "id": "stm32g431cb/clock",
@@ -1717,7 +1717,7 @@
         {
           "id": "stm32g431cb/pwm",
           "revision": "latest",
-          "sha256": "0f1450c6dcfa5f80409c27edfc1dbd5329f0fe766327c5ea21c2109b628b473b"
+          "sha256": "4dff61244cd87ef0c84254419238cf332acbb0bcdaad7b3c3925d8f38d2a712b"
         },
         {
           "id": "general/units",
@@ -1814,7 +1814,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DI.cpp",
           "target": "HAL_Lib/uC/DI.cpp",
-          "sha256": "08b5d67eb93105964c5dd96809eee61a86a6ef410b1f3aa96bf73327e49b407d"
+          "sha256": "3f3cedfb5b3021f1d98512e425bc70b960bc5d77f43cedc73cb5c8f1e7f53947"
         },
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DI.hpp",
@@ -1829,7 +1829,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DO.cpp",
           "target": "HAL_Lib/uC/DO.cpp",
-          "sha256": "3208312c1c8b0fe43b3e3786ec2325ff913bb309bc228e9d06fa1551fef21886"
+          "sha256": "fa7b73ee6aa094f8d20e52f62504fcf960e8511f16aaf1fccabb4b1506fa08cb"
         },
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DO.hpp",
@@ -1874,7 +1874,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/timer/pwm/PWM.cpp",
           "target": "HAL_Lib/uC/timer/PWM.cpp",
-          "sha256": "5d8495e3e67cd0df2a010d7ba951bd34beecce22be24486626270d3c7226c7d4"
+          "sha256": "1bbbd117fb0d47af3ca919783003a17f6b90eb68a0da1685ea58cfd3b08f9f69"
         },
         {
           "path": "controllers/stm32g431cb/libraries/timer/pwm/PWM.hpp",
@@ -1892,7 +1892,7 @@
           "sha256": "8bb1de1745b249c491ae60a763cf316aa556e9e5a35ebb8b83fcd57b2b1de7fb"
         }
       ],
-      "sha256": "bae723593fba11a38a375597652394e1b385ee3b9f13c1cb54331a134181cf64"
+      "sha256": "4cf3813ce9e9d41e893349deaceee435bf61dfb789ea22152b1821d6a22f1cb2"
     },
     {
       "id": "10_mini_usbpd",
@@ -1941,7 +1941,7 @@
         {
           "id": "stm32g431cb/gpio",
           "revision": "latest",
-          "sha256": "011f367e5f466e63ca99219ebd89d7d0f806c074c7c03bc32193aebad831cf39"
+          "sha256": "e721655f1c3de791d417a91302bdd482a054c83f9c54b472c516a06bf6eea97f"
         },
         {
           "id": "stm32g431cb/clock",
@@ -1961,12 +1961,12 @@
         {
           "id": "stm32g431cb/uart",
           "revision": "latest",
-          "sha256": "d7bfcf0ba9412f99e201c02711ef97a278b46c4a6bc1ebaa3fef2ff20486978f"
+          "sha256": "5f17b83fb94ecde97a139c49ddf34f167cdd761912f79d539808380372c46a7c"
         },
         {
           "id": "stm32g431cb/usbpd",
           "revision": "latest",
-          "sha256": "6142f9d984f18f0edef5922beea9cc6b272bd4361865e0f0257dc2848957fe7f"
+          "sha256": "5ffa16a481f826c4f324097875fb847795bd8e97d9fa63e0e6d0f7c0d6050551"
         },
         {
           "id": "general/ring-buffer",
@@ -2093,7 +2093,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DI.cpp",
           "target": "HAL_Lib/uC/DI.cpp",
-          "sha256": "08b5d67eb93105964c5dd96809eee61a86a6ef410b1f3aa96bf73327e49b407d"
+          "sha256": "3f3cedfb5b3021f1d98512e425bc70b960bc5d77f43cedc73cb5c8f1e7f53947"
         },
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DI.hpp",
@@ -2108,7 +2108,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DO.cpp",
           "target": "HAL_Lib/uC/DO.cpp",
-          "sha256": "3208312c1c8b0fe43b3e3786ec2325ff913bb309bc228e9d06fa1551fef21886"
+          "sha256": "fa7b73ee6aa094f8d20e52f62504fcf960e8511f16aaf1fccabb4b1506fa08cb"
         },
         {
           "path": "controllers/stm32g431cb/libraries/gpio/DO.hpp",
@@ -2153,7 +2153,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/uart/UART.cpp",
           "target": "HAL_Lib/uC/UART.cpp",
-          "sha256": "1d79ea04ce79fd43bf8da066a08ec3dbd3429b6a1bd30825e8b09e0c4ea7ca5b"
+          "sha256": "f2c74091e77571b5b14f6af981b748fcbd6820525718eda10118fd0fc0b36414"
         },
         {
           "path": "controllers/stm32g431cb/libraries/uart/UART.hpp",
@@ -2173,7 +2173,7 @@
         {
           "path": "controllers/stm32g431cb/libraries/usbpd/USBPD_LL.cpp",
           "target": "HAL_Lib/uC/USBPD_LL.cpp",
-          "sha256": "c0d0ba7d913345415cfa3533bc4097db0f8ae1a8a562103444f3baade4fc3c50"
+          "sha256": "7a8e254b3b45aadb4e06bbb5ecf3fe216d5bb4fd60c2b0c5e0e7a6eced5b194f"
         },
         {
           "path": "controllers/stm32g431cb/libraries/usbpd/USBPD_LL.hpp",
@@ -2206,7 +2206,7 @@
           "sha256": "094e9c004c6483c52ad0cc7a4e8f92af36aca04c8600c99f815f368da47f9221"
         }
       ],
-      "sha256": "f01dd35f189078ed4020f6014cada0b958e8659420d8b28e14824364bf1d2fd7"
+      "sha256": "7cfedb2b1cd504ee2b15a05c98535da2349cd2699f0e9a2c66cbfa8ad50c3741"
     }
   ]
 }
